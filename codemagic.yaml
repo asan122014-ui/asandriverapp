@@ -13,7 +13,7 @@ workflows:
         script: |
           set -e
           npm ci --legacy-peer-deps
-          npm install --no-save --package-lock=false --legacy-peer-deps @capacitor/ios@8.3.0
+          npm install --no-save --legacy-peer-deps @capacitor/cli@8.3.0 @capacitor/core@8.3.0 @capacitor/ios@8.3.0
           npm run build
       - name: Prepare the Capacitor iOS project
         script: |

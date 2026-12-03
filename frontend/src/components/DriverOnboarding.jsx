@@ -222,7 +222,7 @@ export default function DriverOnboarding({ onComplete }) {
       <div className="pointer-events-none absolute -right-24 -top-28 h-[300px] w-[300px] rounded-full bg-[#FFF0BD]" />
       <div className="pointer-events-none absolute -bottom-28 -left-24 h-[260px] w-[260px] rounded-full bg-[#FFF2D1]" />
 
-      <main className="relative mx-auto flex min-h-[100dvh] w-full max-w-md flex-col px-5 pb-6 pt-5">
+      <main className="relative mx-auto flex min-h-[100dvh] w-full max-w-md flex-col px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] pt-[calc(1.25rem+env(safe-area-inset-top,0px))]">
         <header className="flex items-center justify-between">
           <Brand />
           <button type="button" onClick={onComplete} className="rounded-2xl border border-[#E9DFC9] bg-white px-4 py-2.5 text-[11px] font-black text-[#403A32] shadow-sm transition active:scale-95">Skip</button>

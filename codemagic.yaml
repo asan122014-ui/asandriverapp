@@ -1,0 +1,40 @@
+workflows:
+  captain-ios-simulator:
+    name: ASAN Captain iOS Simulator
+    instance_type: mac_mini_m2
+    max_build_duration: 35
+    working_directory: frontend
+    environment:
+      node: 22
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Install dependencies and build React
+        script: |
+          set -e
+          npm ci --legacy-peer-deps
+          npm install --no-save --package-lock=false --legacy-peer-deps @capacitor/ios@8.3.0
+          npm run build
+      - name: Prepare the Capacitor iOS project
+        script: |
+          set -e
+          if [ ! -d ios/App/App.xcodeproj ]; then
+            npx cap add ios --packagemanager CocoaPods
+          fi
+          npx cap sync ios
+      - name: Compile an unsigned iOS Simulator app
+        script: |
+          set -e
+          xcodebuild build \
+            -workspace ios/App/App.xcworkspace \
+            -scheme App \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$CM_BUILD_DIR/captain-ios-build" \
+            CODE_SIGNING_ALLOWED=NO
+          ditto -c -k --keepParent \
+            "$CM_BUILD_DIR/captain-ios-build/Build/Products/Debug-iphonesimulator/App.app" \
+            "$CM_BUILD_DIR/asan-captain-ios-simulator.zip"
+    artifacts:
+      - $CM_BUILD_DIR/asan-captain-ios-simulator.zip

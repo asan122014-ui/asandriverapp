@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -201,6 +201,11 @@ function Visual({ id }) {
 
 export default function DriverOnboarding({ onComplete }) {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const scrollRef = useRef(null);
+
+  useLayoutEffect(() => {
+    scrollRef.current?.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, [currentSlide]);
   const slide = slides[currentSlide];
   const isFirst = currentSlide === 0;
   const isLast = currentSlide === slides.length - 1;
@@ -218,64 +223,67 @@ export default function DriverOnboarding({ onComplete }) {
   };
 
   return (
-    <div className="fixed inset-0 z-[99990] overflow-y-auto bg-[#FFF9EF] text-black">
-      <div className="pointer-events-none absolute -right-24 -top-28 h-[300px] w-[300px] rounded-full bg-[#FFF0BD]" />
-      <div className="pointer-events-none absolute -bottom-28 -left-24 h-[260px] w-[260px] rounded-full bg-[#FFF2D1]" />
+    <div className="fixed inset-0 z-[99990] flex flex-col overflow-hidden bg-[#FFF9EF] pt-[env(safe-area-inset-top,0px)] pb-[env(safe-area-inset-bottom,0px)] text-black">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="pointer-events-none absolute -right-24 -top-28 h-[300px] w-[300px] rounded-full bg-[#FFF0BD]" />
+        <div className="pointer-events-none absolute -bottom-28 -left-24 h-[260px] w-[260px] rounded-full bg-[#FFF2D1]" />
+      </div>
+      <div ref={scrollRef} className="relative min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-y-contain">
+        <main className="relative mx-auto flex min-h-full w-full max-w-md flex-col px-5 pb-6 pt-5">
+          <header className="flex items-center justify-between">
+            <Brand />
+            <button type="button" onClick={onComplete} style={{ minHeight: 48, minWidth: 48 }} className="shrink-0 rounded-2xl border border-[#E9DFC9] bg-white px-4 py-2.5 text-[11px] font-black text-[#403A32] shadow-sm transition active:scale-95">Skip</button>
+          </header>
 
-      <main className="relative mx-auto flex min-h-[100dvh] w-full max-w-md flex-col px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] pt-[calc(1.25rem+env(safe-area-inset-top,0px))]">
-        <header className="flex items-center justify-between">
-          <Brand />
-          <button type="button" onClick={onComplete} className="rounded-2xl border border-[#E9DFC9] bg-white px-4 py-2.5 text-[11px] font-black text-[#403A32] shadow-sm transition active:scale-95">Skip</button>
-        </header>
+          <section key={slide.id} className="mt-7 animate-scaleIn">
+            <p className="text-[9px] font-black uppercase tracking-[0.18em] text-[#B87700]">{slide.eyebrow}</p>
+            <h1 className="mt-2 max-w-[350px] text-[29px] font-black leading-[1.04] tracking-[-0.04em]">{slide.title}</h1>
+            <p className="mt-3 max-w-[360px] text-[12px] font-medium leading-[1.7] text-[#817668]">{slide.description}</p>
+          </section>
 
-        <section key={slide.id} className="mt-7 animate-scaleIn">
-          <p className="text-[9px] font-black uppercase tracking-[0.18em] text-[#B87700]">{slide.eyebrow}</p>
-          <h1 className="mt-2 max-w-[350px] text-[29px] font-black leading-[1.04] tracking-[-0.04em]">{slide.title}</h1>
-          <p className="mt-3 max-w-[360px] text-[12px] font-medium leading-[1.7] text-[#817668]">{slide.description}</p>
-        </section>
+          <section key={`${slide.id}-visual`} className="mt-5 animate-scaleIn" aria-label={`${slide.eyebrow} illustration`}>
+            <Visual id={slide.id} />
+          </section>
 
-        <section key={`${slide.id}-visual`} className="mt-5 animate-scaleIn" aria-label={`${slide.eyebrow} illustration`}>
-          <Visual id={slide.id} />
-        </section>
+          <section className="mt-5">
+            <p className="text-[8px] font-black uppercase tracking-[0.18em] text-[#B87700]">Made for your school run</p>
+            <div className="mt-2.5 flex items-center gap-3 rounded-[19px] border border-[#F0DFC0] bg-white px-3.5 py-3.5 shadow-[0_8px_22px_rgba(66,48,19,0.05)]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#FFF0B8] text-[#B77D00]">
+                {slide.id === "verified" && <ShieldCheck size={19} />}
+                {slide.id === "duty" && <Clock3 size={19} />}
+                {slide.id === "trip" && <Users size={19} />}
+                {slide.id === "requests" && <Bell size={19} />}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[12px] font-black text-[#171717]">{slide.value}</span>
+                <span className="mt-0.5 block text-[9px] leading-4 text-[#8E8173]">{slide.valueDescription}</span>
+              </span>
+            </div>
+          </section>
 
-        <section className="mt-5">
-          <p className="text-[8px] font-black uppercase tracking-[0.18em] text-[#B87700]">Made for your school run</p>
-          <div className="mt-2.5 flex items-center gap-3 rounded-[19px] border border-[#F0DFC0] bg-white px-3.5 py-3.5 shadow-[0_8px_22px_rgba(66,48,19,0.05)]">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#FFF0B8] text-[#B77D00]">
-              {slide.id === "verified" && <ShieldCheck size={19} />}
-              {slide.id === "duty" && <Clock3 size={19} />}
-              {slide.id === "trip" && <Users size={19} />}
-              {slide.id === "requests" && <Bell size={19} />}
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-[12px] font-black text-[#171717]">{slide.value}</span>
-              <span className="mt-0.5 block text-[9px] leading-4 text-[#8E8173]">{slide.valueDescription}</span>
-            </span>
+          <div className="mt-5 flex items-center justify-center gap-2" aria-label={`Page ${currentSlide + 1} of ${slides.length}`}>
+            {slides.map((item, index) => (
+              <span key={item.id} className={`h-2 rounded-full transition-all duration-300 ${index === currentSlide ? "w-7 bg-[#FFB400]" : "w-2 bg-[#E8DECB]"}`} />
+            ))}
           </div>
-        </section>
 
-        <div className="mt-5 flex items-center justify-center gap-2" aria-label={`Page ${currentSlide + 1} of ${slides.length}`}>
-          {slides.map((item, index) => (
-            <span key={item.id} className={`h-2 rounded-full transition-all duration-300 ${index === currentSlide ? "w-7 bg-[#FFB400]" : "w-2 bg-[#E8DECB]"}`} />
-          ))}
-        </div>
-
-        <nav className="mt-5 flex items-center gap-3" aria-label="Introduction navigation">
-          <button type="button" onClick={back} disabled={isFirst} aria-label="Previous page" className={`flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-[18px] border transition ${isFirst ? "pointer-events-none border-transparent bg-transparent opacity-0" : "border-[#E6D7BC] bg-white text-black shadow-sm active:scale-95"}`}>
-            <ArrowLeft size={20} />
-          </button>
-          <button type="button" onClick={next} className={`flex h-[54px] flex-1 items-center rounded-[20px] border border-[#F3C04E] bg-[#FFF0BF] px-4 text-[12px] font-black text-black shadow-[0_8px_20px_rgba(201,142,19,0.1)] transition active:scale-[0.99] ${isLast ? "justify-between" : "justify-center gap-3"}`}>
-            {isLast ? (
-              <>
-                <span className="flex items-center gap-2.5"><span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFB400]"><Play size={16} fill="currentColor" /></span>Get Started</span>
-                <ArrowRight size={19} />
-              </>
-            ) : (
-              <>Continue <ArrowRight size={18} /></>
-            )}
-          </button>
-        </nav>
-      </main>
+          <nav className="mt-5 flex items-center gap-3" aria-label="Introduction navigation">
+            <button type="button" onClick={back} disabled={isFirst} aria-label="Previous page" className={`flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-[18px] border transition ${isFirst ? "pointer-events-none border-transparent bg-transparent opacity-0" : "border-[#E6D7BC] bg-white text-black shadow-sm active:scale-95"}`}>
+              <ArrowLeft size={20} />
+            </button>
+            <button type="button" onClick={next} className={`flex h-[54px] flex-1 items-center rounded-[20px] border border-[#F3C04E] bg-[#FFF0BF] px-4 text-[12px] font-black text-black shadow-[0_8px_20px_rgba(201,142,19,0.1)] transition active:scale-[0.99] ${isLast ? "justify-between" : "justify-center gap-3"}`}>
+              {isLast ? (
+                <>
+                  <span className="flex items-center gap-2.5"><span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFB400]"><Play size={16} fill="currentColor" /></span>Get Started</span>
+                  <ArrowRight size={19} />
+                </>
+              ) : (
+                <>Continue <ArrowRight size={18} /></>
+              )}
+            </button>
+          </nav>
+        </main>
+      </div>
     </div>
   );
 }

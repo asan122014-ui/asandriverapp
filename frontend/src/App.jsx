@@ -1,3 +1,4 @@
+import { scrollAppTo } from "./layout/appViewport";
 import ConnectionNotice from "./components/ConnectionNotice";
 import NotificationAccess, { requestExplainedPushPermission, requestExplainedWebPermission } from "./components/NotificationAccess";
 import {
@@ -105,7 +106,7 @@ function App() {
   useEffect(() => {
     const scrollToTop =
       () => {
-        window.scrollTo({
+        scrollAppTo({
           top: 0,
           left: 0,
           behavior: "auto",

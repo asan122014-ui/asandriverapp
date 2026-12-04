@@ -223,7 +223,7 @@ export default function DriverOnboarding({ onComplete }) {
   };
 
   return (
-    <div className="fixed inset-0 z-[99990] flex flex-col overflow-hidden bg-[#FFF9EF] pt-[env(safe-area-inset-top,0px)] pb-[env(safe-area-inset-bottom,0px)] text-black">
+    <div className="fixed inset-0 z-[99990] flex flex-col overflow-hidden bg-[#FFF9EF] pt-[var(--asan-inset-top,0px)] pb-[var(--asan-inset-bottom,0px)] text-black">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="pointer-events-none absolute -right-24 -top-28 h-[300px] w-[300px] rounded-full bg-[#FFF0BD]" />
         <div className="pointer-events-none absolute -bottom-28 -left-24 h-[260px] w-[260px] rounded-full bg-[#FFF2D1]" />

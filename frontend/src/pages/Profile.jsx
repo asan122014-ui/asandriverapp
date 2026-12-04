@@ -1,3 +1,4 @@
+import { scrollAppTo } from "../layout/appViewport";
 import { session } from '../session/session';
 import {
   Car,
@@ -412,7 +413,7 @@ function Profile() {
 
     setEditMode(true);
 
-    window.scrollTo({
+    scrollAppTo({
       top: 0,
       behavior: "smooth",
     });
@@ -479,7 +480,7 @@ function Profile() {
 
     setEditMode(false);
 
-    window.scrollTo({
+    scrollAppTo({
       top: 0,
       behavior: "smooth",
     });
@@ -802,7 +803,7 @@ function Profile() {
 
             setEditMode(false);
 
-            window.scrollTo({
+            scrollAppTo({
               top: 0,
               behavior:
                 "smooth",
@@ -1188,7 +1189,7 @@ function Profile() {
 
             setEditMode(false);
 
-            window.scrollTo({
+            scrollAppTo({
               top: 0,
               behavior:
                 "smooth",
@@ -2398,7 +2399,7 @@ function Profile() {
         {showMapPicker && (
           <div className="fixed inset-0 z-[300] bg-[#FFFDF9]">
 
-            <div className="mx-auto flex h-[100dvh] w-full max-w-[475px] flex-col bg-[#FFFDF9]">
+            <div className="mx-auto flex h-[var(--asan-layout-height)] w-full max-w-[475px] flex-col bg-[#FFFDF9]">
 
               <header className="flex shrink-0 items-center justify-between border-b border-[#EEE1CB] bg-[#FFF5D6] px-5 py-5">
 
@@ -2696,7 +2697,7 @@ function Profile() {
         =============================================== */}
 
         {showEmailOtp && (
-          <div className="fixed inset-0 z-[350] flex items-center justify-center bg-black/40 px-5 backdrop-blur-[3px]">
+          <div className="app-scroll-dialog fixed inset-0 z-[350] flex items-center justify-center bg-black/40 px-5 backdrop-blur-[3px]">
 
             <div className="w-full max-w-[370px] overflow-hidden rounded-[24px] border border-[#E8D9B1] bg-white shadow-[0_24px_70px_rgba(0,0,0,0.18)]">
 
@@ -3342,7 +3343,7 @@ function Profile() {
         {/* LOGOUT MODAL */}
 
         {showLogoutConfirm && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/45 px-5 backdrop-blur-[2px]">
+          <div className="app-scroll-dialog fixed inset-0 z-[100] flex items-center justify-center bg-black/45 px-5 backdrop-blur-[2px]">
 
             <div className="w-full max-w-[350px] rounded-[22px] border border-[#EEE3D1] bg-white p-5 shadow-[0_20px_60px_rgba(0,0,0,0.18)]">
 

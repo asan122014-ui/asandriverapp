@@ -1,3 +1,4 @@
+import { lockAppScroll } from "../layout/appViewport";
 import {
   useState,
   useEffect,
@@ -637,17 +638,7 @@ function HelpSupport() {
       return;
     }
 
-    const original =
-      document.body.style
-        .overflow;
-
-    document.body.style.overflow =
-      "hidden";
-
-    return () => {
-      document.body.style.overflow =
-        original;
-    };
+    return lockAppScroll();
   }, [showChat]);
 
   /* =======================================================
@@ -1050,7 +1041,7 @@ function HelpSupport() {
                   stiffness:
                     260,
                 }}
-                className="fixed bottom-0 left-0 right-0 z-[80] mx-auto flex h-[76vh] w-full max-w-[475px] flex-col overflow-hidden rounded-t-[30px] border border-b-0 border-[#EEE1CC] bg-[#FFFDF8] shadow-[0_-12px_35px_rgba(0,0,0,0.12)]"
+                className="fixed bottom-0 left-0 right-0 z-[80] mx-auto flex h-[calc(var(--asan-layout-height)*0.76)] w-full max-w-[475px] flex-col overflow-hidden rounded-t-[30px] border border-b-0 border-[#EEE1CC] bg-[#FFFDF8] shadow-[0_-12px_35px_rgba(0,0,0,0.12)]"
               >
                 {/* HANDLE */}
 

@@ -1769,7 +1769,7 @@ function DriverDashboard() {
 
       {activeBookingOffer && (
         <div className="fixed inset-0 z-[120] flex items-end justify-center bg-black/55 p-0 backdrop-blur-[3px] sm:items-center sm:p-5" role="presentation">
-          <section className="w-full max-w-[440px] max-h-[85dvh] overflow-y-auto rounded-t-[28px] border border-[#EED69B] bg-[#FFFDF8] shadow-[0_24px_80px_rgba(0,0,0,0.28)] sm:rounded-[28px]" role="dialog" aria-modal="true" aria-labelledby="booking-offer-title">
+          <section className="w-full max-w-[440px] max-h-[calc(var(--asan-layout-height)*0.85)] overflow-y-auto rounded-t-[28px] border border-[#EED69B] bg-[#FFFDF8] shadow-[0_24px_80px_rgba(0,0,0,0.28)] sm:rounded-[28px]" role="dialog" aria-modal="true" aria-labelledby="booking-offer-title">
             <div className="h-1.5 bg-[#FFB000]" />
             <div className="p-5 sm:p-6">
               <div className="flex items-start justify-between gap-4">

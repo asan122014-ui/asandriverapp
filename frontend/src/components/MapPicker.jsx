@@ -12,6 +12,12 @@ const defaultCenter = {
   lng: 78.4867,
 };
 
+const mapsReady = () => {
+  const maps = window.google?.maps;
+  return typeof maps?.Map === "function" &&
+    typeof maps?.places?.SearchBox === "function";
+};
+
 export default function MapPicker({ onChange }) {
   const mapRef = useRef(null);
   const searchRef = useRef(null);
@@ -19,7 +25,8 @@ export default function MapPicker({ onChange }) {
   const [marker, setMarker] = useState(defaultCenter);
   const [address, setAddress] = useState("");
   const [loadingLocation, setLoadingLocation] = useState(true);
-  const [mapsUnavailable, setMapsUnavailable] = useState(false);
+  const [ready, setReady] = useState(mapsReady);
+  const [mapsUnavailable, setMapsUnavailable] = useState(() => !import.meta.env.VITE_GOOGLE_MAPS_API_KEY);
 
   const center = useMemo(() => marker, [marker]);
 
@@ -48,11 +55,13 @@ export default function MapPicker({ onChange }) {
   }, []);
 
   useEffect(() => {
-    if (window.google) return undefined;
+    if (mapsReady()) { setReady(true); return undefined; }
+    if (!import.meta.env.VITE_GOOGLE_MAPS_API_KEY) return undefined;
 
     const startedAt = Date.now();
     const timer = window.setInterval(() => {
-      if (window.google) {
+      if (mapsReady()) {
+        setReady(true);
         setMapsUnavailable(false);
         window.clearInterval(timer);
       } else if (Date.now() - startedAt >= 12000) {
@@ -67,7 +76,7 @@ export default function MapPicker({ onChange }) {
   /* ================= REVERSE GEOCODE ================= */
 
   const reverseGeocode = (lat, lng) => {
-    if (!window.google) return;
+    if (typeof window.google?.maps?.Geocoder !== "function") return;
 
     const geocoder = new window.google.maps.Geocoder();
 
@@ -147,7 +156,7 @@ export default function MapPicker({ onChange }) {
 
   /* ================= WAIT FOR GOOGLE ================= */
 
-  if (!window.google && mapsUnavailable) {
+  if (!ready && mapsUnavailable) {
     return (
       <div className="flex h-80 flex-col items-center justify-center rounded-2xl bg-amber-50 px-6 text-center">
         <MapPin className="mb-3 text-amber-600" />
@@ -159,7 +168,7 @@ export default function MapPicker({ onChange }) {
     );
   }
 
-  if (!window.google || loadingLocation) {
+  if (!ready || loadingLocation) {
     return (
       <div className="flex items-center justify-center h-80 rounded-2xl bg-gray-100">
         <p className="text-gray-500">Loading Google Maps...</p>
@@ -189,7 +198,7 @@ export default function MapPicker({ onChange }) {
       <GoogleMap
         mapContainerStyle={{
           width: "100%",
-          height: "340px",
+          height: "clamp(200px, calc(var(--asan-layout-height) * 0.48), 340px)",
           borderRadius: "20px",
         }}
         center={center}

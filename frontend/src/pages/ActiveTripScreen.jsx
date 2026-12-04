@@ -346,16 +346,13 @@ const formatDistance = (
 const createIcon = (
   color
 ) => {
-  if (
-    !window.google?.maps
-  ) {
+  const maps = window.google?.maps;
+  if (maps?.SymbolPath?.CIRCLE == null || typeof maps.Point !== "function") {
     return null;
   }
 
   return {
-    path:
-      window.google.maps
-        .SymbolPath.CIRCLE,
+    path: maps.SymbolPath.CIRCLE,
 
     fillColor:
       color,
@@ -373,10 +370,7 @@ const createIcon = (
       10,
 
     labelOrigin:
-      new window.google.maps.Point(
-        0,
-        -15
-      ),
+      new maps.Point(0, -15),
   };
 };
 
@@ -399,10 +393,8 @@ function ActiveTripScreen({
      renders only after that loader has completed.
   ======================================================= */
 
-  const mapsLoaded =
-    googleMapsLoaded ||
-    typeof window !== "undefined" &&
-    Boolean(window.google?.maps);
+  const mapsLoaded = googleMapsLoaded &&
+    typeof window.google?.maps?.Map === "function";
 
   const mapsLoadError = googleMapsError;
 
@@ -831,8 +823,7 @@ function ActiveTripScreen({
   useEffect(() => {
     if (
       !mapsLoaded ||
-      !window.google
-        ?.maps
+      typeof window.google?.maps?.DirectionsService !== "function"
     ) {
       return;
     }
@@ -3959,7 +3950,7 @@ function ActiveTripScreen({
             MAP
         ================================================= */}
 
-        <section className="relative h-[36vh] min-h-[270px] max-h-[340px] w-full overflow-hidden bg-[#EEE8DD]">
+        <section className="relative h-[calc(var(--asan-layout-height)*0.36)] min-h-[270px] max-h-[340px] w-full overflow-hidden bg-[#EEE8DD]">
 
           {!GOOGLE_KEY ? (
             <MapLoadingState
@@ -4653,7 +4644,7 @@ function ActiveTripScreen({
         ================================================= */}
 
         {showDistancePopup && (
-          <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/45 px-5 backdrop-blur-[2px]">
+          <div className="app-scroll-dialog fixed inset-0 z-[110] flex items-center justify-center bg-black/45 px-5 backdrop-blur-[2px]">
 
             <div className="w-full max-w-[350px] rounded-[22px] border border-[#EEE3D1] bg-white p-5 shadow-[0_20px_60px_rgba(0,0,0,0.18)]">
 
@@ -4756,7 +4747,7 @@ function ActiveTripScreen({
         ================================================= */}
 
         {showEndPopup && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/45 px-5 backdrop-blur-[2px]">
+          <div className="app-scroll-dialog fixed inset-0 z-[100] flex items-center justify-center bg-black/45 px-5 backdrop-blur-[2px]">
 
             <div className="w-full max-w-[350px] rounded-[22px] border border-[#EEE3D1] bg-white p-5">
 

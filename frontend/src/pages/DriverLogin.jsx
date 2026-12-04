@@ -1,3 +1,4 @@
+import { scrollAppTo } from "../layout/appViewport";
 import {
   useEffect,
   useRef,
@@ -1039,6 +1040,11 @@ function DriverLogin() {
      UI
   ======================================================= */
 
+  useEffect(() => {
+    scrollAppTo({ top: 0, left: 0, behavior: "instant" });
+  }, [activeTab, loginOtpSent, signupStep]);
+
+  const compactAuth = activeTab === "signup" || loginOtpSent;
   const inputClass =
     "mt-2 h-[54px] w-full rounded-[15px] border border-[#E8DED0] bg-white px-4 text-base font-semibold text-black outline-none transition placeholder:text-[#B3AAA0] focus:border-[#D9A534]";
 
@@ -1081,42 +1087,45 @@ function DriverLogin() {
               HERO
           ================================================= */}
 
-          <section className="px-1 pb-5 pt-9">
-            <p className="text-xs font-black tracking-[0.18em] text-[#B87700]">
-              YOUR DRIVER WORKSPACE
-            </p>
+          {!compactAuth && (
+            <section className="px-1 pb-5 pt-9">
+              <p className="text-xs font-black tracking-[0.18em] text-[#B87700]">
+                YOUR DRIVER WORKSPACE
+              </p>
 
-            <h1 className="mt-3 max-w-[350px] text-[clamp(1.75rem,7vw,2.25rem)] font-black leading-[1.15] tracking-[-0.045em] text-black">
-              Everything you need,
-              <span className="text-[#B87700]"> before the first pickup.</span>
-            </h1>
+              <h1 className="mt-3 max-w-[350px] text-[clamp(1.75rem,7vw,2.25rem)] font-black leading-[1.15] tracking-[-0.045em] text-black">
+                Everything you need,
+                <span className="text-[#B87700]"> before the first pickup.</span>
+              </h1>
 
-            <p className="mt-3 max-w-[360px] text-sm leading-[1.75] text-[#8C8276]">
-              Sign in with your registered email or create your Captain account.
-              OTP verification keeps access simple and secure.
-            </p>
+              <p className="mt-3 max-w-[360px] text-sm leading-[1.75] text-[#8C8276]">
+                Sign in with your registered email or create your Captain account.
+                OTP verification keeps access simple and secure.
+              </p>
 
-            <div className="mt-4 flex flex-wrap gap-2">
-              {[
-                "Passwordless login",
-                "Verified driver access",
-                "Secure OTP",
-              ].map((item) => (
-                <span
-                  key={item}
-                  className="rounded-full border border-[#EEE1CB] bg-[#FFFDF8] px-3 py-1.5 text-xs font-bold text-[#8C8276]"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-          </section>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {[
+                  "Passwordless login",
+                  "Verified driver access",
+                  "Secure OTP",
+                ].map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-full border border-[#EEE1CB] bg-[#FFFDF8] px-3 py-1.5 text-xs font-bold text-[#8C8276]"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </section>
+          )}
+
 
           {/* =================================================
               AUTH SHELL
           ================================================= */}
 
-          <section className="overflow-hidden rounded-[24px] border border-[#EED69B] bg-[#FFFDF8] shadow-[0_12px_35px_rgba(115,77,10,0.07)]">
+          <section className={`${compactAuth ? "mt-5 " : ""}overflow-hidden rounded-[24px] border border-[#EED69B] bg-[#FFFDF8] shadow-[0_12px_35px_rgba(115,77,10,0.07)]`}>
             <div className="h-[5px] bg-[#FFB000]" />
 
             <div className="p-4 sm:p-5">

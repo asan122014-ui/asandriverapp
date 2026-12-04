@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 
 import Driver from "../models/Driver.js";
 import Trips from "../models/Trips.js";
+import { currentTripLocation } from "../utils/tripLocationPolicy.js";
 import Child from "../models/Child.js";
 
 import {
@@ -361,6 +362,12 @@ const requireOwnDriverIdentifier =
   Parent may only access the Driver linked
   to their own Parent account.
 */
+
+const getParentActiveRide = (req) => Trips.findOne({
+  parent: req.parent._id,
+  driverId: req.linkedDriverId,
+  status: "in_transit",
+}).select("startTime tripType").sort({ startTime: -1 }).lean();
 
 const requireLinkedDriver = (
   req,
@@ -829,10 +836,10 @@ router.get(
           });
       }
 
-      const liveLocationAvailable =
-        hasValidLiveLocation(
-          driver.lastLocation
-        );
+      const activeRide = await getParentActiveRide(req);
+      const location = currentTripLocation(driver.lastLocation, activeRide);
+      const liveLocationAvailable = hasValidLiveLocation(location);
+      res.set("Cache-Control", "no-store");
 
       return res
         .status(200)
@@ -854,7 +861,7 @@ router.get(
 
             lastLocation:
               liveLocationAvailable
-                ? driver.lastLocation
+                ? location
                 : null,
           },
         });
@@ -1188,7 +1195,6 @@ router.get(
               "vehicleType",
               "isOnline",
               "currentStatus",
-              "location",
               "lastLocation",
               "profilePhoto",
               "avatar",
@@ -1210,10 +1216,10 @@ router.get(
           });
       }
 
-      const liveLocationAvailable =
-        hasValidLiveLocation(
-          driver.lastLocation
-        );
+      const activeRide = await getParentActiveRide(req);
+      const location = currentTripLocation(driver.lastLocation, activeRide);
+      const liveLocationAvailable = hasValidLiveLocation(location);
+      res.set("Cache-Control", "no-store");
 
       return res
         .status(200)
@@ -1250,13 +1256,12 @@ router.get(
             currentStatus:
               driver.currentStatus,
 
-            location:
-              driver.location ||
-              null,
+            activeTripType: activeRide?.tripType ?? null,
+            location: null,
 
             lastLocation:
               liveLocationAvailable
-                ? driver.lastLocation
+                ? location
                 : null,
           },
         });

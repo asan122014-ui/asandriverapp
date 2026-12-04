@@ -1,3 +1,4 @@
+import { withDriverDocumentLinks } from "../utils/sensitiveMedia.js";
 import mongoose from "mongoose";
 
 import Driver from "../models/Driver.js";
@@ -278,6 +279,7 @@ export const getDrivers =
     res
   ) => {
     try {
+      res.set("Cache-Control", "no-store");
       const {
         status,
         search,
@@ -502,7 +504,7 @@ export const getDrivers =
             drivers.length,
 
           data:
-            drivers,
+            drivers.map(withDriverDocumentLinks),
         });
     } catch (
       error
@@ -534,6 +536,7 @@ export const getDriverById =
     res
   ) => {
     try {
+      res.set("Cache-Control", "no-store");
       const {
         id,
       } =
@@ -577,7 +580,7 @@ export const getDriverById =
               true,
 
             data:
-              driver,
+              withDriverDocumentLinks(driver),
           });
       }
 

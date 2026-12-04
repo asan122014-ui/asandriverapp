@@ -789,7 +789,8 @@ const cleanupUploadedFiles =
               cloudinary
                 .uploader
                 .destroy(
-                  file.filename
+                  file.filename,
+                  { type: file.fieldname === "profilePhoto" ? "upload" : "authenticated", invalidate: true }
                 )
           )
         );

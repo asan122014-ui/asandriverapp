@@ -102,6 +102,20 @@ const generatePublicId = () => {
     .slice(2, 10)}`;
 };
 
+class ManagedCloudinaryStorage extends CloudinaryStorage {
+  _removeFile(req, file, callback) {
+    Promise.resolve(this.params(req, file))
+      .then(({ type }) => cloudinary.uploader.destroy(file.filename, { type, invalidate: true }))
+      .then(result => {
+        if (!["ok", "not found"].includes(result?.result)) {
+          throw new Error("Cloudinary did not confirm upload cleanup");
+        }
+        callback(null);
+      }, callback)
+      .catch(callback);
+  }
+}
+
 /* =========================================================
    DRIVER STORAGE
 ========================================================= */
@@ -119,12 +133,13 @@ const generatePublicId = () => {
 */
 
 const driverStorage =
-  new CloudinaryStorage({
+  new ManagedCloudinaryStorage({
     cloudinary,
 
-    params: async () => ({
-      folder:
-        "asan/drivers",
+    params: async (_req, file) => ({
+      // The profile image is not a KYC document.
+      type: file.fieldname === "profilePhoto" ? "upload" : "authenticated",
+      folder: file.fieldname === "profilePhoto" ? "asan/drivers" : "asan/driver-kyc",
 
       resource_type:
         "image",
@@ -146,10 +161,11 @@ const driverStorage =
 ========================================================= */
 
 const studentVerificationStorage =
-  new CloudinaryStorage({
+  new ManagedCloudinaryStorage({
     cloudinary,
 
     params: async () => ({
+      type: "authenticated",
       folder:
         "asan/student-verification",
 

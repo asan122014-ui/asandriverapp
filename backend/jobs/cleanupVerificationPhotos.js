@@ -1,5 +1,5 @@
 import Trips from "../models/Trips.js";
-import { cloudinary } from "../config/cloudinary.js";
+import { deleteVerificationPhoto } from "../utils/sensitiveMedia.js";
 
 const cleanupVerificationPhotos = async () => {
   try {
@@ -15,7 +15,7 @@ const cleanupVerificationPhotos = async () => {
         trip.morningDrop.expiresAt <= new Date()
       ) {
         try {
-          await cloudinary.uploader.destroy(trip.morningDrop.publicId);
+          await deleteVerificationPhoto(trip.morningDrop.publicId, trip.morningDrop.imageUrl);
           await trip.clearMorningDropPhoto();
           console.log(
             `✅ Deleted morning photo for ${trip.childName}`
@@ -35,9 +35,7 @@ const cleanupVerificationPhotos = async () => {
         trip.afternoonPickup.expiresAt <= new Date()
       ) {
         try {
-          await cloudinary.uploader.destroy(
-            trip.afternoonPickup.publicId
-          );
+          await deleteVerificationPhoto(trip.afternoonPickup.publicId, trip.afternoonPickup.imageUrl);
           await trip.clearAfternoonPickupPhoto();
           console.log(
             `✅ Deleted afternoon photo for ${trip.childName}`

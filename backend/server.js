@@ -27,6 +27,7 @@ import connectDB from "./config/db.js";
 ========================================================= */
 
 import Driver from "./models/Driver.js";
+import Trips from "./models/Trips.js";
 import Parent from "./models/Parent.js";
 import Admin from "./models/Admin.js";
 
@@ -1830,6 +1831,10 @@ io.on(
             return;
           }
 
+          // The parent/driver link alone does not grant location outside a ride.
+          const rideFilter = { driverId: user.driverId, status: "in_transit" };
+          if (!(await Trips.exists(rideFilter))) return;
+
           /* UPDATE LOCATION */
 
           driver.updateLiveLocation({
@@ -1897,14 +1902,19 @@ io.on(
               updatedAt.toISOString(),
           };
 
-          socket
-            .to(
-              user.driverId
-            )
-            .emit(
-              "live_location",
-              locationPayload
-            );
+          // Resolve current recipients on each update, not from a driver room
+          // a parent might still be in after reassignment or account closure.
+          const rideParentIds = await Trips.distinct("parent", rideFilter);
+          if (!rideParentIds.length) return;
+          const parents = await Parent.find({
+            _id: { $in: rideParentIds },
+            driverId: user.driverId,
+            isActive: { $ne: false },
+          }).select("_id").lean();
+          const parentRooms = parents.map(({ _id }) => String(_id));
+          if (parentRooms.length) {
+            io.to(parentRooms).emit("live_location", locationPayload);
+          }
         } catch (
           error
         ) {

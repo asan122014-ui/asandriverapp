@@ -1,4 +1,4 @@
-import { cloudinary } from "../config/cloudinary.js";
+import { deleteVerificationPhoto, withTripPhotoLinks } from "../utils/sensitiveMedia.js";
 
 import {
   startTripService,
@@ -55,11 +55,12 @@ const successResponse = (
   statusCode = 200
 ) => {
   return res
+    .set("Cache-Control", "no-store")
     .status(statusCode)
     .json({
       success: true,
       message,
-      data,
+      data: withTripPhotoLinks(data),
     });
 };
 
@@ -105,9 +106,7 @@ const cleanupCloudinary =
         file.filename ||
         file.public_id;
 
-      await cloudinary.uploader.destroy(
-        publicId
-      );
+      await deleteVerificationPhoto(publicId, file.secure_url || file.path || file.url);
     } catch (error) {
       console.error(
         "Cloudinary cleanup failed:",

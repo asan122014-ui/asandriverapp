@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   ArrowLeft,
   ArrowRight,
@@ -222,14 +223,14 @@ export default function DriverOnboarding({ onComplete }) {
     if (!isFirst) setCurrentSlide((current) => current - 1);
   };
 
-  return (
-    <div className="fixed inset-0 z-[99990] flex flex-col overflow-hidden bg-[#FFF9EF] pt-[var(--asan-inset-top,0px)] pb-[var(--asan-inset-bottom,0px)] text-black">
+  return createPortal(
+    <div className="fixed inset-0 z-[99990] grid grid-rows-[minmax(0,1fr)_auto] overflow-hidden bg-[#FFF9EF] pt-[var(--asan-inset-top,0px)] pb-[var(--asan-inset-bottom,0px)] text-black">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="pointer-events-none absolute -right-24 -top-28 h-[300px] w-[300px] rounded-full bg-[#FFF0BD]" />
         <div className="pointer-events-none absolute -bottom-28 -left-24 h-[260px] w-[260px] rounded-full bg-[#FFF2D1]" />
       </div>
-      <div ref={scrollRef} className="relative min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-y-contain">
-        <main className="relative mx-auto flex min-h-full w-full max-w-md flex-col px-5 pb-6 pt-5">
+      <div ref={scrollRef} className="relative min-h-0 min-w-0 overflow-x-hidden overflow-y-auto overscroll-y-contain touch-pan-y">
+        <main className="relative mx-auto w-full max-w-md px-5 pb-5 pt-5">
           <header className="flex items-center justify-between">
             <Brand />
             <button type="button" onClick={onComplete} style={{ minHeight: 48, minWidth: 48 }} className="shrink-0 rounded-2xl border border-[#E9DFC9] bg-white px-4 py-2.5 text-[11px] font-black text-[#403A32] shadow-sm transition active:scale-95">Skip</button>
@@ -261,16 +262,23 @@ export default function DriverOnboarding({ onComplete }) {
             </div>
           </section>
 
-          <div className="mt-5 flex items-center justify-center gap-2" aria-label={`Page ${currentSlide + 1} of ${slides.length}`}>
+        </main>
+      </div>
+
+      <footer className="relative min-w-0 border-t border-[#E9DFC9] bg-[#FFF9EF]">
+        <div className="mx-auto w-full max-w-md px-5 pb-3 pt-2.5">
+          <div className="flex items-center justify-center gap-2" aria-label={`Page ${currentSlide + 1} of ${slides.length}`}>
             {slides.map((item, index) => (
               <span key={item.id} className={`h-2 rounded-full transition-all duration-300 ${index === currentSlide ? "w-7 bg-[#FFB400]" : "w-2 bg-[#E8DECB]"}`} />
             ))}
           </div>
 
-          <nav className="mt-5 flex items-center gap-3" aria-label="Introduction navigation">
-            <button type="button" onClick={back} disabled={isFirst} aria-label="Previous page" className={`flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-[18px] border transition ${isFirst ? "pointer-events-none border-transparent bg-transparent opacity-0" : "border-[#E6D7BC] bg-white text-black shadow-sm active:scale-95"}`}>
-              <ArrowLeft size={20} />
-            </button>
+          <nav className="mt-2.5 flex items-center gap-3" aria-label="Introduction navigation">
+            {!isFirst && (
+              <button type="button" onClick={back} aria-label="Previous page" className="flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-[18px] border border-[#E6D7BC] bg-white text-black shadow-sm transition active:scale-95">
+                <ArrowLeft size={20} aria-hidden="true" />
+              </button>
+            )}
             <button type="button" onClick={next} className={`flex h-[54px] flex-1 items-center rounded-[20px] border border-[#F3C04E] bg-[#FFF0BF] px-4 text-[12px] font-black text-black shadow-[0_8px_20px_rgba(201,142,19,0.1)] transition active:scale-[0.99] ${isLast ? "justify-between" : "justify-center gap-3"}`}>
               {isLast ? (
                 <>
@@ -278,12 +286,14 @@ export default function DriverOnboarding({ onComplete }) {
                   <ArrowRight size={19} />
                 </>
               ) : (
-                <>Continue <ArrowRight size={18} /></>
+                <>Next <ArrowRight size={18} aria-hidden="true" /></>
               )}
             </button>
           </nav>
-        </main>
-      </div>
-    </div>
+        </div>
+      </footer>
+    </div>,
+    // The introduction owns its scroll region, separate from the app's iOS scroll host.
+    document.getElementById("root")
   );
 }

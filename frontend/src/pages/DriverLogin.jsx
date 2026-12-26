@@ -10,6 +10,7 @@ import {
 
 import {
   useNavigate,
+  useLocation,
 } from "react-router-dom";
 
 import {
@@ -17,6 +18,7 @@ import {
   ArrowRight, MapPin, IdCard, ClipboardCheck, Camera as CameraIcon, MailCheck, Upload,
   CheckCircle2,
   RefreshCw,
+  FolderOpen,
 } from "lucide-react";
 
 import toast from "react-hot-toast";
@@ -27,6 +29,10 @@ import MapPicker from "../components/MapPicker";
 import CaptainAuthFirstStep from "../components/CaptainAuthFirstStep";
 import CaptainEmailVerified from "../components/CaptainEmailVerified";
 import CaptainLoginOtp from "../components/CaptainLoginOtp";
+import SignupCameraCapture from "../components/SignupCameraCapture";
+import { Camera, CameraSource, CameraResultType, CameraDirection } from "@capacitor/camera";
+import { Capacitor } from "@capacitor/core";
+import { signupHistoryStep, signupHistoryState, canAdvanceSignup } from "../utils/signupFlow";
 import { IDENTITY_TYPES, identityUploadAllowed, nextIdentitySelection } from "../utils/identityUploadSelection";
 import { registrationErrors as getRegistrationErrors, uploadError, validOtp, normalizeCredential } from "../utils/driverRegistrationValidation";
 
@@ -48,11 +54,21 @@ function DriverLogin() {
   ] =
     useState(false);
 
-  const [
-    activeTab,
-    setActiveTab,
-  ] =
-    useState("login");
+  const location = useLocation();
+  const signupFlow = useRef(null);
+  if (!signupFlow.current) signupFlow.current = globalThis.crypto?.randomUUID?.() || Math.random().toString(36).slice(2);
+  const activeSignupStep = signupHistoryStep(location.state, signupFlow.current);
+  const activeTab = activeSignupStep ? "signup" : "login";
+  const signupStep = activeSignupStep || 1;
+  const locationKeyRef = useRef(location.key);
+  locationKeyRef.current = location.key;
+  const setSignupStep = (step) => {
+    if (canAdvanceSignup(activeSignupStep, step)) navigate(location.pathname, { state: signupHistoryState(signupFlow.current, step) });
+  };
+  const startSignup = () => setSignupStep(1);
+  const backSignup = () => {
+    if (!loading && activeSignupStep) navigate(-1);
+  };
 
   /* =======================================================
      LOGIN
@@ -89,11 +105,7 @@ function DriverLogin() {
      SIGNUP
   ======================================================= */
 
-  const [
-    signupStep,
-    setSignupStep,
-  ] =
-    useState(1);
+
 
   const [
     name,
@@ -276,6 +288,10 @@ function DriverLogin() {
 
   const [attemptedStep, setAttemptedStep] = useState(0);
   const [registrationServerError, setRegistrationServerError] = useState("");
+  useEffect(() => {
+    setAttemptedStep(0);
+    setRegistrationServerError("");
+  }, [location.key]);
   const [verifiedRegistration, setVerifiedRegistration] = useState(null);
   const registrationErrors = getRegistrationErrors({ name, phone, email, licenseNumber, vehicleNumber, vehicleType });
   const isValidName = () => !registrationErrors.name;
@@ -472,34 +488,25 @@ function DriverLogin() {
      ROUTE DRIVER
   ======================================================= */
 
-  const routeDriver = (
-    driver
-  ) => {
-    const status =
-      driver?.status;
+  const completedSignupRoute = useRef(null);
+  useEffect(() => {
+    if (activeSignupStep === 0 && completedSignupRoute.current) {
+      const target = completedSignupRoute.current;
+      completedSignupRoute.current = null;
+      navigate(target, { replace: true });
+    }
+  }, [activeSignupStep, navigate]);
 
-    if (
-      status ===
-      "approved"
-    ) {
-      navigate(
-        "/dashboard",
-        {
-          replace:
-            true,
-        }
-      );
-
+  const routeDriver = (driver) => {
+    const target = driver?.status === "approved" ? "/dashboard" : "/verification-pending";
+    // Collapse the in-memory signup history after successful signup so Android Back
+    // cannot walk through completed registration screens from the dashboard.
+    if (activeSignupStep > 0) {
+      completedSignupRoute.current = target;
+      navigate(-activeSignupStep);
       return;
     }
-
-    navigate(
-      "/verification-pending",
-      {
-        replace:
-          true,
-      }
-    );
+    navigate(target, { replace: true });
   };
 
   /* =======================================================
@@ -694,6 +701,11 @@ function DriverLogin() {
       setAttemptedStep(6);
       setRegistrationServerError("");
       if ((stepErrors[6] || []).some(Boolean)) return;
+      if ([1, 2, 3, 4].some(step => (stepErrors[step] || []).some(Boolean))) {
+        setRegistrationServerError("Review your earlier registration details using Back before continuing.");
+        return;
+      }
+      const requestKey = location.key;
 
       if (
         !profilePhoto
@@ -742,9 +754,7 @@ function DriverLogin() {
           60
         );
 
-        setSignupStep(
-          7
-        );
+        if (locationKeyRef.current === requestKey && signupStep === 6) setSignupStep(7);
 
         toast.success(
           "OTP sent to your email"
@@ -782,6 +792,10 @@ function DriverLogin() {
       setAttemptedStep(7);
       setRegistrationServerError("");
       if ((stepErrors[7] || []).some(Boolean)) return;
+      if ([1, 2, 3, 4, 6].some(step => (stepErrors[step] || []).some(Boolean))) {
+        setRegistrationServerError("Review your earlier registration details using Back before continuing.");
+        return;
+      }
 
       if (
         !isValidOtp(
@@ -1062,7 +1076,7 @@ function DriverLogin() {
       reviewAccess={reviewAccess} error={loginOtpError}
       onOtpChange={value => { setLoginOtp(value); setLoginOtpError(""); }} onVerify={handleVerifyLoginOtp}
       onResend={handleSendLoginOtp} onChangeEmail={changeEmail}
-      onCreateAccount={() => { changeEmail(); setActiveTab("signup"); setSignupStep(1); setAttemptedStep(0); }} />;
+      onCreateAccount={() => { changeEmail(); startSignup(); }} />;
   }
 
   if ((activeTab === "login" && !loginOtpSent) || (activeTab === "signup" && signupStep === 1)) {
@@ -1073,8 +1087,8 @@ function DriverLogin() {
       name={name} setName={setName} phone={phone} setPhone={setPhone} email={email} setEmail={setEmail}
       errors={registrationErrors} attempted={attemptedStep === 1} serverError={registrationServerError}
       onContinue={() => continueSignup(1)}
-      onSwitch={() => { setActiveTab(signup ? "login" : "signup"); setSignupStep(1); setAttemptedStep(0); }}
-      onBack={signup ? () => { setActiveTab("login"); setAttemptedStep(0); } : undefined}
+      onSwitch={signup ? backSignup : startSignup}
+      onBack={signup ? backSignup : undefined}
     />;
   }
 
@@ -1082,7 +1096,7 @@ function DriverLogin() {
     return <main className="captain-auth captain-auth--signup captain-auth--later">
       <div className="captain-auth__inner">
         <header className="captain-auth__header">
-          <button type="button" className="captain-auth__back" aria-label="Go back" disabled={loading} onClick={() => setSignupStep(step => Math.max(1, step - 1))}><ArrowLeft size={26} strokeWidth={2} /></button>
+          <button type="button" className="captain-auth__back" aria-label="Previous signup step" disabled={loading} onClick={backSignup}><ArrowLeft size={26} strokeWidth={2} /></button>
           <img className="captain-auth__signin-logo" src="/onboarding/ASAN_Captain_Logo_Final.png" alt="ASAN Rides Captain" width={2169} height={725}/>
           <div className="captain-auth__progress">
             <p>Step {signupStep} of 7</p>
@@ -1101,12 +1115,11 @@ function DriverLogin() {
                       eyebrow="HOME BASE"
                       title="Set Your Home Location"
                       description="Choose your home location so ASAN can map your assigned duty area accurately."
-                      back={() =>
-                        setSignupStep(1)
-                      }
+
                     >
                       <div className="captain-auth__location-card overflow-hidden rounded-[17px] border border-[#E8DED0] bg-white p-2">
                         <MapPicker
+                          initialLocation={address && Number.isFinite(latitude) && Number.isFinite(longitude) ? { address, latitude, longitude } : null}
                           onChange={(
                             location
                           ) => {
@@ -1155,9 +1168,7 @@ function DriverLogin() {
                       eyebrow="VEHICLE & LICENSE"
                       title="Vehicle & License Details"
                       description="Upload the required Driver and vehicle documents for verification."
-                      back={() =>
-                        setSignupStep(2)
-                      }
+
                     >
                       <div className="grid grid-cols-2 gap-2">
                         <UploadField showMissing={attemptedStep === signupStep}
@@ -1243,11 +1254,17 @@ function DriverLogin() {
                         />
                       </FieldLabel>
 
-                      <FieldLabel label="VEHICLE TYPE" error={registrationErrors.vehicleType} showError={attemptedStep === 3}>
-                        <select value={vehicleType} onChange={(e) => setVehicleType(e.target.value)} className={inputClass}>
-                          <option value="">Select vehicle type</option><option value="Auto">Auto</option><option value="Van">Van</option>
-                        </select>
-                      </FieldLabel>
+                      <fieldset className="captain-auth__vehicle-picker" aria-describedby={attemptedStep === 3 && registrationErrors.vehicleType ? "vehicle-type-error" : undefined}>
+                        <legend>Vehicle type</legend>
+                        <div className="captain-auth__vehicle-options">
+                          {["Auto", "Van"].map(type => (
+                            <button key={type} type="button" aria-pressed={vehicleType === type} className="captain-auth__identity-choice captain-auth__vehicle-option" onClick={() => setVehicleType(type)}>
+                              {type}{vehicleType === type && <CheckCircle2 size={16} aria-hidden="true" />}
+                            </button>
+                          ))}
+                        </div>
+                        {attemptedStep === 3 && registrationErrors.vehicleType && <p id="vehicle-type-error" role="alert" className="mt-2 text-sm text-red-700">{registrationErrors.vehicleType}</p>}
+                      </fieldset>
 
 
 
@@ -1279,9 +1296,7 @@ function DriverLogin() {
                       eyebrow="IDENTITY"
                       title="Verify Your Identity"
                       description="Choose the identity document you are submitting and upload both sides."
-                      back={() =>
-                        setSignupStep(3)
-                      }
+
                     >
                       <div className="grid grid-cols-1 min-[360px]:grid-cols-3 gap-2">
                         {IDENTITY_TYPES.map((type) => (
@@ -1338,9 +1353,7 @@ function DriverLogin() {
                       eyebrow="REVIEW"
                       title="Review Your Details"
                       description="Review your details before moving to email verification."
-                      back={() =>
-                        setSignupStep(4)
-                      }
+
                     >
                       <div className="space-y-2">
                         <ReviewItem
@@ -1394,9 +1407,7 @@ function DriverLogin() {
                       eyebrow="PROFILE PHOTO"
                       title="Add Your Profile Photo"
                       description="Upload a clear recent photo before we verify your email."
-                      back={() =>
-                        setSignupStep(5)
-                      }
+
                     >
                       <UploadField showMissing={attemptedStep === signupStep}
                         title="Profile Photo"
@@ -1437,9 +1448,7 @@ function DriverLogin() {
                       eyebrow="EMAIL VERIFICATION"
                       title="Verify Your Email"
                       description="Enter the OTP we sent to your registered email."
-                      back={() =>
-                        setSignupStep(6)
-                      }
+
                     >
                       <div className="captain-auth__otp-card">
                         <p className="text-xs font-black tracking-[0.1em] text-[#A0968A]">
@@ -1589,118 +1598,68 @@ function ContinueButton({
    UPLOAD FIELD
 ========================================================= */
 
-function UploadField({
-  showMissing = false,
-  disabled = false,
-  title,
-  file,
-  inputRef,
-  setFile,
-  circular = false,
-  wide = false,
-}) {
+function UploadField({ showMissing = false, disabled = false, title, file, inputRef, setFile, circular = false, wide = false }) {
   const [fileError, setFileError] = useState("");
-  const [
-    previewUrl,
-    setPreviewUrl,
-  ] =
-    useState("");
-
+  const [previewUrl, setPreviewUrl] = useState("");
+  const [cameraOpen, setCameraOpen] = useState(false);
+  const [cameraBusy, setCameraBusy] = useState(false);
+  const alive = useRef(false);
+  useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
   useEffect(() => {
-    if (!file) {
-      setPreviewUrl("");
-      return;
-    }
-
-    const url =
-      URL.createObjectURL(
-        file
-      );
-
+    if (!file) { setPreviewUrl(""); return; }
+    const url = URL.createObjectURL(file);
     setPreviewUrl(url);
-
-    return () => {
-      URL.revokeObjectURL(
-        url
-      );
-    };
+    return () => URL.revokeObjectURL(url);
   }, [file]);
 
-  return (
-    <div
-      className={
-        wide
-          ? "w-full"
-          : ""
-      }
-    >
-      <input
-        type="file"
-        disabled={disabled}
-        hidden
-        accept="image/jpeg,image/png,image/webp"
-        ref={inputRef}
-        onChange={(e) => {
-          if (disabled) { e.target.value = ""; return; }
-          const next = e.target.files?.[0]; if (!next) return;
-          const error = uploadError(next); setFileError(error);
-          if (!error) setFile(next);
-          e.target.value = "";
-        }}
-      />
-
-      <button
-        type="button"
-        disabled={disabled}
-        onClick={() =>
-          !disabled && inputRef.current?.click()
-        }
-        className="captain-auth__upload transition active:scale-[0.99]"
-      >
-        {file ? (
-          <>
-            {previewUrl && (
-              <img
-                src={previewUrl}
-                alt={title}
-                className={
-                  circular
-                    ? "h-20 w-20 rounded-full object-cover"
-                    : "h-16 w-16 rounded-[12px] object-cover"
-                }
-              />
-            )}
-
-            <p className="mt-2 max-w-full break-all text-xs font-black text-[#4E854A]">
-              {file.name}
-            </p>
-
-            <p className="captain-auth__upload-help">
-              Tap to replace
-            </p>
-          </>
-        ) : (
-          <>
-            <div className="captain-auth__upload-icon">
-              <Upload
-                size={21}
-                strokeWidth={1.8}
-              />
-            </div>
-
-            <p className="captain-auth__upload-title">
-              {title}
-            </p>
-
-            <p className="captain-auth__upload-help">
-              {disabled ? "Select document type first" : "Tap to upload"}
-            </p>
-          </>
-        )}
-      </button>
-      {!disabled && (fileError || (showMissing && uploadError(file))) && <p role="alert" className="mt-2 text-sm text-red-700">{fileError || uploadError(file)}</p>}
+  const acceptFile = (next) => {
+    if (disabled || !alive.current || !next) return;
+    const error = uploadError(next);
+    setFileError(error);
+    if (!error) setFile(next);
+  };
+  const takePhoto = async () => {
+    if (disabled || cameraBusy) return;
+    setFileError("");
+    if (!Capacitor.isNativePlatform()) { setCameraOpen(true); return; }
+    setCameraBusy(true);
+    try {
+      const photo = await Camera.getPhoto({ source: CameraSource.Camera, resultType: CameraResultType.DataUrl,
+        direction: circular ? CameraDirection.Front : CameraDirection.Rear, quality: 90, width: 1920, height: 1920, saveToGallery: false });
+      if (!alive.current || !photo.dataUrl?.startsWith("data:image/")) return;
+      const blob = await (await fetch(photo.dataUrl)).blob();
+      const extension = blob.type === "image/png" ? "png" : blob.type === "image/webp" ? "webp" : "jpg";
+      acceptFile(new File([blob], title.toLowerCase().replace(/\s+/g, "-") + "." + extension, { type: blob.type }));
+    } catch (error) {
+      if (alive.current && !/cancel/i.test(String(error?.message || ""))) setFileError("Camera could not open. Check camera permission or choose a file.");
+    } finally { if (alive.current) setCameraBusy(false); }
+  };
+  return <div className={wide ? "w-full min-w-0" : "min-w-0"}>
+    <input type="file" disabled={disabled} hidden accept="image/jpeg,image/png,image/webp" ref={inputRef}
+      onChange={e => { acceptFile(e.target.files?.[0]); e.target.value = ""; }} />
+    <div className="captain-auth__upload captain-auth__upload-card" aria-disabled={disabled}>
+      {file ? <>
+        {previewUrl && <img src={previewUrl} alt={title} className={circular ? "h-20 w-20 rounded-full object-cover" : "h-16 w-16 rounded-[12px] object-cover"} />}
+        <p className="captain-auth__upload-title">{title}</p>
+        <p className="max-w-full break-all text-xs font-bold text-[#4E854A]">{file.name}</p>
+      </> : <>
+        <div className="captain-auth__upload-icon"><Upload size={21} strokeWidth={1.8} /></div>
+        <p className="captain-auth__upload-title">{title}</p>
+        <p className="captain-auth__upload-help">{disabled ? "Select document type first" : "Choose an image"}</p>
+      </>}
+      <div className="captain-auth__upload-choices">
+        <button type="button" disabled={disabled || cameraBusy} aria-label={"Take photo for " + title} onClick={takePhoto}>
+          <CameraIcon size={16} aria-hidden="true" /> <span>Camera</span>
+        </button>
+        <button type="button" disabled={disabled || cameraBusy} aria-label={"Choose file for " + title} onClick={() => inputRef.current?.click()}>
+          <FolderOpen size={16} aria-hidden="true" /> <span>Files</span>
+        </button>
+      </div>
     </div>
-  );
+    {!disabled && (fileError || (showMissing && uploadError(file))) && <p role="alert" className="mt-2 text-sm text-red-700">{fileError || uploadError(file)}</p>}
+    {cameraOpen && !disabled && <SignupCameraCapture title={title} front={circular}
+      onCancel={() => setCameraOpen(false)} onCapture={next => { acceptFile(next); setCameraOpen(false); }} />}
+  </div>;
 }
 
 /* =========================================================

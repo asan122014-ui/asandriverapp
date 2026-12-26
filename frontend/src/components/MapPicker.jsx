@@ -18,28 +18,34 @@ const mapsReady = () => {
     typeof maps?.places?.SearchBox === "function";
 };
 
-export default function MapPicker({ onChange }) {
+export default function MapPicker({ onChange, initialLocation = null }) {
   const mapRef = useRef(null);
   const searchRef = useRef(null);
+  const mountedRef = useRef(false);
+  const selectionVersion = useRef(0);
 
-  const [marker, setMarker] = useState(defaultCenter);
-  const [address, setAddress] = useState("");
-  const [loadingLocation, setLoadingLocation] = useState(true);
+  const [marker, setMarker] = useState(() => initialLocation ? { lat: initialLocation.latitude, lng: initialLocation.longitude } : defaultCenter);
+  const [address, setAddress] = useState(() => initialLocation?.address || "");
+  const [loadingLocation, setLoadingLocation] = useState(!initialLocation);
   const [ready, setReady] = useState(mapsReady);
   const [mapsUnavailable, setMapsUnavailable] = useState(() => !import.meta.env.VITE_GOOGLE_MAPS_API_KEY);
 
   const center = useMemo(() => marker, [marker]);
 
+  useEffect(() => { mountedRef.current = true; return () => { mountedRef.current = false; selectionVersion.current++; }; }, []);
+
   /* ================= CURRENT LOCATION ================= */
 
   useEffect(() => {
-    if (!navigator.geolocation) {
+    if (initialLocation || !navigator.geolocation) {
       setLoadingLocation(false);
       return;
     }
 
+    const version = selectionVersion.current;
     navigator.geolocation.getCurrentPosition(
       (position) => {
+        if (!mountedRef.current || selectionVersion.current !== version) return;
         const lat = position.coords.latitude;
         const lng = position.coords.longitude;
 
@@ -79,13 +85,14 @@ export default function MapPicker({ onChange }) {
     if (typeof window.google?.maps?.Geocoder !== "function") return;
 
     const geocoder = new window.google.maps.Geocoder();
+    const version = ++selectionVersion.current;
 
     geocoder.geocode(
       {
         location: { lat, lng },
       },
       (results, status) => {
-        if (status === "OK" && results?.length) {
+        if (mountedRef.current && version === selectionVersion.current && status === "OK" && results?.length) {
           const formatted = results[0].formatted_address;
 
           setAddress(formatted);
@@ -139,6 +146,7 @@ export default function MapPicker({ onChange }) {
     const lng = place.geometry.location.lng();
 
     const formatted = place.formatted_address || place.name || "";
+    selectionVersion.current++;
 
     setMarker({ lat, lng });
     setAddress(formatted);

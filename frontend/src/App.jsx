@@ -101,7 +101,9 @@ function App() {
     if (onboardingBusy.current) return;
     onboardingBusy.current = true;
     try {
-      if (Capacitor.getPlatform() === "android") {
+      let alreadyCompleted = false;
+      try { alreadyCompleted = localStorage.getItem("asan_driver_onboarding_completed") === "true"; } catch { /* Storage unavailable. */ }
+      if (Capacitor.getPlatform() === "android" && !alreadyCompleted) {
         setOnboardingPermissions(true);
         const result = await requestCaptainOnboardingPermissions({
           platform: Capacitor.getPlatform(), geolocation: Geolocation, camera: Camera, push: PushNotifications,
@@ -786,7 +788,7 @@ function App() {
       {(!isLoaded && (loadError || mapsTimedOut || !import.meta.env.VITE_GOOGLE_MAPS_API_KEY)) && (
         <div
           role="status"
-          className="fixed inset-x-3 top-3 z-[100] mx-auto max-w-xl rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950 shadow-lg"
+          className="driver-map-unavailable fixed inset-x-3 top-3 z-[100] mx-auto max-w-xl rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950 shadow-lg"
         >
           Maps are unavailable, but you can keep using the driver app. Check the Google Maps API key and its website restrictions to restore map features.
         </div>
@@ -817,7 +819,7 @@ function App() {
         <Route
           path="/DriverLogin"
           element={
-            <DriverLogin />
+            <DriverLogin onBackToIntro={() => setShowDriverOnboarding(true)} />
           }
         />
 

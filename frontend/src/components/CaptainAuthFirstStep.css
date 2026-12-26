@@ -1,0 +1,192 @@
+.captain-auth {
+  width: 100%; min-height: 100dvh; background: #fff; color: #111;
+  font-family: "ASAN Onboarding Manrope", "Segoe UI", sans-serif;
+}
+.captain-auth__inner {
+  min-height: 100dvh; max-width: 475px; width: 100%; margin-inline: auto;
+  display: flex; flex-direction: column; padding: 16px 22px max(18px, env(safe-area-inset-bottom));
+}
+.captain-auth__header { flex: 0 0 auto; }
+.captain-auth__back {
+  display: grid; place-items: center; width: 44px; height: 44px; margin-left: -10px;
+  padding: 0; color: #111; background: transparent; border: 0;
+}
+.captain-auth__back:disabled { opacity: .5; }
+.captain-auth__progress { margin-top: 4px; }
+.captain-auth__progress p { margin: 0 0 8px; font-size: 16px; font-weight: 800; line-height: 1.2; }
+.captain-auth__segments { display: flex; gap: 6px; }
+.captain-auth__segments span { height: 8px; flex: 1; border-radius: 99px; background: #e4e5e6; }
+.captain-auth__segments .is-current { background: #ffc300; }
+.captain-auth__form { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.captain-auth__content { display: flex; flex-direction: column; align-items: center; width: 100%; }
+.captain-auth--signin .captain-auth__content { padding-top: clamp(14px, 5dvh, 42px); }
+.captain-auth--signup .captain-auth__content { padding-top: clamp(15px, 4dvh, 29px); }
+.captain-auth__copy { text-align: center; width: 100%; }
+.captain-auth__copy h1 { font-size: clamp(25px, 7vw, 32px); line-height: 1.14; font-weight: 800; letter-spacing: -.035em; margin: 0; }
+.captain-auth__copy p { font-size: clamp(14px, 4.1vw, 17px); font-weight: 500; line-height: 1.35; letter-spacing: -.02em; max-width: 270px; margin: 8px auto 0; color: #333; }
+.captain-auth__illustration { position: relative; width: min(200px, 68%); height: clamp(86px, 18dvh, 130px); display: grid; place-items: center; flex: 0 0 auto; margin: 14px auto 16px; }
+.captain-auth__halo { position: absolute; inset: auto 0 10%; height: 46%; border-radius: 100px; background: #fff4d5; }
+.captain-auth__hero-icon { position: relative; width: 49%; height: 80%; color: #ffc000; fill: none; stroke-linejoin: round; }
+.captain-auth__rays { position: absolute; top: 3%; right: 14%; width: 36px; height: 34px; }
+.captain-auth__rays i { position: absolute; display: block; height: 4px; width: 16px; border-radius: 5px; background: #ffc000; }
+.captain-auth__rays i:nth-child(1) { transform: rotate(-72deg); top: 3px; left: 0; }
+.captain-auth__rays i:nth-child(2) { transform: rotate(-43deg); top: 12px; left: 12px; }
+.captain-auth__rays i:nth-child(3) { transform: rotate(-18deg); top: 24px; left: 22px; }
+.captain-auth--signin .captain-auth__illustration { margin-top: 0; margin-bottom: 26px; }
+.captain-auth__fields { width: 100%; display: grid; gap: 12px; }
+.captain-auth--signin .captain-auth__fields { margin-top: clamp(20px, 5dvh, 36px); }
+.captain-auth__field-wrap { min-width: 0; }
+.captain-auth__field { display: flex; align-items: center; gap: 12px; padding: 0 13px; min-height: 49px; border: 1px solid #e1e2e5; border-radius: 11px; color: #151515; background: #fff; }
+.captain-auth__field svg { flex: 0 0 22px; }
+.captain-auth__field:focus-within { border-color: #ffc000; outline: 1px solid #ffc000; }
+.captain-auth__field--invalid { border-color: #dc2626; }
+.captain-auth__field input { border: 0; outline: 0 !important; box-shadow: none !important; width: 100%; min-width: 0; min-height: 44px; flex: 1; padding: 0; margin: 0; font-size: 16px; font-weight: 500; color: #111; background: transparent; }
+.captain-auth__field input::placeholder { color: #454545; opacity: 1; }
+.captain-auth__prefix { border-inline: 1px solid #e5e5e5; padding: 0 9px; font-weight: 800; font-size: 15px; }
+.captain-auth__error { font-size: 12px; margin: 5px 0 0; color: #b91c1c; text-align: left; line-height: 1.4; }
+.captain-auth__footer { margin-top: auto; padding-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+.captain-auth__switch { margin: 0; text-align: center; font-size: 13px; line-height: 1.4; color: #333; }
+.captain-auth__switch button { padding: 0 3px; min-height: 32px !important; color: #111; text-decoration: underline; font-weight: 800; }
+.captain-auth__submit { min-height: 53px; width: 100%; border-radius: 15px; background: #ffc400; color: #111; font-size: 19px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 12px; border: 0; }
+.captain-auth__submit:disabled { cursor: not-allowed; opacity: .9; }
+.captain-auth__submit:focus-visible, .captain-auth__back:focus-visible, .captain-auth__switch button:focus-visible { outline: 2px solid #765800; outline-offset: 2px; }
+@media (max-height: 700px) {
+  .captain-auth__inner { padding-top: 6px; padding-bottom: 12px; }
+  .captain-auth__header { min-height: 42px; }
+  .captain-auth--signup .captain-auth__content { padding-top: 12px; }
+  .captain-auth__illustration { height: 84px; margin-block: 8px 10px; }
+  .captain-auth__copy h1 { font-size: 23px; }
+  .captain-auth__copy p { font-size: 14px; margin-top: 5px; }
+  .captain-auth__fields { gap: 8px; }
+  .captain-auth__field { min-height: 45px; }
+  .captain-auth__footer { padding-top: 12px; gap: 4px; }
+  .captain-auth__submit { min-height: 48px; font-size: 17px; }
+}
+
+body:has(.captain-auth) .driver-map-unavailable { display: none; }
+
+/* Sign-in has fewer fields and retains the larger reference illustration. */
+@media (max-height: 700px) {
+  .captain-auth--signin .captain-auth__illustration { height: clamp(95px, 20dvh, 125px); margin-bottom: 20px; }
+  .captain-auth--signin .captain-auth__copy h1 { font-size: clamp(24px, 7vw, 30px); }
+}
+@media (max-width: 360px) {
+  .captain-auth__inner { padding-inline: 18px; }
+  .captain-auth__field { gap: 7px; padding-inline: 9px; }
+  .captain-auth__prefix { padding-inline: 7px; }
+  .captain-auth__field input::placeholder { font-size: 14px; }
+}
+/* Sign-in: warm brand wash, distinctive verification illustration and clear form. */
+.captain-auth--signin {
+  background: linear-gradient(180deg,#fff1cf 0%,#fff9ec 26%,#ffffff 57%,#ffffff 100%);
+}
+.captain-auth--signin .captain-auth__header { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; }
+.captain-auth__signin-logo { width: min(100%, 208px); height: auto; justify-self: center; margin: 1px auto 0; }
+.captain-auth--signin .captain-auth__content { padding-top: clamp(16px, 5dvh, 40px); }
+.captain-auth__email-art { width: min(250px, 80%); height: auto; margin: 0 auto 18px; }
+.captain-auth__email-art svg { display: block; width: 100%; height: auto; }
+.captain-auth--signin .captain-auth__copy h1 { font-size: clamp(27px, 7.4vw, 34px); }
+.captain-auth--signin .captain-auth__copy p { margin-top: 8px; max-width: 250px; }
+.captain-auth--signin .captain-auth__fields { margin-top: clamp(18px, 4.4dvh, 30px); }
+.captain-auth__email-label { margin: 0 0 6px; font-size: 13px; font-weight: 700; text-align: left; color: #343434; }
+.captain-auth--signin .captain-auth__fields { gap: 0; }
+.captain-auth--signin .captain-auth__field { min-height: 52px; border-radius: 13px; border-color: #ddd7ca; box-shadow: 0 3px 10px #49391f06; }
+.captain-auth--signin .captain-auth__field:focus-within { border-color: #ffc300; }
+.captain-auth__secure { display: flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 12px; line-height: 1.35; color: #5d5543; }
+.captain-auth__secure svg { flex: 0 0 auto; color: #a57b06; }
+.captain-auth--signin .captain-auth__submit { background:#ffd400; }
+.captain-auth--signin .captain-auth__submit:disabled { opacity: .9; }
+.captain-auth--signin .captain-auth__switch button { color: #9b6b00; }
+@media (max-height: 630px) {
+  .captain-auth__signin-logo { width: min(100%, 173px); }
+  .captain-auth--signin .captain-auth__content { padding-top: 12px; }
+  .captain-auth__email-art { width: min(194px, 66%); margin-bottom: 11px; }
+  .captain-auth--signin .captain-auth__copy h1 { font-size: 25px; }
+  .captain-auth--signin .captain-auth__fields { margin-top: 18px; }
+}
+
+/* Signup uses the same visual language as sign-in, with space for all three required fields. */
+.captain-auth--signup { background: linear-gradient(180deg,#fff1cf 0%,#fff9ec 28%,#fff 60%,#fff 100%); }
+.captain-auth--signup .captain-auth__header { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; }
+.captain-auth--signup .captain-auth__progress { grid-column: 1 / -1; margin-top: 12px; }
+.captain-auth--signup .captain-auth__progress p { font-size: 14px; }
+.captain-auth--signup .captain-auth__segments span { height: 7px; }
+.captain-auth--signup .captain-auth__content { padding-top: clamp(12px, 2.8dvh, 24px); }
+.captain-auth--signup .captain-auth__copy h1 { font-size: clamp(25px, 7.1vw, 32px); }
+.captain-auth__details-art { width: min(206px, 65%); margin: 5px auto 12px; }
+.captain-auth__details-art svg { width: 100%; height: auto; display: block; }
+.captain-auth--signup .captain-auth__field { border-radius: 12px; border-color: #ddd7ca; box-shadow: 0 3px 10px #49391f06; }
+.captain-auth--signup .captain-auth__field:focus-within { border-color: #ffc300; }
+.captain-auth--signup .captain-auth__field--invalid { border-color: #dc2626; }
+.captain-auth--signup .captain-auth__submit { background:#ffd400; }
+.captain-auth--signup .captain-auth__switch button { color:#9b6b00; }
+@media (max-height: 700px) {
+  .captain-auth--signup .captain-auth__signin-logo { width: min(100%, 173px); }
+  .captain-auth--signup .captain-auth__progress { margin-top: 4px; }
+  .captain-auth--signup .captain-auth__content { padding-top: 11px; }
+  .captain-auth__details-art { width: min(164px, 60%); margin: 3px auto 9px; }
+  .captain-auth--signup .captain-auth__copy h1 { font-size: 24px; }
+  .captain-auth--signup .captain-auth__footer { padding-top: 9px; }
+}
+@media (max-height: 560px) {
+  .captain-auth--signup .captain-auth__inner { padding-top: 4px; }
+  .captain-auth--signup .captain-auth__back { min-height: 40px; height: 40px; }
+  .captain-auth--signup .captain-auth__progress p { margin-bottom: 5px; font-size: 13px; }
+  .captain-auth--signup .captain-auth__content { padding-top: 8px; }
+  .captain-auth--signup .captain-auth__copy h1 { font-size: 22px; }
+  .captain-auth--signup .captain-auth__copy p { font-size: 13px; }
+  .captain-auth__details-art { width: min(135px, 55%); margin-bottom: 5px; }
+  .captain-auth--signup .captain-auth__fields { gap: 6px; }
+  .captain-auth--signup .captain-auth__footer { padding-top: 6px; }
+}
+
+/* The remaining Captain registration pages share step 1's header, progress and brand colors. */
+.captain-auth--later .captain-auth__inner { max-width: 475px; }
+.captain-auth--later .captain-auth__progress { margin-top: 12px; }
+.captain-auth__segments .is-complete { background: #ffc300; }
+.captain-auth__stage { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.captain-auth__step-frame { flex: 1; display: flex; flex-direction: column; min-width: 0; padding-top: 22px; }
+.captain-auth__stage-copy { text-align: center; margin-bottom: 23px; }
+.captain-auth__stage-copy h2 { margin: 0; font-size: clamp(24px, 6.7vw, 31px); font-weight: 800; line-height: 1.15; letter-spacing: -.035em; }
+.captain-auth__stage-copy p { max-width: 310px; margin: 7px auto 0; font-size: 15px; font-weight: 500; line-height: 1.4; color: #333; }
+.captain-auth__stage-art { position: relative; display: grid; place-items: center; width: 152px; height: 90px; margin: 12px auto 0; }
+.captain-auth__stage-art::before { content: ""; position: absolute; inset: 39px 0 10px; background: #fff0c0; border-radius: 100px; }
+.captain-auth__stage-art svg { color: #e0ae00; width: 62px; height: 62px; position: relative; stroke-width: 1.65; fill: #fff9e8; }
+.captain-auth__stage-art::after { content: ""; position: absolute; right: 27px; top: 8px; width: 8px; height: 8px; background: #ffcb17; border-radius: 100%; box-shadow: 14px 12px 0 -2px #ffcb17; }
+.captain-auth__stage-fields { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.captain-auth__stage-fields > .captain-auth__submit { margin-top: auto; flex-shrink: 0; }
+.captain-auth__stage-fields > .captain-auth__step-actions { margin-top: auto; flex-shrink: 0; padding-top: 20px; }
+.captain-auth__step-actions .captain-auth__submit { margin: 0; }
+.captain-auth__stage-fields > .captain-auth__continue { margin-top: auto; padding-top: 20px; }
+.captain-auth__stage-fields > .captain-auth__continue .captain-auth__submit { margin: 0; }
+.captain-auth__stage .captain-auth__stage-field { margin-block: 10px 7px; }
+.captain-auth__stage-field > label { display: block; color: #252525; font-weight: 700; font-size: 13px; margin-bottom: 5px; text-transform: none; letter-spacing: 0; }
+.captain-auth__stage-field input,.captain-auth__stage-field select { border: 1px solid #ddd7ca; min-height: 50px; width: 100%; background: white; border-radius: 12px; font-size: 16px; font-weight: 500; color: #111; margin: 0; padding: 12px 14px; box-shadow: none; }
+.captain-auth__stage-field :is(input,select):focus { border-color: #ffc300; outline: 1px solid #ffc300 !important; outline-offset: 0; }
+.captain-auth__stage-field :is(input,select)[aria-invalid="true"] { border-color: #dc2626; }
+.captain-auth__stage-field input::placeholder { color: #666; }
+.captain-auth__upload { display: flex; width: 100%; flex-direction: column; justify-content: center; align-items: center; min-height: 114px; border: 1px dashed #d9c586; border-radius: 13px; background: #fffdf6; padding: 13px 8px; text-align: center; gap: 2px; }
+.captain-auth__upload:hover { border-color: #d9ac00; }
+.captain-auth__upload-icon { width: 40px; height: 40px; background: #fff1bc; color: #9c7900; border-radius: 11px; display: grid; place-items: center; }
+.captain-auth__upload-title { font-size: 13px; font-weight: 800; color: #111; margin-top: 6px; }
+.captain-auth__upload-help { font-size: 12px; color: #5a554b; }
+.captain-auth__review-card { border: 1px solid #e3ded4; border-radius: 12px; padding: 11px 13px; background: #fff; }
+.captain-auth__review-card p:first-child { font-size: 12px; font-weight: 700; color: #64605a; letter-spacing: 0; }
+.captain-auth__review-card p:last-child { font-size: 14px; font-weight: 700; color: #171717; }
+.captain-auth__identity-choice { min-height: 48px; font-size: 14px; border-radius: 12px; }
+.captain-auth__identity-choice[aria-pressed="true"] { background: #fff2b8; border-color: #e6b700; color: #16110a; }
+.captain-auth__identity-choice[aria-pressed="false"] { background: #fff; border-color: #ded8cd; color: #333; }
+.captain-auth__otp-card { padding: 14px; border-radius: 13px; border: 1px solid #e4dccb; background: #fffdf6; }
+.captain-auth__otp-input { text-align: center; letter-spacing: .16em; font-size: 23px !important; font-weight: 800 !important; }
+.captain-auth__resend { margin-top: 16px; display: flex; gap: 7px; justify-content: center; width: 100%; font-size: 13px; font-weight: 800; color: #876000; }
+.captain-auth__resend:disabled { color: #797979; }
+.captain-auth--later .captain-auth__submit:disabled { opacity: .65; }
+@media (max-height:700px) {
+ .captain-auth--later .captain-auth__progress { margin-top: 5px; }
+ .captain-auth__step-frame { padding-top: 14px; }
+ .captain-auth__stage-copy { margin-bottom: 14px; }
+ .captain-auth__stage-art { height: 65px; margin-top: 7px; width: 126px; }
+ .captain-auth__stage-art svg { width: 47px; height: 47px; }
+ .captain-auth__stage-art::before { inset: 28px 0 4px; }
+ .captain-auth__stage-copy p { font-size: 14px; }
+}

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useCaptainDialogs } from "./CaptainDialogs";
+import { Camera as CameraIcon } from "lucide-react";
 
 function CameraCapture({ onCapture, onCancel }) {
   const { showNotice } = useCaptainDialogs();
@@ -160,18 +161,19 @@ function CameraCapture({ onCapture, onCancel }) {
 
   if (previewUrl) {
     return (
-      <div className="fixed inset-0 z-50 bg-black flex flex-col">
+      <div className="captain-trip-camera">
+      <header className="captain-trip-camera__header"><CameraIcon aria-hidden="true"/><h2>Verification photo</h2></header>
         <img
           src={previewUrl}
           alt="Preview"
           className="flex-1 w-full object-contain bg-black"
         />
 
-        <div className="bg-white p-5 flex gap-3">
+        <div className="captain-trip-camera__actions">
           <button
             onClick={retakePhoto}
             disabled={isCapturing}
-            className="flex-1 py-3 rounded-lg bg-gray-200 font-medium disabled:opacity-50"
+            type="button"
           >
             Retake
           </button>
@@ -179,9 +181,9 @@ function CameraCapture({ onCapture, onCancel }) {
           <button
             onClick={confirmPhoto}
             disabled={isCapturing}
-            className="flex-1 py-3 rounded-lg bg-yellow-400 font-bold disabled:opacity-50"
+            type="button"
           >
-            {isCapturing ? "Uploading..." : "OK"}
+            {isCapturing ? "Uploading..." : "Use photo"}
           </button>
         </div>
       </div>
@@ -191,7 +193,8 @@ function CameraCapture({ onCapture, onCancel }) {
   // ================= CAMERA SCREEN =================
 
   return (
-    <div className="fixed inset-0 z-50 bg-black flex flex-col">
+    <div className="captain-trip-camera">
+      <header className="captain-trip-camera__header"><CameraIcon aria-hidden="true"/><h2>Verification photo</h2></header>
       <video
         ref={videoRef}
         autoPlay
@@ -206,14 +209,14 @@ function CameraCapture({ onCapture, onCancel }) {
 
       <canvas ref={canvasRef} className="hidden" />
 
-      <div className="bg-white p-5 flex gap-3">
+      <div className="captain-trip-camera__actions">
         <button
           onClick={() => {
             stopCamera();
             onCancel();
           }}
           disabled={isCapturing}
-          className="flex-1 py-3 rounded-lg bg-gray-200 font-medium disabled:opacity-50"
+          type="button"
         >
           Cancel
         </button>
@@ -221,7 +224,7 @@ function CameraCapture({ onCapture, onCancel }) {
         <button
           onClick={capturePhoto}
           disabled={!cameraReady || isCapturing}
-          className="flex-1 py-3 rounded-lg bg-yellow-400 font-bold disabled:opacity-50"
+          type="button"
         >
           Capture
         </button>

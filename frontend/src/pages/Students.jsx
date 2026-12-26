@@ -18,6 +18,7 @@ import {
   CircleDot,
   UserCheck,
 } from "lucide-react";
+import "./CaptainRidePages.css";
 
 import {
   useNavigate,
@@ -367,13 +368,13 @@ function Students() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#FFF9EE] flex items-center justify-center">
+      <div className="captain-ride-page captain-ride-page--center captain-ride-page--loading">
 
         <div className="flex flex-col items-center">
 
-          <div className="h-9 w-9 rounded-full border-[3px] border-[#FFB000] border-t-transparent animate-spin" />
+          <div className="h-9 w-9 rounded-full border-[3px] border-[#FFD400] border-t-transparent animate-spin" />
 
-          <p className="mt-4 text-[9px] font-semibold text-[#8C8276]">
+          <p className="mt-4 captain-ride-text--body font-semibold text-[#534C40]">
             Loading students...
           </p>
         </div>
@@ -386,41 +387,40 @@ function Students() {
   ======================================================= */
 
   return (
-    <div className="min-h-screen bg-[#FFF9EE] flex justify-center">
+    <div className="captain-ride-page">
 
-      <div className="relative min-h-screen w-full max-w-[475px] overflow-hidden bg-[#FFF9EE] pb-24">
+      <div className="captain-ride-page__shell captain-ride-page__shell--tabs">
 
         {/* =================================================
             BACKGROUND
         ================================================= */}
 
-        <div className="pointer-events-none absolute -right-[135px] -top-[155px] h-[330px] w-[330px] rounded-full bg-[#FFEDB9]/75" />
 
-        <div className="pointer-events-none absolute -left-[190px] top-[560px] h-[300px] w-[300px] rounded-full bg-[#FFF2D1]/45" />
 
         {/* =================================================
             HEADER
         ================================================= */}
 
-        <header className="relative z-10 px-5 pt-5">
+        <div className="captain-ride-page__scroll">
+        <header className="captain-ride-page__header">
 
           <div className="flex items-center gap-2">
 
             <Users
               size={13}
-              className="text-[#B87700]"
+              className="text-[#171717]"
             />
 
-            <p className="text-[8px] font-black tracking-[0.16em] text-[#B87700]">
+            <p className="captain-ride-text--small font-extrabold tracking-[0.16em] text-[#171717]">
               ASSIGNED STUDENTS
             </p>
           </div>
 
-          <h1 className="mt-2 text-[24px] font-black text-black">
+          <h1 className="mt-2 captain-ride-text--heading font-extrabold text-black">
             My Students
           </h1>
 
-          <p className="mt-1.5 text-[9px] leading-[1.6] text-[#8C8276]">
+          <p className="mt-1.5 captain-ride-text--body leading-[1.6] text-[#534C40]">
             {studentsData.length} students currently assigned to you.
           </p>
         </header>
@@ -429,7 +429,7 @@ function Students() {
             CONTENT
         ================================================= */}
 
-        <main className="relative z-10 mt-5 px-4">
+        <main className="captain-ride-page__main">
 
           {/* =================================================
               SEARCH
@@ -437,16 +437,16 @@ function Students() {
 
           <div className="mt-4">
 
-            <div className="flex h-11 items-center gap-2.5 rounded-[14px] border border-[#EEE3D1] bg-white px-3.5">
+            <div className="captain-ride-page__search">
 
               <Search
                 size={15}
-                className="shrink-0 text-[#A97000]"
+                className="shrink-0 text-[#514A3F]"
               />
 
               <input
                 type="text"
-                placeholder="Search student or school..."
+                aria-label="Search student or school" placeholder="Search student or school..."
                 value={
                   search
                 }
@@ -458,7 +458,7 @@ function Students() {
                       .value
                   )
                 }
-                className="min-w-0 flex-1 bg-transparent text-[8.5px] font-semibold text-black outline-none placeholder:text-[#AAA095]"
+                className="captain-ride-page__search-input"
               />
 
               {search && (
@@ -467,7 +467,7 @@ function Students() {
                   onClick={() =>
                     setSearch("")
                   }
-                  className="text-[7px] font-black text-[#A97000]"
+                  className="captain-ride-page__clear"
                 >
                   CLEAR
                 </button>
@@ -481,17 +481,17 @@ function Students() {
 
           <div className="mb-3 mt-5 px-1">
 
-            <p className="text-[8px] font-black tracking-[0.15em] text-[#B87700]">
+            <p className="captain-ride-text--small font-extrabold tracking-[0.15em] text-[#171717]">
               STUDENT LIST
             </p>
 
-            <div className="mt-1 flex items-end justify-between">
+            <div className="mt-1 flex flex-wrap items-end justify-between gap-2">
 
-              <h2 className="text-[18px] font-black text-black">
+              <h2 className="captain-ride-text--section font-extrabold text-black">
                 Assigned Students
               </h2>
 
-              <p className="text-[7px] font-bold text-[#91877C]">
+              <p className="captain-ride-text--small font-bold text-[#5B5248]">
                 {filteredStudents.length} SHOWN
               </p>
             </div>
@@ -502,13 +502,13 @@ function Students() {
           ================================================= */}
 
           {error && (
-            <div className="mb-3 rounded-[17px] border border-[#F0D1CC] bg-white p-4 text-center">
+            <div className="mb-3 rounded-[17px] border border-[#F0D1CC] bg-[#FFFDFA] p-4 text-center captain-ride-page__card">
 
-              <p className="text-[9px] font-black text-[#A64D45]">
+              <p className="captain-ride-text--body font-extrabold text-[#A64D45]">
                 Unable to load students
               </p>
 
-              <p className="mt-1 text-[7px] leading-4 text-[#9A756F]">
+              <p className="mt-1 captain-ride-text--small leading-normal text-[#9A756F]">
                 {error}
               </p>
 
@@ -517,7 +517,7 @@ function Students() {
                 onClick={
                   fetchStudents
                 }
-                className="mt-3 rounded-[11px] bg-[#FFB000] px-4 py-2.5 text-[7px] font-black text-black"
+                className="mt-3 rounded-[11px] bg-[#FFD400] px-4 py-2.5 captain-ride-text--small font-extrabold text-black"
               >
                 TRY AGAIN
               </button>
@@ -531,21 +531,21 @@ function Students() {
           {!error &&
             filteredStudents.length ===
               0 && (
-              <div className="rounded-[20px] border border-[#EEE3D1] bg-white py-12 text-center">
+              <div className="rounded-[20px] border border-[#E9DFCE] bg-[#FFFDFA] py-12 text-center captain-ride-page__card">
 
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[15px] bg-[#FFF0C5]">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[15px] bg-[#FFF0BD] captain-ride-page__icon">
 
                   <Users
                     size={20}
-                    className="text-[#A97000]"
+                    className="text-[#514A3F]"
                   />
                 </div>
 
-                <h3 className="mt-3 text-[12px] font-black text-black">
+                <h3 className="mt-3 captain-ride-text--label font-extrabold text-black">
                   No students found
                 </h3>
 
-                <p className="mt-1 text-[7.5px] text-[#91877C]">
+                <p className="mt-1 captain-ride-text--small text-[#5B5248]">
                   Try another name or school.
                 </p>
               </div>
@@ -581,7 +581,7 @@ function Students() {
                         key={
                           student._id
                         }
-                        className="rounded-[18px] border border-[#EEE3D1] bg-white p-4"
+                        className="rounded-[18px] border border-[#E9DFCE] bg-[#FFFDFA] p-4 captain-ride-page__card"
                       >
 
                         {/* =================================================
@@ -592,9 +592,9 @@ function Students() {
 
                           {/* AVATAR */}
 
-                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[#FFF0C5]">
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[#FFF0BD] captain-ride-page__icon">
 
-                            <span className="text-[10px] font-black text-[#A97000]">
+                            <span className="captain-ride-text--body font-extrabold text-[#514A3F]">
                               {getInitials(
                                 student.name
                               )}
@@ -605,11 +605,11 @@ function Students() {
 
                           <div className="min-w-0 flex-1">
 
-                            <div className="flex items-start justify-between gap-2">
+                            <div className="flex items-start justify-between gap-2 flex-wrap">
 
                               <div className="min-w-0">
 
-                                <h3 className="truncate text-[11px] font-black text-black">
+                                <h3 className="break-words captain-ride-text--label font-extrabold text-black">
                                   {student.name ||
                                     "Student"}
                                 </h3>
@@ -618,10 +618,10 @@ function Students() {
 
                                   <School
                                     size={10}
-                                    className="shrink-0 text-[#A97000]"
+                                    className="shrink-0 text-[#514A3F]"
                                   />
 
-                                  <p className="truncate text-[7px] text-[#91877C]">
+                                  <p className="break-words captain-ride-text--small text-[#5B5248]">
                                     {student.grade ||
                                       "-"}
                                     {" • "}
@@ -635,7 +635,7 @@ function Students() {
                               {/* STATUS */}
 
                               <span
-                                className={`flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-[6px] font-black ${status.className}`}
+                                className={`flex shrink-0 items-center gap-1 rounded-full px-2 py-1 captain-ride-text--xs font-extrabold ${status.className}`}
                               >
                                 <StatusIcon
                                   size={9}
@@ -650,14 +650,14 @@ function Students() {
                             {/* NEXT PICKUP */}
 
                             {isNext && (
-                              <div className="mt-2 inline-flex items-center gap-1 rounded-full bg-[#FFF0C5] px-2 py-1">
+                              <div className="mt-2 inline-flex items-center gap-1 rounded-full bg-[#FFF0BD] px-2 py-1">
 
                                 <Navigation
                                   size={8}
-                                  className="text-[#A97000]"
+                                  className="text-[#514A3F]"
                                 />
 
-                                <span className="text-[6px] font-black text-[#936200]">
+                                <span className="captain-ride-text--xs font-extrabold text-[#171400]">
                                   NEXT PICKUP
                                 </span>
                               </div>
@@ -708,114 +708,27 @@ function Students() {
               </div>
             )}
         </main>
+        </div>
 
         {/* =================================================
             BOTTOM NAV
         ================================================= */}
 
-        <div className="fixed bottom-3 left-1/2 z-50 w-[calc(100%-24px)] max-w-[451px] -translate-x-1/2">
-
-          <nav className="grid grid-cols-4 rounded-[20px] border border-[#E9DDC9] bg-white/95 px-2 py-2 shadow-[0_12px_35px_rgba(60,45,20,0.12)] backdrop-blur-md">
-
+          <nav className="captain-ride-page__nav" aria-label="Main navigation">
             {[
-              {
-                icon:
-                  Home,
-
-                label:
-                  "Home",
-
-                path:
-                  "/dashboard",
-              },
-
-              {
-                icon:
-                  Users,
-
-                label:
-                  "Students",
-
-                path:
-                  "/students",
-              },
-
-              {
-                icon:
-                  Clock,
-
-                label:
-                  "Trips",
-
-                path:
-                  "/trips",
-              },
-
-              {
-                icon:
-                  User,
-
-                label:
-                  "Profile",
-
-                path:
-                  "/profile",
-              },
-            ].map(
-              (
-                item
-              ) => {
-                const Icon =
-                  item.icon;
-
-                const active =
-                  item.label ===
-                  "Students";
-
-                return (
-                  <button
-                    key={
-                      item.label
-                    }
-                    type="button"
-                    onClick={() =>
-                      navigate(
-                        item.path
-                      )
-                    }
-                    className={`flex flex-col items-center justify-center rounded-[14px] py-1.5 ${
-                      active
-                        ? "bg-[#FFF0C5]"
-                        : ""
-                    }`}
-                  >
-
-                    <Icon
-                      size={17}
-                      className={
-                        active
-                          ? "text-[#A97000]"
-                          : "text-[#8A8177]"
-                      }
-                    />
-
-                    <span
-                      className={`mt-1 text-[6.5px] font-black ${
-                        active
-                          ? "text-[#A97000]"
-                          : "text-[#8A8177]"
-                      }`}
-                    >
-                      {
-                        item.label
-                      }
-                    </span>
-                  </button>
-                );
-              }
-            )}
+              { icon: Home, label: "Home", path: "/dashboard" },
+              { icon: Users, label: "Students", path: "/students" },
+              { icon: Clock, label: "Trips", path: "/trips" },
+              { icon: User, label: "Profile", path: "/profile" },
+            ].map(({ icon: Icon, label, path }) => (
+              <button key={path} type="button" className="captain-ride-page__nav-item"
+                aria-current={label === "Students" ? "page" : undefined}
+                onClick={() => navigate(path)}>
+                <span className="captain-ride-page__nav-icon"><Icon size={21} strokeWidth={label === "Students" ? 2.2 : 1.9} aria-hidden="true" /></span>
+                <span>{label}</span>
+              </button>
+            ))}
           </nav>
-        </div>
       </div>
     </div>
   );
@@ -831,25 +744,25 @@ function LocationBlock({
   location,
 }) {
   return (
-    <div className="min-w-0 rounded-[12px] bg-[#FFF9EE] px-3 py-2.5">
+    <div className="min-w-0 rounded-[12px] bg-[#F4F0E8] px-3 py-2.5">
 
       <div className="flex items-center gap-1.5">
 
         <MapPin
           size={10}
-          className="shrink-0 text-[#A97000]"
+          className="shrink-0 text-[#514A3F]"
         />
 
-        <p className="text-[6px] font-black uppercase text-[#91877C]">
+        <p className="captain-ride-text--xs font-extrabold uppercase text-[#5B5248]">
           {label}
         </p>
       </div>
 
-      <p className="mt-1.5 text-[8px] font-black text-black">
+      <p className="mt-1.5 captain-ride-text--small font-extrabold text-black">
         {time}
       </p>
 
-      <p className="mt-0.5 line-clamp-2 text-[6.5px] leading-[1.4] text-[#8A8177]">
+      <p className="mt-0.5 break-words captain-ride-text--xs leading-[1.4] text-[#534C40]">
         {location}
       </p>
     </div>

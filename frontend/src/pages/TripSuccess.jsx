@@ -10,6 +10,7 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
+import "./CaptainRidePages.css";
 
 import confetti from "canvas-confetti";
 
@@ -103,20 +104,20 @@ function TripSuccess() {
 
   if (!trip) {
     return (
-      <div className="min-h-screen bg-[#FFF9EE] flex items-center justify-center px-5">
+      <div className="captain-ride-page captain-ride-page--center">
 
-        <div className="w-full max-w-[420px] rounded-[22px] border border-[#EEE3D1] bg-white p-6 text-center">
+        <div className="w-full max-w-[420px] rounded-[22px] border border-[#E9DFCE] bg-[#FFFDFA] p-6 text-center captain-ride-page__card">
 
           <ShieldCheck
             size={24}
-            className="mx-auto text-[#A97000]"
+            className="mx-auto text-[#514A3F]"
           />
 
-          <h2 className="mt-3 text-[15px] font-black text-black">
+          <h2 className="mt-3 captain-ride-text--large font-extrabold text-black">
             Trip data unavailable
           </h2>
 
-          <p className="mt-1 text-[8px] leading-[1.6] text-[#8C8276]">
+          <p className="mt-1 captain-ride-text--small leading-[1.6] text-[#534C40]">
             We couldn't find the completed trip information.
           </p>
 
@@ -127,7 +128,7 @@ function TripSuccess() {
                 "/dashboard"
               )
             }
-            className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-[14px] bg-[#FFB000] text-[8px] font-black text-black"
+            className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-[14px] bg-[#FFD400] captain-ride-text--small font-extrabold text-black"
           >
             <Home
               size={14}
@@ -145,17 +146,15 @@ function TripSuccess() {
   ======================================================= */
 
   return (
-    <div className="min-h-screen bg-[#FFF9EE] flex justify-center">
+    <div className="captain-ride-page">
 
-      <div className="relative flex min-h-screen w-full max-w-[475px] items-center justify-center overflow-hidden bg-[#FFF9EE] px-5">
+      <div className="captain-ride-page__shell captain-ride-page__shell--center">
 
         {/* =================================================
             BACKGROUND
         ================================================= */}
 
-        <div className="pointer-events-none absolute -right-[140px] -top-[150px] h-[340px] w-[340px] rounded-full bg-[#FFEDB9]/80" />
 
-        <div className="pointer-events-none absolute -left-[180px] bottom-[40px] h-[280px] w-[280px] rounded-full bg-[#FFF2D1]/55" />
 
         {/* =================================================
             SUCCESS CARD
@@ -163,7 +162,7 @@ function TripSuccess() {
 
         <div className="relative z-10 w-full">
 
-          <section className="rounded-[26px] border border-[#EEE3D1] bg-white px-5 py-6 text-center">
+          <section className="rounded-[26px] border border-[#E9DFCE] bg-[#FFFDFA] px-5 py-6 text-center captain-ride-page__card">
 
             {/* =================================================
                 STATUS LABEL
@@ -176,7 +175,7 @@ function TripSuccess() {
                 className="text-[#4E854A]"
               />
 
-              <span className="text-[7px] font-black tracking-[0.12em] text-[#4E854A]">
+              <span className="captain-ride-text--small font-extrabold tracking-[0.12em] text-[#4E854A]">
                 TRIP COMPLETED
               </span>
             </div>
@@ -185,12 +184,12 @@ function TripSuccess() {
                 ICON
             ================================================= */}
 
-            <div className="mx-auto mt-5 flex h-[82px] w-[82px] items-center justify-center rounded-[24px] bg-[#FFF0C5]">
+            <div className="mx-auto mt-5 flex h-[82px] w-[82px] items-center justify-center rounded-[24px] bg-[#FFF0BD] captain-ride-page__icon">
 
               <CheckCircle2
                 size={42}
                 strokeWidth={2.2}
-                className="text-[#A97000]"
+                className="text-[#514A3F]"
               />
             </div>
 
@@ -198,11 +197,11 @@ function TripSuccess() {
                 TITLE
             ================================================= */}
 
-            <h1 className="mt-5 text-[24px] font-black leading-tight text-black">
+            <h1 className="mt-5 captain-ride-text--heading font-extrabold leading-tight text-black">
               Duty completed successfully
             </h1>
 
-            <p className="mx-auto mt-2 max-w-[290px] text-[9px] leading-[1.7] text-[#83796E]">
+            <p className="mx-auto mt-2 max-w-[290px] captain-ride-text--body leading-[1.7] text-[#534C40]">
               The trip has been completed and all assigned students have safely reached their destination.
             </p>
 
@@ -212,51 +211,51 @@ function TripSuccess() {
 
             <div className="mt-5 grid grid-cols-2 gap-2.5">
 
-              <div className="rounded-[15px] bg-[#FFF9EE] px-3 py-3 text-left">
+              <div className="rounded-[15px] bg-[#F4F0E8] px-3 py-3 text-left">
 
                 <div className="flex items-center gap-2">
 
                   <Users
                     size={13}
-                    className="text-[#A97000]"
+                    className="text-[#514A3F]"
                   />
 
-                  <span className="text-[7px] font-black text-[#91877C]">
+                  <span className="captain-ride-text--small font-extrabold text-[#5B5248]">
                     STUDENTS
                   </span>
                 </div>
 
-                <p className="mt-2 text-[14px] font-black text-black">
+                <p className="mt-2 captain-ride-text--large font-extrabold text-black">
                   {trip?.studentsCount ??
                     trip?.studentCount ??
                     trip?.students?.length ??
                     "-"}
                 </p>
 
-                <p className="mt-0.5 text-[6.5px] text-[#948A7E]">
+                <p className="mt-0.5 captain-ride-text--xs text-[#5B5248]">
                   Completed safely
                 </p>
               </div>
 
-              <div className="rounded-[15px] bg-[#FFF9EE] px-3 py-3 text-left">
+              <div className="rounded-[15px] bg-[#F4F0E8] px-3 py-3 text-left">
 
                 <div className="flex items-center gap-2">
 
                   <Clock3
                     size={13}
-                    className="text-[#A97000]"
+                    className="text-[#514A3F]"
                   />
 
-                  <span className="text-[7px] font-black text-[#91877C]">
+                  <span className="captain-ride-text--small font-extrabold text-[#5B5248]">
                     STATUS
                   </span>
                 </div>
 
-                <p className="mt-2 text-[12px] font-black text-black">
+                <p className="mt-2 captain-ride-text--label font-extrabold text-black">
                   Completed
                 </p>
 
-                <p className="mt-0.5 text-[6.5px] text-[#948A7E]">
+                <p className="mt-0.5 captain-ride-text--xs text-[#5B5248]">
                   Trip closed
                 </p>
               </div>
@@ -266,13 +265,13 @@ function TripSuccess() {
                 AUTO REDIRECT
             ================================================= */}
 
-            <div className="mt-5 rounded-[14px] border border-[#EEE3D1] bg-[#FFFDF9] px-3 py-3">
+            <div className="mt-5 rounded-[14px] border border-[#E9DFCE] bg-[#FFFDF8] px-3 py-3">
 
-              <p className="text-[7.5px] font-semibold text-[#8A8177]">
+              <p className="captain-ride-text--small font-semibold text-[#534C40]">
                 Returning to Dashboard in
               </p>
 
-              <p className="mt-1 text-[18px] font-black text-[#B87700]">
+              <p className="mt-1 captain-ride-text--section font-extrabold text-[#171717]">
                 {secondsLeft}s
               </p>
             </div>
@@ -290,7 +289,7 @@ function TripSuccess() {
                     "/dashboard"
                   )
                 }
-                className="flex h-12 w-full items-center justify-center gap-2 rounded-[15px] bg-[#FFB000] text-[8px] font-black text-black"
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-[15px] bg-[#FFD400] captain-ride-text--small font-extrabold text-black"
               >
                 <Home
                   size={15}
@@ -306,7 +305,7 @@ function TripSuccess() {
                     "/trips"
                   )
                 }
-                className="flex h-11 w-full items-center justify-center gap-2 rounded-[14px] border border-[#EEE3D1] bg-white text-[8px] font-black text-[#665E56]"
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-[14px] border border-[#E9DFCE] bg-[#FFFDFA] captain-ride-text--small font-extrabold text-[#534C40]"
               >
                 <Clock3
                   size={14}
@@ -325,10 +324,10 @@ function TripSuccess() {
 
             <ShieldCheck
               size={10}
-              className="text-[#AAA095]"
+              className="text-[#716A60]"
             />
 
-            <p className="text-[7px] text-[#AAA095]">
+            <p className="captain-ride-text--small text-[#716A60]">
               Trip completion has been recorded successfully.
             </p>
           </div>

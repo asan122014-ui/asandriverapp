@@ -1,3 +1,4 @@
+import "./CaptainAccountPages.css";
 import { scrollAppTo } from "../layout/appViewport";
 import { session } from '../session/session';
 import {
@@ -2070,11 +2071,11 @@ function Profile() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#FFF9EE] flex items-center justify-center">
+      <div className="captain-account captain-account__state">
         <div className="flex flex-col items-center">
-          <div className="h-9 w-9 rounded-full border-[3px] border-[#FFB000] border-t-transparent animate-spin" />
+          <div className="h-9 w-9 rounded-full border-[3px] border-[#FFD400] border-t-transparent animate-spin" />
 
-          <p className="mt-4 text-[9px] font-semibold text-[#8C8276]">
+          <p className="mt-4 text-[14px] font-semibold text-[#534C40]">
             Loading your profile...
           </p>
         </div>
@@ -2088,18 +2089,18 @@ function Profile() {
 
   if (!profile) {
     return (
-      <div className="min-h-screen bg-[#FFF9EE] flex items-center justify-center px-5">
-        <div className="w-full max-w-[420px] rounded-[20px] border border-[#EEE3D1] bg-white p-5 text-center">
+      <div className="captain-account captain-account__state">
+        <div className="w-full max-w-[420px] rounded-[20px] border border-[#E9DFCE] bg-[#FFFDFA] p-5 text-center">
           <AlertCircle
             size={24}
             className="mx-auto text-[#C85E55]"
           />
 
-          <h2 className="mt-3 text-[13px] font-black text-black">
+          <h2 className="mt-3 text-[16px] font-extrabold text-black">
             Profile unavailable
           </h2>
 
-          <p className="mt-1 text-[8px] text-[#8C8276]">
+          <p className="mt-1 text-[13px] text-[#534C40]">
             {error ||
               "Unable to load Driver profile."}
           </p>
@@ -2109,7 +2110,7 @@ function Profile() {
             onClick={() =>
               fetchProfile()
             }
-            className="mt-4 rounded-[12px] bg-[#FFB000] px-5 py-3 text-[8px] font-black text-black"
+            className="mt-4 rounded-[12px] bg-[#FFD400] px-5 py-3 text-[13px] font-extrabold text-black"
           >
             TRY AGAIN
           </button>
@@ -2125,20 +2126,20 @@ function Profile() {
   if (editMode) {
     return (
       <>
-        <div className="min-h-screen bg-[#FFFDF9] flex justify-center">
-          <div className="relative min-h-screen w-full max-w-[475px] bg-[#FFFDF9]">
+        <div className="captain-account captain-account__page">
+          <div className="captain-account__shell captain-account__edit">
 
             {/* ===============================================
                 HEADER
             =============================================== */}
 
-            <header className="relative overflow-hidden border-b border-[#EEE1CB] bg-[#FFF5D6] px-5 pb-6 pt-5">
+            <header className="captain-account__edit-header">
 
-              <div className="pointer-events-none absolute -right-[55px] -top-[75px] h-[150px] w-[150px] rounded-full bg-[#FFE6A1]" />
+
 
               {/* BACK BUTTON */}
 
-              <div className="relative z-[50] flex justify-end">
+              <div className="captain-account__back-row">
 
                 <button
                   type="button"
@@ -2148,7 +2149,7 @@ function Profile() {
 
                     closeEditMode();
                   }}
-                  className="relative z-[60] flex h-11 w-11 cursor-pointer items-center justify-center rounded-[15px] border border-[#E7DCC8] bg-white shadow-sm transition active:scale-95"
+                  className="relative z-[60] flex h-11 w-11 cursor-pointer items-center justify-center rounded-[15px] border border-[#E9DFCE] bg-[#FFFDFA] shadow-sm transition active:scale-95"
                   aria-label="Back to profile"
                 >
                   <ArrowLeft
@@ -2159,17 +2160,17 @@ function Profile() {
 
               </div>
 
-              <div className="relative z-10 -mt-7">
+              <div className="captain-account__edit-heading">
 
-                <p className="text-[8px] font-black tracking-[0.18em] text-[#B87700]">
+                <p className="text-[11px] font-extrabold tracking-[0.11em] text-[#655322]">
                   ACCOUNT DETAILS
                 </p>
 
-                <h1 className="mt-2 text-[22px] font-black leading-tight text-black">
+                <h1 className="mt-2 text-[22px] font-extrabold leading-tight text-black">
                   Personal Information
                 </h1>
 
-                <p className="mt-2 text-[8.5px] text-[#877C70]">
+                <p className="mt-2 text-[14px] text-[#534C40]">
                   Update your editable profile information.
                 </p>
 
@@ -2181,7 +2182,7 @@ function Profile() {
                 FORM
             =============================================== */}
 
-            <main className="px-5 pb-7 pt-6">
+            <main className="captain-account__body captain-account__edit-body">
 
               {error && (
                 <div className="mb-4 flex items-start gap-2 rounded-[13px] border border-[#F0D1CC] bg-[#FFF8F6] p-3">
@@ -2191,7 +2192,7 @@ function Profile() {
                     className="mt-0.5 shrink-0 text-[#C85E55]"
                   />
 
-                  <p className="text-[8px] leading-[1.5] text-[#A64D45]">
+                  <p className="text-[13px] leading-[1.5] text-[#A64D45]">
                     {error}
                   </p>
 
@@ -2206,7 +2207,7 @@ function Profile() {
                     className="mt-0.5 shrink-0 text-[#4E854A]"
                   />
 
-                  <p className="text-[8px] font-bold text-[#4E854A]">
+                  <p className="text-[13px] font-bold text-[#4E854A]">
                     {success}
                   </p>
 
@@ -2242,7 +2243,7 @@ function Profile() {
                 placeholder="example@gmail.com"
               />
 
-              <p className="-mt-3 mb-5 text-[6.5px] leading-[1.5] text-[#BAAFA4]">
+              <p className="-mt-3 mb-5 text-[11px] leading-[1.5] text-[#655E53]">
                 Only Gmail addresses ending with @gmail.com are accepted. Changing your email requires OTP verification.
               </p>
 
@@ -2250,25 +2251,25 @@ function Profile() {
 
               <div className="mb-5">
 
-                <label className="mb-2 block text-[8px] font-black text-black">
+                <label className="mb-2 block text-[13px] font-extrabold text-black">
                   Phone Number
                 </label>
 
-                <div className="flex min-h-[52px] items-center gap-3 rounded-[14px] border border-[#E8DED0] bg-[#F7F3EC] px-4">
+                <div className="flex min-h-[52px] items-center gap-3 rounded-[14px] border border-[#E9DFCE] bg-[#F7F3EC] px-4">
 
                   <Phone
                     size={17}
-                    className="shrink-0 text-[#8C8276]"
+                    className="shrink-0 text-[#534C40]"
                   />
 
-                  <p className="min-w-0 flex-1 truncate text-left text-[9px] font-black text-[#70675E]">
+                  <p className="min-w-0 flex-1 truncate text-left text-[14px] font-extrabold text-[#70675E]">
                     {formData.phone ||
                       "Not available"}
                   </p>
 
                 </div>
 
-                <p className="mt-2 text-[6.5px] text-[#BAAFA4]">
+                <p className="mt-2 text-[11px] text-[#655E53]">
                   Phone number cannot currently be changed from the Driver profile.
                 </p>
 
@@ -2278,7 +2279,7 @@ function Profile() {
 
               <div className="mb-5">
 
-                <label className="mb-2 block text-[8px] font-black text-black">
+                <label className="mb-2 block text-[13px] font-extrabold text-black">
                   Home Address
                 </label>
 
@@ -2287,7 +2288,7 @@ function Profile() {
                   onClick={
                     openMapPicker
                   }
-                  className="flex min-h-[58px] w-full items-center gap-3 rounded-[14px] border border-[#E8DED0] bg-[#FFFDF9] px-4 text-left transition hover:border-[#FFB000]"
+                  className="flex min-h-[58px] w-full items-center gap-3 rounded-[14px] border border-[#E9DFCE] bg-[#FFFDFA] px-4 text-left transition hover:border-[#FFD400]"
                 >
 
                   <MapPin
@@ -2297,11 +2298,11 @@ function Profile() {
 
                   <div className="min-w-0 flex-1">
 
-                    <p className="text-[6.5px] font-bold text-[#B87700]">
+                    <p className="text-[11px] font-bold text-[#655322]">
                       SELECTED LOCATION
                     </p>
 
-                    <p className="mt-1 line-clamp-2 text-[8.5px] font-black leading-[1.5] text-black">
+                    <p className="mt-1 line-clamp-2 text-[14px] font-extrabold leading-[1.5] text-black">
                       {formData.address ||
                         "Tap to select your home address"}
                     </p>
@@ -2310,12 +2311,12 @@ function Profile() {
 
                   <Navigation
                     size={16}
-                    className="shrink-0 text-[#A97000]"
+                    className="shrink-0 text-[#514A3F]"
                   />
 
                 </button>
 
-                <p className="mt-2 text-[6.5px] text-[#BAAFA4]">
+                <p className="mt-2 text-[11px] text-[#655E53]">
                   Your current GPS position opens first. You can move the marker to select the exact home location.
                 </p>
 
@@ -2325,24 +2326,24 @@ function Profile() {
 
               <div className="mb-2">
 
-                <label className="mb-2 block text-[8px] font-black text-black">
+                <label className="mb-2 block text-[13px] font-extrabold text-black">
                   Driver ID
                 </label>
 
-                <div className="flex min-h-[52px] items-center gap-3 rounded-[14px] border border-[#E8DED0] bg-[#FFFDF9] px-4">
+                <div className="flex min-h-[52px] items-center gap-3 rounded-[14px] border border-[#E9DFCE] bg-[#FFFDFA] px-4">
 
                   <IdCard
                     size={17}
                     className="shrink-0 text-black"
                   />
 
-                  <p className="text-[9px] font-black text-black">
+                  <p className="text-[14px] font-extrabold text-black">
                     {formData.driverId}
                   </p>
 
                 </div>
 
-                <p className="mt-2 text-[6.5px] text-[#BAAFA4]">
+                <p className="mt-2 text-[11px] text-[#655E53]">
                   Driver ID cannot be changed from profile.
                 </p>
 
@@ -2360,7 +2361,7 @@ function Profile() {
                 onClick={
                   handleUpdate
                 }
-                className="mt-5 flex h-[53px] w-full items-center justify-center gap-2 rounded-[15px] bg-[#FFB000] text-[10px] font-black text-black shadow-sm transition active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+                className="mt-5 flex h-[53px] w-full items-center justify-center gap-2 rounded-[15px] bg-[#FFD400] text-[15px] font-extrabold text-black shadow-sm transition active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
               >
 
                 {saving ||
@@ -2397,19 +2398,19 @@ function Profile() {
         =============================================== */}
 
         {showMapPicker && (
-          <div className="fixed inset-0 z-[300] bg-[#FFFDF9]">
+          <div className="captain-account fixed inset-0 z-[300] bg-[#FFFDF8]">
 
-            <div className="mx-auto flex h-[var(--asan-layout-height)] w-full max-w-[475px] flex-col bg-[#FFFDF9]">
+            <div className="captain-account__map-shell mx-auto flex flex-col">
 
-              <header className="flex shrink-0 items-center justify-between border-b border-[#EEE1CB] bg-[#FFF5D6] px-5 py-5">
+              <header className="flex shrink-0 items-center justify-between border-b border-[#E9DFCE] bg-[#FBF5E8] px-5 py-5">
 
                 <div>
 
-                  <p className="text-[8px] font-black tracking-[0.16em] text-[#B87700]">
+                  <p className="text-[11px] font-extrabold tracking-[0.11em] text-[#655322]">
                     HOME LOCATION
                   </p>
 
-                  <h2 className="mt-1 text-[19px] font-black text-black">
+                  <h2 className="mt-1 text-[22px] font-extrabold text-black">
                     Select Address
                   </h2>
 
@@ -2420,7 +2421,7 @@ function Profile() {
                   onClick={
                     closeMapPicker
                   }
-                  className="relative z-50 flex h-10 w-10 cursor-pointer items-center justify-center rounded-[13px] border border-[#E7DCC8] bg-white"
+                  className="relative z-50 flex h-10 w-10 cursor-pointer items-center justify-center rounded-[13px] border border-[#E9DFCE] bg-[#FFFDFA]"
                   aria-label="Close map"
                 >
                   <X
@@ -2496,17 +2497,17 @@ function Profile() {
 
                   </GoogleMap>
                 ) : mapLocation ? (
-                  <div className="flex h-full w-full items-center justify-center bg-[#FFF9EE] px-6">
+                  <div className="flex h-full w-full items-center justify-center bg-[#FFFDF8] px-6">
                     <div className="max-w-sm text-center">
-                      <MapPin size={28} className="mx-auto text-[#A97000]" />
-                      <p className="mt-4 text-sm font-black text-black">Map is unavailable</p>
-                      <p className="mt-2 text-xs leading-6 text-[#8C8276]">
+                      <MapPin size={28} className="mx-auto text-[#514A3F]" />
+                      <p className="mt-4 text-sm font-extrabold text-black">Map is unavailable</p>
+                      <p className="mt-2 text-xs leading-6 text-[#534C40]">
                         Check the Google Maps API key and its website restrictions, then reload the app.
                       </p>
                     </div>
                   </div>
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-[#FFF9EE] px-6">
+                  <div className="flex h-full w-full items-center justify-center bg-[#FFFDF8] px-6">
 
                     <div className="text-center">
 
@@ -2514,14 +2515,14 @@ function Profile() {
                         <>
                           <Loader2
                             size={30}
-                            className="mx-auto animate-spin text-[#A97000]"
+                            className="mx-auto animate-spin text-[#514A3F]"
                           />
 
-                          <p className="mt-4 text-[10px] font-black text-black">
+                          <p className="mt-4 text-[15px] font-extrabold text-black">
                             Finding your current location...
                           </p>
 
-                          <p className="mx-auto mt-2 max-w-[250px] text-[7px] leading-[1.6] text-[#8C8276]">
+                          <p className="mx-auto mt-2 max-w-[250px] text-[11px] leading-[1.6] text-[#534C40]">
                             Please allow location access when your device asks for permission.
                           </p>
                         </>
@@ -2529,14 +2530,14 @@ function Profile() {
                         <>
                           <MapPin
                             size={28}
-                            className="mx-auto text-[#A97000]"
+                            className="mx-auto text-[#514A3F]"
                           />
 
-                          <p className="mt-4 text-[10px] font-black text-black">
+                          <p className="mt-4 text-[15px] font-extrabold text-black">
                             Location unavailable
                           </p>
 
-                          <p className="mx-auto mt-2 max-w-[260px] text-[7px] leading-[1.6] text-[#8C8276]">
+                          <p className="mx-auto mt-2 max-w-[260px] text-[11px] leading-[1.6] text-[#534C40]">
                             Enable GPS and location permission, then try again.
                           </p>
 
@@ -2545,7 +2546,7 @@ function Profile() {
                             onClick={
                               useCurrentLocation
                             }
-                            className="mt-4 inline-flex h-11 items-center gap-2 rounded-[13px] bg-[#FFB000] px-5 text-[8px] font-black text-black"
+                            className="mt-4 inline-flex h-11 items-center gap-2 rounded-[13px] bg-[#FFD400] px-5 text-[13px] font-extrabold text-black"
                           >
                             <Navigation
                               size={14}
@@ -2570,7 +2571,7 @@ function Profile() {
                     onClick={
                       useCurrentLocation
                     }
-                    className="absolute right-4 top-4 z-10 flex h-11 items-center gap-2 rounded-[13px] border border-[#E8DED0] bg-white px-4 text-[7px] font-black text-black shadow-lg disabled:opacity-60"
+                    className="absolute right-4 top-4 z-10 flex h-11 items-center gap-2 rounded-[13px] border border-[#E9DFCE] bg-[#FFFDFA] px-4 text-[11px] font-extrabold text-black shadow-lg disabled:opacity-60"
                   >
 
                     {locating ? (
@@ -2581,7 +2582,7 @@ function Profile() {
                     ) : (
                       <Navigation
                         size={15}
-                        className="text-[#A97000]"
+                        className="text-[#514A3F]"
                       />
                     )}
 
@@ -2594,7 +2595,7 @@ function Profile() {
 
               {/* ADDRESS PANEL */}
 
-              <div className="shrink-0 border-t border-[#EEE1CB] bg-white p-4">
+              <div className="shrink-0 border-t border-[#E9DFCE] bg-[#FFFDFA] p-4">
 
                 {mapError && (
                   <div className="mb-3 flex items-start gap-2 rounded-[12px] border border-[#F0D1CC] bg-[#FFF8F6] p-3">
@@ -2604,29 +2605,29 @@ function Profile() {
                       className="mt-0.5 shrink-0 text-[#C85E55]"
                     />
 
-                    <p className="text-[7px] leading-[1.5] text-[#A64D45]">
+                    <p className="text-[11px] leading-[1.5] text-[#A64D45]">
                       {mapError}
                     </p>
 
                   </div>
                 )}
 
-                <div className="rounded-[14px] border border-[#EEE3D1] bg-[#FFF9EE] p-4">
+                <div className="rounded-[14px] border border-[#E9DFCE] bg-[#FFFDF8] p-4">
 
                   <div className="flex items-start gap-3">
 
                     <MapPin
                       size={16}
-                      className="mt-0.5 shrink-0 text-[#A97000]"
+                      className="mt-0.5 shrink-0 text-[#514A3F]"
                     />
 
                     <div className="min-w-0">
 
-                      <p className="text-[6.5px] font-black text-[#B87700]">
+                      <p className="text-[11px] font-extrabold text-[#655322]">
                         SELECTED ADDRESS
                       </p>
 
-                      <p className="mt-1 text-[8.5px] font-bold leading-[1.55] text-black">
+                      <p className="mt-1 text-[14px] font-bold leading-[1.55] text-black">
                         {geocoding
                           ? "Detecting address..."
                           : mapAddress ||
@@ -2636,7 +2637,7 @@ function Profile() {
                       </p>
 
                       {mapLocation && (
-                        <p className="mt-2 text-[6px] font-medium text-[#91877C]">
+                        <p className="mt-2 text-[10px] font-medium text-[#655E53]">
                           {Number(
                             mapLocation.lat
                           ).toFixed(
@@ -2667,7 +2668,7 @@ function Profile() {
                   onClick={
                     confirmMapLocation
                   }
-                  className="mt-3 flex h-[52px] w-full items-center justify-center gap-2 rounded-[15px] bg-[#FFB000] text-[9px] font-black text-black disabled:cursor-not-allowed disabled:opacity-50"
+                  className="mt-3 flex h-[52px] w-full items-center justify-center gap-2 rounded-[15px] bg-[#FFD400] text-[14px] font-extrabold text-black disabled:cursor-not-allowed disabled:opacity-50"
                 >
 
                   {geocoding ? (
@@ -2697,13 +2698,13 @@ function Profile() {
         =============================================== */}
 
         {showEmailOtp && (
-          <div className="app-scroll-dialog fixed inset-0 z-[350] flex items-center justify-center bg-black/40 px-5 backdrop-blur-[3px]">
+          <div className="captain-account app-scroll-dialog fixed inset-0 z-[350] flex items-center justify-center bg-black/40 px-5 backdrop-blur-[3px]">
 
-            <div className="w-full max-w-[370px] overflow-hidden rounded-[24px] border border-[#E8D9B1] bg-white shadow-[0_24px_70px_rgba(0,0,0,0.18)]">
+            <div className="w-full max-w-[370px] overflow-hidden rounded-[24px] border border-[#E9DFCE] bg-[#FFFDFA] shadow-[0_24px_70px_rgba(0,0,0,0.18)]">
 
-              <div className="relative bg-[#FFF5D6] px-5 pb-5 pt-6">
+              <div className="relative bg-[#FBF5E8] px-5 pb-5 pt-6">
 
-                <div className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[#FFE5A0]" />
+
 
                 <button
                   type="button"
@@ -2713,7 +2714,7 @@ function Profile() {
                   onClick={
                     closeEmailOtp
                   }
-                  className="absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-[11px] border border-[#E8DED0] bg-white disabled:opacity-50"
+                  className="absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-[11px] border border-[#E9DFCE] bg-[#FFFDFA] disabled:opacity-50"
                   aria-label="Close OTP"
                 >
                   <X
@@ -2723,7 +2724,7 @@ function Profile() {
 
                 <div className="relative z-10">
 
-                  <div className="flex h-12 w-12 items-center justify-center rounded-[15px] bg-[#FFB000]">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-[15px] bg-[#FFD400]">
 
                     <KeyRound
                       size={20}
@@ -2731,19 +2732,19 @@ function Profile() {
 
                   </div>
 
-                  <p className="mt-4 text-[7px] font-black tracking-[0.15em] text-[#B87700]">
+                  <p className="mt-4 text-[11px] font-extrabold tracking-[0.15em] text-[#655322]">
                     EMAIL VERIFICATION
                   </p>
 
-                  <h2 className="mt-1 text-[18px] font-black text-black">
+                  <h2 className="mt-1 text-[21px] font-extrabold text-black">
                     Verify New Email
                   </h2>
 
-                  <p className="mt-2 text-[8px] leading-[1.6] text-[#877C70]">
+                  <p className="mt-2 text-[13px] leading-[1.6] text-[#534C40]">
                     Enter the 6-digit verification code sent to:
                   </p>
 
-                  <p className="mt-1 break-all text-[9px] font-black text-[#A97000]">
+                  <p className="mt-1 break-all text-[14px] font-extrabold text-[#514A3F]">
                     {pendingEmail}
                   </p>
 
@@ -2806,7 +2807,7 @@ function Profile() {
                         onPaste={
                           handleOtpPaste
                         }
-                        className="h-[50px] min-w-0 rounded-[13px] border border-[#E8D9B1] bg-[#FFFDF9] text-center text-[17px] font-black text-black outline-none transition focus:border-[#FFB000] focus:ring-4 focus:ring-[#FFB000]/10 disabled:opacity-50"
+                        className="h-[50px] min-w-0 rounded-[13px] border border-[#E9DFCE] bg-[#FFFDFA] text-center text-[17px] font-extrabold text-black outline-none transition focus:border-[#FFD400] focus:ring-4 focus:ring-[#FFD400]/10 disabled:opacity-50"
                       />
                     )
                   )}
@@ -2821,7 +2822,7 @@ function Profile() {
                       className="mt-0.5 shrink-0 text-[#C85E55]"
                     />
 
-                    <p className="text-[7.5px] leading-[1.5] text-[#A64D45]">
+                    <p className="text-[12px] leading-[1.5] text-[#A64D45]">
                       {otpError}
                     </p>
 
@@ -2839,7 +2840,7 @@ function Profile() {
                   onClick={
                     verifyEmailOtp
                   }
-                  className="mt-5 flex h-[51px] w-full items-center justify-center gap-2 rounded-[14px] bg-[#FFB000] text-[9px] font-black text-black disabled:opacity-50"
+                  className="mt-5 flex h-[51px] w-full items-center justify-center gap-2 rounded-[14px] bg-[#FFD400] text-[14px] font-extrabold text-black disabled:opacity-50"
                 >
 
                   {verifyingOtp ? (
@@ -2870,7 +2871,7 @@ function Profile() {
                   onClick={
                     resendEmailOtp
                   }
-                  className="mt-3 flex h-[43px] w-full items-center justify-center gap-2 rounded-[13px] bg-[#FFF0C5] text-[7.5px] font-black text-[#936200] disabled:opacity-50"
+                  className="mt-3 flex h-[43px] w-full items-center justify-center gap-2 rounded-[13px] bg-[#FFF0A7] text-[12px] font-extrabold text-[#171717] disabled:opacity-50"
                 >
 
                   {sendingOtp ? (
@@ -3048,25 +3049,26 @@ function Profile() {
   ======================================================= */
 
   return (
-    <div className="min-h-screen bg-[#FFF9EE] flex justify-center">
+    <div className="captain-account captain-account__page">
 
-      <div className="relative min-h-screen w-full max-w-[475px] overflow-hidden bg-[#FFF9EE] pb-24">
+      <div className="captain-account__shell captain-account__profile">
+        <div className="captain-account__scroll">
 
         {/* BACKGROUND */}
 
-        <div className="pointer-events-none absolute -right-[135px] -top-[155px] h-[330px] w-[330px] rounded-full bg-[#FFEDB9]/75" />
 
-        <div className="pointer-events-none absolute -left-[190px] top-[520px] h-[280px] w-[280px] rounded-full bg-[#FFF2D1]/45" />
+
+
 
         {/* HEADER */}
 
-        <header className="relative z-10 px-5 pt-5">
+        <header className="captain-account__header">
 
-          <p className="text-[8px] font-black tracking-[0.16em] text-[#B87700]">
+          <p className="text-[13px] font-extrabold tracking-[0.16em] text-[#655322]">
             DRIVER ACCOUNT
           </p>
 
-          <h1 className="mt-1.5 text-[24px] font-black text-black">
+          <h1 className="mt-1.5 text-[24px] font-extrabold text-black">
             Profile
           </h1>
 
@@ -3074,15 +3076,15 @@ function Profile() {
 
         {/* CONTENT */}
 
-        <main className="relative z-10 mt-5 px-4">
+        <main className="captain-account__body">
 
           {/* PROFILE CARD */}
 
-          <section className="rounded-[22px] border border-[#EEE3D1] bg-white p-4">
+          <section className="captain-account__card p-4">
 
             <div className="flex items-center gap-4">
 
-              <div className="flex h-[76px] w-[76px] shrink-0 items-center justify-center overflow-hidden rounded-[20px] bg-black">
+              <div className="captain-account__avatar flex shrink-0 items-center justify-center overflow-hidden">
 
                 {profile.profilePhoto ? (
                   <img
@@ -3093,7 +3095,7 @@ function Profile() {
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <span className="text-[20px] font-black text-[#FFB000]">
+                  <span className="text-[20px] font-extrabold text-[#171717]">
                     {getInitials()}
                   </span>
                 )}
@@ -3106,24 +3108,24 @@ function Profile() {
 
                   <div className="min-w-0">
 
-                    <p className="truncate text-[15px] font-black text-black">
+                    <p className="break-words text-[17px] font-extrabold text-black">
                       {profile.name ||
                         "Driver"}
                     </p>
 
-                    <p className="mt-1 text-[8px] font-bold text-[#B87700]">
+                    <p className="mt-1 text-[13px] font-bold text-[#655322]">
                       {profile.driverId}
                     </p>
 
                   </div>
 
-                  <span className="rounded-full bg-[#EDF6EB] px-2 py-1 text-[6px] font-black text-[#4E854A]">
+                  <span className="rounded-full bg-[#EDF6EB] px-2 py-1 text-[10px] font-extrabold text-[#4E854A]">
                     ACTIVE
                   </span>
 
                 </div>
 
-                <p className="mt-2 text-[8px] text-[#8C8276]">
+                <p className="mt-2 text-[13px] text-[#534C40]">
                   {profile.vehicleType ||
                     "Driver"}
 
@@ -3138,7 +3140,7 @@ function Profile() {
                   onClick={
                     openEditMode
                   }
-                  className="mt-3 flex h-9 items-center gap-1.5 rounded-[11px] bg-[#FFF0C5] px-3 text-[7px] font-black text-[#936200]"
+                  className="mt-3 flex min-h-[44px] items-center gap-1.5 rounded-[11px] bg-[#FFD400] px-3 text-[13px] font-extrabold text-[#171717]"
                 >
 
                   <Pencil
@@ -3157,48 +3159,48 @@ function Profile() {
 
             <div className="mt-4 grid grid-cols-2 gap-2">
 
-              <div className="rounded-[14px] bg-[#FFF9EE] px-3 py-3">
+              <div className="rounded-[14px] bg-[#FFFDF8] px-3 py-3">
 
                 <div className="flex items-center gap-2">
 
                   <Car
                     size={13}
-                    className="text-[#A97000]"
+                    className="text-[#514A3F]"
                   />
 
-                  <p className="text-[7px] font-bold text-[#91877C]">
+                  <p className="text-[11px] font-bold text-[#655E53]">
                     TRIPS
                   </p>
 
                 </div>
 
-                <p className="mt-1.5 text-[18px] font-black text-black">
+                <p className="mt-1.5 text-[21px] font-extrabold text-black">
                   {profile.todayTrips ??
                     0}
                 </p>
 
-                <p className="text-[6.5px] text-[#91877C]">
+                <p className="text-[11px] text-[#655E53]">
                   Total Trips
                 </p>
 
               </div>
 
-              <div className="rounded-[14px] bg-[#FFF9EE] px-3 py-3">
+              <div className="rounded-[14px] bg-[#FFFDF8] px-3 py-3">
 
                 <div className="flex items-center gap-2">
 
                   <Clock
                     size={13}
-                    className="text-[#A97000]"
+                    className="text-[#514A3F]"
                   />
 
-                  <p className="text-[7px] font-bold text-[#91877C]">
+                  <p className="text-[11px] font-bold text-[#655E53]">
                     MEMBER SINCE
                   </p>
 
                 </div>
 
-                <p className="mt-1.5 text-[12px] font-black text-black">
+                <p className="mt-1.5 text-[15px] font-extrabold text-black">
 
                   {profile.createdAt
                     ? new Date(
@@ -3217,7 +3219,7 @@ function Profile() {
 
                 </p>
 
-                <p className="mt-1 text-[6.5px] text-[#91877C]">
+                <p className="mt-1 text-[11px] text-[#655E53]">
                   ASAN Driver
                 </p>
 
@@ -3259,17 +3261,17 @@ function Profile() {
 
             <div className="px-1">
 
-              <p className="text-[8px] font-black tracking-[0.15em] text-[#B87700]">
+              <p className="text-[11px] font-extrabold tracking-[0.11em] text-[#655322]">
                 SETTINGS
               </p>
 
-              <h2 className="mt-1 text-[16px] font-black text-black">
+              <h2 className="mt-1 text-[19px] font-extrabold text-black">
                 Account & Support
               </h2>
 
             </div>
 
-            <div className="mt-3 grid grid-cols-3 gap-2">
+            <div className="captain-account__settings">
 
               {settings.map(
                 (item) => {
@@ -3287,23 +3289,23 @@ function Profile() {
                           item.path
                         )
                       }
-                      className="rounded-[16px] border border-[#EEE3D1] bg-white p-3 text-left"
+                      className="captain-account__setting-card"
                     >
 
-                      <div className="flex h-9 w-9 items-center justify-center rounded-[11px] bg-[#FFF0C5]">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-[11px] bg-[#FFF0A7]">
 
                         <Icon
                           size={15}
-                          className="text-[#A97000]"
+                          className="text-[#514A3F]"
                         />
 
                       </div>
 
-                      <p className="mt-2 text-[8px] font-black text-black">
+                      <p className="mt-2 text-[13px] font-extrabold text-black">
                         {item.label}
                       </p>
 
-                      <p className="mt-1 text-[6.5px] leading-[1.4] text-[#91877C]">
+                      <p className="mt-1 text-[11px] leading-[1.4] text-[#655E53]">
                         {
                           item.description
                         }
@@ -3327,7 +3329,7 @@ function Profile() {
                 true
               )
             }
-            className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-[14px] bg-black text-[8px] font-black text-white"
+            className="captain-account__logout mt-5 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[14px] text-[13px] font-extrabold"
           >
 
             <LogOut
@@ -3340,27 +3342,29 @@ function Profile() {
 
         </main>
 
+        </div>
+
         {/* LOGOUT MODAL */}
 
         {showLogoutConfirm && (
-          <div className="app-scroll-dialog fixed inset-0 z-[100] flex items-center justify-center bg-black/45 px-5 backdrop-blur-[2px]">
+          <div className="captain-account app-scroll-dialog fixed inset-0 z-[100] flex items-center justify-center bg-black/45 px-5 backdrop-blur-[2px]">
 
-            <div className="w-full max-w-[350px] rounded-[22px] border border-[#EEE3D1] bg-white p-5 shadow-[0_20px_60px_rgba(0,0,0,0.18)]">
+            <div className="w-full max-w-[350px] rounded-[16px] border border-[#E9DFCE] bg-[#FFFDFA] p-5 shadow-[0_20px_60px_rgba(0,0,0,0.18)]">
 
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[15px] bg-[#FFF0C5]">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[15px] bg-[#FFF0A7]">
 
                 <LogOut
                   size={20}
-                  className="text-[#A97000]"
+                  className="text-[#514A3F]"
                 />
 
               </div>
 
-              <h2 className="mt-4 text-center text-[15px] font-black text-black">
+              <h2 className="mt-4 text-center text-[17px] font-extrabold text-black">
                 Are you sure you want to logout?
               </h2>
 
-              <p className="mx-auto mt-2 max-w-[260px] text-center text-[8px] leading-[1.6] text-[#8C8276]">
+              <p className="mx-auto mt-2 max-w-[260px] text-center text-[13px] leading-[1.6] text-[#534C40]">
                 You'll need to sign in again to access your Driver account and assigned trips.
               </p>
 
@@ -3373,7 +3377,7 @@ function Profile() {
                       false
                     )
                   }
-                  className="h-11 rounded-[13px] border border-[#EEE3D1] bg-[#FFF9EE] text-[8px] font-black text-[#6E655C]"
+                  className="h-11 rounded-[13px] border border-[#E9DFCE] bg-[#FFFDF8] text-[13px] font-extrabold text-[#6E655C]"
                 >
                   CANCEL
                 </button>
@@ -3383,7 +3387,7 @@ function Profile() {
                   onClick={
                     handleLogout
                   }
-                  className="flex h-11 items-center justify-center gap-1.5 rounded-[13px] bg-black text-[8px] font-black text-white"
+                  className="flex h-11 items-center justify-center gap-1.5 rounded-[13px] bg-[#FFD400] text-[13px] font-extrabold text-[#171717]"
                 >
 
                   <LogOut
@@ -3403,9 +3407,9 @@ function Profile() {
 
         {/* BOTTOM NAV */}
 
-        <div className="fixed bottom-3 left-1/2 z-50 w-[calc(100%-24px)] max-w-[451px] -translate-x-1/2">
+        <div className="captain-account__nav-wrap">
 
-          <nav className="grid grid-cols-4 rounded-[20px] border border-[#E9DDC9] bg-white/95 px-2 py-2 shadow-[0_12px_35px_rgba(60,45,20,0.12)] backdrop-blur-md">
+          <nav className="captain-account__nav" aria-label="Main navigation">
 
             {[
               {
@@ -3471,28 +3475,14 @@ function Profile() {
                         item.path
                       )
                     }
-                    className={`flex flex-col items-center justify-center rounded-[14px] py-1.5 ${
-                      active
-                        ? "bg-[#FFF0C5]"
-                        : ""
-                    }`}
+                    className="captain-account__nav-item"
+                    aria-current={active ? "page" : undefined}
                   >
 
-                    <Icon
-                      size={17}
-                      className={
-                        active
-                          ? "text-[#A97000]"
-                          : "text-[#8A8177]"
-                      }
-                    />
+                    <Icon size={22} aria-hidden="true" />
 
                     <span
-                      className={`mt-1 text-[6.5px] font-black ${
-                        active
-                          ? "text-[#A97000]"
-                          : "text-[#8A8177]"
-                      }`}
+                      className="captain-account__nav-label"
                     >
                       {item.label}
                     </span>
@@ -3521,13 +3511,13 @@ function SectionTitle({
   title,
 }) {
   return (
-    <div className="mt-5 px-1">
+    <div className="captain-account__section-heading">
 
-      <p className="text-[8px] font-black tracking-[0.15em] text-[#B87700]">
+      <p className="text-[13px] font-extrabold tracking-[0.15em] text-[#655322]">
         {eyebrow}
       </p>
 
-      <h2 className="mt-1 text-[16px] font-black text-black">
+      <h2 className="mt-1 text-[19px] font-extrabold text-black">
         {title}
       </h2>
 
@@ -3543,7 +3533,7 @@ function InfoGrid({
   fields,
 }) {
   return (
-    <div className="mt-3 grid grid-cols-2 gap-2.5">
+    <div className="captain-account__info-grid">
 
       {fields.map(
         (field) => {
@@ -3555,23 +3545,23 @@ function InfoGrid({
               key={
                 field.label
               }
-              className="min-w-0 rounded-[16px] border border-[#EEE3D1] bg-white p-3"
+              className="captain-account__info-card"
             >
 
-              <div className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#FFF0C5]">
+              <div className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#FFF0A7]">
 
                 <Icon
                   size={14}
-                  className="text-[#A97000]"
+                  className="text-[#514A3F]"
                 />
 
               </div>
 
-              <p className="mt-2 text-[7px] font-bold text-[#91877C]">
+              <p className="mt-2 text-[11px] font-bold text-[#655E53]">
                 {field.label}
               </p>
 
-              <p className="mt-1 break-words text-[8.5px] font-black leading-[1.45] text-black">
+              <p className="mt-1 break-words text-[14px] font-extrabold leading-[1.45] text-black">
                 {field.value ||
                   "Not Provided"}
               </p>
@@ -3601,11 +3591,11 @@ function ProfileInput({
   return (
     <div className="mb-5">
 
-      <label className="mb-2 block text-[8px] font-black text-black">
+      <label className="mb-2 block text-[13px] font-extrabold text-black">
         {label}
       </label>
 
-      <div className="flex min-h-[52px] items-center gap-3 rounded-[14px] border border-[#E8DED0] bg-[#FFFDF9] px-4">
+      <div className="flex min-h-[52px] items-center gap-3 rounded-[14px] border border-[#E9DFCE] bg-[#FFFDFA] px-4">
 
         <Icon
           size={17}
@@ -3629,7 +3619,7 @@ function ProfileInput({
               ? "email"
               : "off"
           }
-          className="h-[50px] min-w-0 flex-1 bg-transparent text-[9px] font-black text-black outline-none placeholder:font-medium placeholder:text-[#B2A89D]"
+          className="h-[50px] min-w-0 flex-1 bg-transparent text-[14px] font-extrabold text-black outline-none placeholder:font-medium placeholder:text-[#746A5B]"
         />
 
       </div>

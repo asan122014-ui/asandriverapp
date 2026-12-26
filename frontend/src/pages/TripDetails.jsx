@@ -15,6 +15,7 @@ import {
   Clock3,
   MapPin,
 } from "lucide-react";
+import "./CaptainRidePages.css";
 
 import {
   useLocation,
@@ -285,20 +286,20 @@ function TripDetails() {
 
   if (!state) {
     return (
-      <div className="min-h-screen bg-[#FFF9EE] flex items-center justify-center px-5">
+      <div className="captain-ride-page captain-ride-page--center">
 
-        <div className="w-full max-w-[420px] rounded-[22px] border border-[#EEE3D1] bg-white p-6 text-center">
+        <div className="w-full max-w-[420px] rounded-[22px] border border-[#E9DFCE] bg-[#FFFDFA] p-6 text-center captain-ride-page__card">
 
           <ShieldCheck
             size={25}
-            className="mx-auto text-[#A97000]"
+            className="mx-auto text-[#514A3F]"
           />
 
-          <h2 className="mt-3 text-[14px] font-black text-black">
+          <h2 className="mt-3 captain-ride-text--large font-extrabold text-black">
             Trip information unavailable
           </h2>
 
-          <p className="mt-1.5 text-[8px] leading-[1.6] text-[#8C8276]">
+          <p className="mt-1.5 captain-ride-text--small leading-[1.6] text-[#534C40]">
             We couldn't find the selected trip information.
           </p>
 
@@ -309,7 +310,7 @@ function TripDetails() {
                 "/trips"
               )
             }
-            className="mt-5 h-11 w-full rounded-[14px] bg-[#FFB000] text-[8px] font-black text-black"
+            className="mt-5 h-11 w-full rounded-[14px] bg-[#FFD400] captain-ride-text--small font-extrabold text-black"
           >
             BACK TO TRIPS
           </button>
@@ -323,95 +324,56 @@ function TripDetails() {
   ======================================================= */
 
   return (
-    <div className="min-h-screen bg-[#FFF9EE] flex justify-center">
+    <div className="captain-ride-page">
 
-      <div className="relative min-h-screen w-full max-w-[475px] overflow-hidden bg-[#FFF9EE]">
+      <div className="captain-ride-page__shell">
 
         {/* =================================================
             BACKGROUND
         ================================================= */}
 
-        <div className="pointer-events-none absolute -right-[135px] -top-[155px] h-[330px] w-[330px] rounded-full bg-[#FFEDB9]/75" />
 
-        <div className="pointer-events-none absolute -left-[190px] top-[520px] h-[290px] w-[290px] rounded-full bg-[#FFF2D1]/45" />
 
         {/* =================================================
             HEADER
         ================================================= */}
 
-        <header className="relative z-10 px-5 pt-5">
-
-          {/* BACK BUTTON */}
-
-          <div className="flex justify-end">
-
-            <button
-              type="button"
-              onClick={() =>
-                navigate(-1)
-              }
-              className="flex h-10 w-10 items-center justify-center rounded-[14px] border border-[#EEE1CB] bg-[#FFFDF8]"
-            >
-              <ArrowLeft
-                size={18}
-                className="text-black"
-              />
-            </button>
+        <header className="captain-ride-page__header captain-ride-page__header--detail">
+          <div className="captain-ride-page__top">
+            <button type="button" onClick={() => navigate(-1)} className="captain-ride-page__back" aria-label="Go back"><ArrowLeft size={21} strokeWidth={2.1} aria-hidden="true" /></button>
+            <h1>Trip Details</h1>
+            <span aria-hidden="true" />
           </div>
-
-          {/* TITLE */}
-
-          <div className="-mt-7">
-
-            <div className="flex items-center gap-2">
-
-              <Clock3
-                size={13}
-                className="text-[#B87700]"
-              />
-
-              <p className="text-[8px] font-black tracking-[0.16em] text-[#B87700]">
-                TRIP HISTORY
-              </p>
-            </div>
-
-            <h1 className="mt-2 text-[24px] font-black text-black">
-              Trip Details
-            </h1>
-
-            <p className="mt-1.5 max-w-[310px] text-[9px] leading-[1.6] text-[#8C8276]">
-              Review the completed trip and student pickup and drop status.
-            </p>
-          </div>
+          <p className="captain-ride-page__intro">Review the completed trip and student pickup and drop status.</p>
         </header>
 
         {/* =================================================
             CONTENT
         ================================================= */}
 
-        <main className="relative z-10 mt-5 px-4 pb-8">
+        <main className="captain-ride-page__main">
 
           {/* =================================================
               TRIP SUMMARY
           ================================================= */}
 
-          <section className="rounded-[22px] border border-[#EEE3D1] bg-white p-4">
+          <section className="rounded-[22px] border border-[#E9DFCE] bg-[#FFFDFA] p-4 captain-ride-page__card">
 
             <div className="flex items-start gap-3">
 
               {/* TRIP ICON */}
 
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[15px] bg-[#FFF0C5]">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[15px] bg-[#FFF0BD] captain-ride-page__icon">
 
                 {isMorning ? (
                   <Cloud
                     size={20}
-                    className="text-[#A97000]"
+                    className="text-[#514A3F]"
                   />
                 ) : (
                   <Sun
                     size={20}
-                    className="text-[#A97000]"
+                    className="text-[#514A3F]"
                   />
                 )}
               </div>
@@ -420,20 +382,20 @@ function TripDetails() {
 
               <div className="min-w-0 flex-1">
 
-                <div className="flex items-start justify-between gap-2">
+                <div className="flex items-start justify-between gap-2 flex-wrap">
 
                   <div>
 
-                    <p className="text-[7px] font-black tracking-[0.13em] text-[#A0968A]">
+                    <p className="captain-ride-text--small font-extrabold tracking-[0.13em] text-[#5B5248]">
                       COMPLETED TRIP
                     </p>
 
-                    <h2 className="mt-1 text-[14px] font-black capitalize text-black">
+                    <h2 className="mt-1 captain-ride-text--large font-extrabold capitalize text-black">
                       {tripType} Trip
                     </h2>
                   </div>
 
-                  <span className="rounded-full bg-[#EDF6EB] px-2.5 py-1 text-[6px] font-black text-[#4E854A]">
+                  <span className="rounded-full bg-[#EDF6EB] px-2.5 py-1 captain-ride-text--xs font-extrabold text-[#4E854A]">
                     COMPLETED
                   </span>
                 </div>
@@ -442,10 +404,10 @@ function TripDetails() {
 
                   <Calendar
                     size={12}
-                    className="text-[#A97000]"
+                    className="text-[#514A3F]"
                   />
 
-                  <span className="text-[8px] font-semibold text-[#81776D]">
+                  <span className="captain-ride-text--small font-semibold text-[#534C40]">
                     {formattedDate}
                   </span>
                 </div>
@@ -460,32 +422,32 @@ function TripDetails() {
 
               {/* STUDENTS */}
 
-              <div className="rounded-[14px] bg-[#FFF9EE] px-3 py-3">
+              <div className="rounded-[14px] bg-[#F4F0E8] px-3 py-3">
 
                 <div className="flex items-center gap-2">
 
                   <Users
                     size={13}
-                    className="text-[#A97000]"
+                    className="text-[#514A3F]"
                   />
 
-                  <p className="text-[7px] font-black text-[#91877C]">
+                  <p className="captain-ride-text--small font-extrabold text-[#5B5248]">
                     STUDENTS
                   </p>
                 </div>
 
-                <p className="mt-1.5 text-[18px] font-black text-black">
+                <p className="mt-1.5 captain-ride-text--section font-extrabold text-black">
                   {totalStudents}
                 </p>
 
-                <p className="text-[6.5px] text-[#91877C]">
+                <p className="captain-ride-text--xs text-[#5B5248]">
                   Assigned to trip
                 </p>
               </div>
 
               {/* STATUS */}
 
-              <div className="rounded-[14px] bg-[#FFF9EE] px-3 py-3">
+              <div className="rounded-[14px] bg-[#F4F0E8] px-3 py-3">
 
                 <div className="flex items-center gap-2">
 
@@ -494,16 +456,16 @@ function TripDetails() {
                     className="text-[#4E854A]"
                   />
 
-                  <p className="text-[7px] font-black text-[#91877C]">
+                  <p className="captain-ride-text--small font-extrabold text-[#5B5248]">
                     TRIP STATUS
                   </p>
                 </div>
 
-                <p className="mt-1.5 text-[11px] font-black text-black">
+                <p className="mt-1.5 captain-ride-text--label font-extrabold text-black">
                   Completed
                 </p>
 
-                <p className="mt-1 text-[6.5px] text-[#91877C]">
+                <p className="mt-1 captain-ride-text--xs text-[#5B5248]">
                   Trip closed successfully
                 </p>
               </div>
@@ -516,17 +478,17 @@ function TripDetails() {
 
           <div className="mb-3 mt-6 px-1">
 
-            <p className="text-[8px] font-black tracking-[0.15em] text-[#B87700]">
+            <p className="captain-ride-text--small font-extrabold tracking-[0.15em] text-[#171717]">
               STUDENT STATUS
             </p>
 
-            <div className="mt-1 flex items-end justify-between">
+            <div className="mt-1 flex flex-wrap items-end justify-between gap-2">
 
-              <h2 className="text-[18px] font-black text-black">
+              <h2 className="captain-ride-text--section font-extrabold text-black">
                 Students
               </h2>
 
-              <span className="text-[7px] font-bold text-[#91877C]">
+              <span className="captain-ride-text--small font-bold text-[#5B5248]">
                 {totalStudents} TOTAL
               </span>
             </div>
@@ -537,11 +499,11 @@ function TripDetails() {
           ================================================= */}
 
           {loading && (
-            <div className="rounded-[20px] border border-[#EEE3D1] bg-white py-12 text-center">
+            <div className="rounded-[20px] border border-[#E9DFCE] bg-[#FFFDFA] py-12 text-center captain-ride-page__card">
 
-              <div className="mx-auto h-8 w-8 rounded-full border-[3px] border-[#FFB000] border-t-transparent animate-spin" />
+              <div className="mx-auto h-8 w-8 rounded-full border-[3px] border-[#FFD400] border-t-transparent animate-spin" />
 
-              <p className="mt-3 text-[8px] font-semibold text-[#8C8276]">
+              <p className="mt-3 captain-ride-text--small font-semibold text-[#534C40]">
                 Loading students...
               </p>
             </div>
@@ -553,18 +515,18 @@ function TripDetails() {
 
           {!loading &&
             error && (
-              <div className="rounded-[18px] border border-[#F0D1CC] bg-white p-5 text-center">
+              <div className="rounded-[18px] border border-[#F0D1CC] bg-[#FFFDFA] p-5 text-center captain-ride-page__card">
 
                 <CircleX
                   size={21}
                   className="mx-auto text-[#C85E55]"
                 />
 
-                <p className="mt-3 text-[10px] font-black text-[#A64D45]">
+                <p className="mt-3 captain-ride-text--body font-extrabold text-[#A64D45]">
                   Unable to load trip details
                 </p>
 
-                <p className="mt-1 text-[7.5px] leading-4 text-[#9A756F]">
+                <p className="mt-1 captain-ride-text--small leading-normal text-[#9A756F]">
                   {error}
                 </p>
               </div>
@@ -578,21 +540,21 @@ function TripDetails() {
             !error &&
             safeStudents.length ===
               0 && (
-              <div className="rounded-[20px] border border-[#EEE3D1] bg-white px-5 py-12 text-center">
+              <div className="rounded-[20px] border border-[#E9DFCE] bg-[#FFFDFA] px-5 py-12 text-center captain-ride-page__card">
 
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[15px] bg-[#FFF0C5]">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[15px] bg-[#FFF0BD] captain-ride-page__icon">
 
                   <Users
                     size={20}
-                    className="text-[#A97000]"
+                    className="text-[#514A3F]"
                   />
                 </div>
 
-                <h3 className="mt-3 text-[12px] font-black text-black">
+                <h3 className="mt-3 captain-ride-text--label font-extrabold text-black">
                   No students found
                 </h3>
 
-                <p className="mt-1 text-[7.5px] text-[#91877C]">
+                <p className="mt-1 captain-ride-text--small text-[#5B5248]">
                   No student records are available for this trip.
                 </p>
               </div>
@@ -636,7 +598,7 @@ function TripDetails() {
                             student
                           )}-${index}`
                         }
-                        className="rounded-[18px] border border-[#EEE3D1] bg-white p-4"
+                        className="rounded-[18px] border border-[#E9DFCE] bg-[#FFFDFA] p-4 captain-ride-page__card"
                       >
 
                         {/* =================================================
@@ -647,7 +609,7 @@ function TripDetails() {
 
                           {/* AVATAR */}
 
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-[#FFF0C5]">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-[#FFF0BD] captain-ride-page__icon">
 
                             <UserIcon
                               name={
@@ -662,11 +624,11 @@ function TripDetails() {
 
                           <div className="min-w-0 flex-1">
 
-                            <div className="flex items-start justify-between gap-2">
+                            <div className="flex items-start justify-between gap-2 flex-wrap">
 
                               <div className="min-w-0">
 
-                                <h3 className="truncate text-[11px] font-black text-black">
+                                <h3 className="break-words captain-ride-text--label font-extrabold text-black">
                                   {getStudentName(
                                     student
                                   )}
@@ -676,10 +638,10 @@ function TripDetails() {
 
                                   <MapPin
                                     size={10}
-                                    className="shrink-0 text-[#A97000]"
+                                    className="shrink-0 text-[#514A3F]"
                                   />
 
-                                  <p className="truncate text-[7px] text-[#91877C]">
+                                  <p className="break-words captain-ride-text--small text-[#5B5248]">
                                     {getSchoolName(
                                       student
                                     )}
@@ -688,10 +650,10 @@ function TripDetails() {
                               </div>
 
                               <span
-                                className={`shrink-0 rounded-full px-2 py-1 text-[6px] font-black ${
+                                className={`rounded-full px-2 py-1 max-w-full captain-ride-text--xs font-extrabold ${
                                   completed
                                     ? "bg-[#EDF6EB] text-[#4E854A]"
-                                    : "bg-[#FFF0C5] text-[#936200]"
+                                    : "bg-[#FFF0BD] text-[#171400]"
                                 }`}
                               >
                                 {completed
@@ -762,7 +724,7 @@ function UserIcon({
       .toUpperCase();
 
   return (
-    <span className="text-[10px] font-black text-[#A97000]">
+    <span className="captain-ride-text--body font-extrabold text-[#514A3F]">
       {initials}
     </span>
   );
@@ -777,15 +739,15 @@ function StatusBlock({
   completed,
 }) {
   return (
-    <div className="flex items-center justify-between rounded-[12px] bg-[#FFF9EE] px-3 py-2.5">
+    <div className="flex items-center justify-between rounded-[12px] bg-[#F4F0E8] px-3 py-2.5">
 
       <div>
 
-        <p className="text-[7px] font-bold text-[#91877C]">
+        <p className="captain-ride-text--small font-bold text-[#5B5248]">
           {title.toUpperCase()}
         </p>
 
-        <p className="mt-0.5 text-[8px] font-black text-black">
+        <p className="mt-0.5 captain-ride-text--small font-extrabold text-black">
           {completed
             ? "Completed"
             : "Not recorded"}

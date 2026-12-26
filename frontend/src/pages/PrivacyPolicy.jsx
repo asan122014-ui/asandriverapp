@@ -1,3 +1,4 @@
+import "./CaptainAccountPages.css";
 import { useNavigate } from "react-router-dom";
 
 import {
@@ -153,30 +154,30 @@ function PrivacyPolicy() {
   ======================================================= */
 
   return (
-    <div className="min-h-screen bg-[#FFF9EE] flex justify-center">
-      <div className="relative min-h-screen w-full max-w-[475px] overflow-hidden bg-[#FFF9EE]">
+    <div className="captain-account captain-account__page">
+      <div className="captain-account__shell captain-account__privacy">
 
         {/* =================================================
             BACKGROUND
         ================================================= */}
 
-        <div className="pointer-events-none absolute -right-[135px] -top-[155px] h-[330px] w-[330px] rounded-full bg-[#FFEDB9]/75" />
 
-        <div className="pointer-events-none absolute -left-[190px] top-[520px] h-[280px] w-[280px] rounded-full bg-[#FFF2D1]/45" />
+
+
 
         {/* =================================================
             HEADER
         ================================================= */}
 
-        <header className="relative z-10 px-5 pt-5">
+        <header className="captain-account__edit-header">
 
-          <div className="flex justify-end">
+          <div className="captain-account__back-row">
             <button
               type="button"
               onClick={() =>
                 navigate(-1)
               }
-              className="flex h-10 w-10 items-center justify-center rounded-[14px] border border-[#EEE1CB] bg-[#FFFDF8]"
+              className="captain-account__back-button" aria-label="Go back"
             >
               <ArrowLeft
                 size={18}
@@ -185,23 +186,23 @@ function PrivacyPolicy() {
             </button>
           </div>
 
-          <div className="-mt-7">
+          <div className="captain-account__edit-heading">
             <div className="flex items-center gap-2">
               <ShieldCheck
                 size={13}
-                className="text-[#B87700]"
+                className="text-[#655322]"
               />
 
-              <p className="text-[8px] font-black tracking-[0.16em] text-[#B87700]">
+              <p className="text-[11px] font-extrabold tracking-[0.11em] text-[#655322]">
                 DRIVER PRIVACY
               </p>
             </div>
 
-            <h1 className="mt-2 text-[24px] font-black text-black">
+            <h1 className="mt-2 text-[24px] font-extrabold text-black">
               Privacy Policy
             </h1>
 
-            <p className="mt-1.5 max-w-[320px] text-[9px] leading-[1.6] text-[#8C8276]">
+            <p className="mt-1.5 max-w-[320px] text-[14px] leading-[1.6] text-[#534C40]">
               A simple overview of how ASAN handles your Driver information.
             </p>
           </div>
@@ -211,46 +212,46 @@ function PrivacyPolicy() {
             CONTENT
         ================================================= */}
 
-        <main className="relative z-10 mt-5 px-4 pb-8">
+        <main className="captain-account__body captain-account__privacy-body">
 
           {/* =================================================
               SUMMARY
           ================================================= */}
 
-          <section className="rounded-[18px] border border-[#EEE3D1] bg-white p-4">
+          <section className="captain-account__card p-4">
 
             <div className="flex items-start justify-between gap-3">
 
               <div className="min-w-0 flex-1">
 
-                <p className="text-[8px] font-black tracking-[0.14em] text-[#A0968A]">
+                <p className="text-[13px] font-extrabold tracking-[0.14em] text-[#655E53]">
                   PRIVACY SUMMARY
                 </p>
 
-                <h2 className="mt-1 text-[13px] font-black text-black">
+                <h2 className="mt-1 text-[16px] font-extrabold text-black">
                   Your data stays purpose-driven
                 </h2>
 
-                <p className="mt-1 text-[8px] leading-[1.6] text-[#81776D]">
+                <p className="mt-1 text-[13px] leading-[1.6] text-[#534C40]">
                   ASAN uses Driver information only for transportation, verification, safety and platform operations.
                 </p>
               </div>
 
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-[#FFF0C5]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-[#FFF0A7]">
                 <ShieldCheck
                   size={18}
-                  className="text-[#A97000]"
+                  className="text-[#514A3F]"
                 />
               </div>
             </div>
 
-            <div className="mt-3 flex items-center justify-between border-t border-[#F0E8DA] pt-3">
+            <div className="mt-3 flex items-center justify-between border-t border-[#E9DFCE] pt-3">
 
-              <span className="text-[7px] font-bold text-[#9A9085]">
+              <span className="text-[11px] font-bold text-[#655E53]">
                 LAST UPDATED
               </span>
 
-              <span className="rounded-full bg-[#FFF0C5] px-2.5 py-1 text-[7px] font-black text-[#936200]">
+              <span className="rounded-full bg-[#FFF0A7] px-2.5 py-1 text-[11px] font-extrabold text-[#171717]">
                 {lastUpdated}
               </span>
             </div>
@@ -260,7 +261,7 @@ function PrivacyPolicy() {
               PRIVACY BLOCKS
           ================================================= */}
 
-          <div className="mt-5 grid grid-cols-2 gap-2.5">
+          <div className="captain-account__policy-grid">
 
             {privacyBlocks.map(
               (
@@ -274,30 +275,30 @@ function PrivacyPolicy() {
                     key={
                       block.id
                     }
-                    className="rounded-[17px] border border-[#EEE3D1] bg-white p-3.5"
+                    className="captain-account__policy-card captain-account__card"
                   >
 
                     <div className="flex items-start justify-between gap-2">
 
-                      <div className="flex h-9 w-9 items-center justify-center rounded-[12px] bg-[#FFF0C5]">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-[12px] bg-[#FFF0A7]">
                         <Icon
                           size={15}
-                          className="text-[#A97000]"
+                          className="text-[#514A3F]"
                         />
                       </div>
 
-                      <span className="text-[7px] font-black text-[#B8AFA4]">
+                      <span className="text-[11px] font-extrabold text-[#655E53]">
                         0{block.id}
                       </span>
                     </div>
 
-                    <h3 className="mt-3 text-[10px] font-black leading-4 text-black">
+                    <h3 className="mt-3 text-[15px] font-extrabold leading-4 text-black">
                       {
                         block.title
                       }
                     </h3>
 
-                    <p className="mt-1.5 text-[7.5px] leading-[1.55] text-[#786F65]">
+                    <p className="mt-1.5 text-[12px] leading-[1.55] text-[#534C40]">
                       {
                         block.description
                       }
@@ -313,7 +314,7 @@ function PrivacyPolicy() {
                             key={
                               tag
                             }
-                            className="rounded-full bg-[#FFF9EE] px-2 py-1 text-[6px] font-bold text-[#8A7F74]"
+                            className="rounded-full bg-[#FFFDF8] px-2 py-1 text-[10px] font-bold text-[#514A3F]"
                           >
                             {tag}
                           </span>
@@ -330,28 +331,28 @@ function PrivacyPolicy() {
               DATA REQUEST
           ================================================= */}
 
-          <section className="mt-4 rounded-[18px] border border-[#EEE3D1] bg-white p-4">
+          <section className="captain-account__card mt-4 p-4">
 
             <div className="flex items-start gap-3">
 
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-[#FFF0C5]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-[#FFF0A7]">
                 <Trash2
                   size={16}
-                  className="text-[#A97000]"
+                  className="text-[#514A3F]"
                 />
               </div>
 
               <div className="min-w-0 flex-1">
 
-                <p className="text-[8px] font-black tracking-[0.13em] text-[#B87700]">
+                <p className="text-[13px] font-extrabold tracking-[0.13em] text-[#655322]">
                   ACCOUNT & DATA
                 </p>
 
-                <h3 className="mt-1 text-[12px] font-black text-black">
+                <h3 className="mt-1 text-[15px] font-extrabold text-black">
                   Want to update or delete your data?
                 </h3>
 
-                <p className="mt-1 text-[8px] leading-[1.6] text-[#81776D]">
+                <p className="mt-1 text-[13px] leading-[1.6] text-[#534C40]">
                   Contact ASAN support to request access, corrections or eligible data deletion.
                 </p>
               </div>
@@ -362,7 +363,7 @@ function PrivacyPolicy() {
               SUPPORT
           ================================================= */}
 
-          <section className="mt-3 rounded-[18px] border border-[#EEE3D1] bg-white p-4">
+          <section className="captain-account__card mt-3 p-4">
 
             <div className="flex items-center gap-3">
 
@@ -375,11 +376,11 @@ function PrivacyPolicy() {
 
               <div>
 
-                <p className="text-[8px] font-black text-black">
+                <p className="text-[13px] font-extrabold text-black">
                   Privacy Support
                 </p>
 
-                <p className="mt-0.5 text-[7px] text-[#8C8276]">
+                <p className="mt-0.5 text-[11px] text-[#534C40]">
                   Reach us for privacy-related requests.
                 </p>
               </div>
@@ -388,12 +389,12 @@ function PrivacyPolicy() {
             <div className="mt-3 grid grid-cols-2 gap-2">
 
               <a
-                href="mailto:asan122014@gmail.com?subject=ASAN Privacy Request"
-                className="flex h-10 items-center justify-center gap-1.5 rounded-[12px] bg-[#FFF9EE] text-[7px] font-black text-[#655D55]"
+                href="mailto:info.asanrides@gmail.com?subject=ASAN Privacy Request"
+                className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-[12px] bg-[#FFF0A7] text-[13px] font-extrabold text-[#171717]"
               >
                 <Mail
                   size={12}
-                  className="text-[#A97000]"
+                  className="text-[#514A3F]"
                 />
 
                 EMAIL
@@ -401,11 +402,11 @@ function PrivacyPolicy() {
 
               <a
                 href="tel:+918309649713"
-                className="flex h-10 items-center justify-center gap-1.5 rounded-[12px] bg-[#FFF9EE] text-[7px] font-black text-[#655D55]"
+                className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-[12px] bg-[#FFF0A7] text-[13px] font-extrabold text-[#171717]"
               >
                 <Phone
                   size={12}
-                  className="text-[#A97000]"
+                  className="text-[#514A3F]"
                 />
 
                 CALL
@@ -421,10 +422,10 @@ function PrivacyPolicy() {
 
             <Lock
               size={9}
-              className="mt-0.5 shrink-0 text-[#AAA095]"
+              className="mt-0.5 shrink-0 text-[#655E53]"
             />
 
-            <p className="text-center text-[6.5px] leading-[1.5] text-[#AAA095]">
+            <p className="text-center text-[11px] leading-[1.5] text-[#655E53]">
               By using ASAN Driver, you acknowledge the privacy practices described above.
             </p>
           </div>

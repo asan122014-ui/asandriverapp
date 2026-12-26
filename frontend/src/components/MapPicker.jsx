@@ -166,11 +166,11 @@ export default function MapPicker({ onChange, initialLocation = null }) {
 
   if (!ready && mapsUnavailable) {
     return (
-      <div className="flex h-80 flex-col items-center justify-center rounded-2xl bg-amber-50 px-6 text-center">
-        <MapPin className="mb-3 text-amber-600" />
-        <p className="font-semibold text-gray-800">Map is unavailable</p>
-        <p className="mt-2 text-sm text-gray-600">
-          Check the Google Maps API key and enabled Maps and Places services, then reload the app.
+      <div className="flex h-80 flex-col items-center justify-center rounded-2xl border border-[#E9DFCE] bg-[#FFFDFA] px-6 text-center">
+        <MapPin className="mb-3 h-12 w-12 rounded-full bg-[#FFF0A7] p-3 text-[#171717]" aria-hidden="true" />
+        <p className="font-extrabold text-[#171717]">Map is unavailable</p>
+        <p className="mt-2 text-sm text-[#534C40]">
+          The map could not be loaded. Please check your connection and try again later.
         </p>
       </div>
     );
@@ -178,15 +178,15 @@ export default function MapPicker({ onChange, initialLocation = null }) {
 
   if (!ready || loadingLocation) {
     return (
-      <div className="flex items-center justify-center h-80 rounded-2xl bg-gray-100">
-        <p className="text-gray-500">Loading Google Maps...</p>
+      <div className="flex h-80 flex-col items-center justify-center gap-3 rounded-2xl border border-[#E9DFCE] bg-white">
+        <div className="captain-session-loading__spinner" aria-hidden="true"/><p role="status" className="text-sm font-semibold text-[#534C40]">Loading map...</p>
       </div>
     );
   }
 
   return (
     <div className="space-y-4">
-      <label className="font-semibold text-gray-700">
+      <label className="text-sm font-extrabold text-[#171717]">
         Select Home Location
       </label>
 
@@ -199,7 +199,7 @@ export default function MapPicker({ onChange, initialLocation = null }) {
         <input
           type="text"
           placeholder="Search your address..."
-          className="w-full rounded-xl border border-gray-300 p-3 shadow-sm focus:outline-none focus:ring-2 focus:ring-yellow-400"
+          className="w-full rounded-xl border border-[#E9DFCE] bg-white p-3 text-[#171717] focus:outline-none focus:ring-2 focus:ring-[#FFD400]"
         />
       </StandaloneSearchBox>
 
@@ -224,19 +224,19 @@ export default function MapPicker({ onChange, initialLocation = null }) {
       </GoogleMap>
 
       {address && (
-        <div className="rounded-2xl border border-yellow-300 bg-yellow-50 p-4">
+        <div className="rounded-2xl border border-[#E9DFCE] bg-[#FFFDFA] p-4">
           <div className="flex items-center gap-2 mb-2">
             <MapPin
               size={18}
-              className="text-yellow-600"
+              className="text-[#171717]"
             />
 
-            <span className="font-semibold text-yellow-700">
+            <span className="text-sm font-extrabold text-[#171717]">
               Selected Location
             </span>
           </div>
 
-          <p className="text-sm text-gray-700 leading-6">
+          <p className="text-sm text-[#534C40] leading-6">
             {address}
           </p>
         </div>

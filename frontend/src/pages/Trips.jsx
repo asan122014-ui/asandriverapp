@@ -20,6 +20,7 @@ import {
   Route,
   MapPin,
 } from "lucide-react";
+import "./CaptainRidePages.css";
 
 import {
   useNavigate,
@@ -523,13 +524,13 @@ function Trips() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#FFF9EE] flex items-center justify-center">
+      <div className="captain-ride-page captain-ride-page--center captain-ride-page--loading">
 
         <div className="flex flex-col items-center">
 
-          <div className="h-9 w-9 rounded-full border-[3px] border-[#FFB000] border-t-transparent animate-spin" />
+          <div className="h-9 w-9 rounded-full border-[3px] border-[#FFD400] border-t-transparent animate-spin" />
 
-          <p className="mt-4 text-[9px] font-semibold text-[#8C8276]">
+          <p className="mt-4 captain-ride-text--body font-semibold text-[#534C40]">
             Loading trip history...
           </p>
         </div>
@@ -542,41 +543,40 @@ function Trips() {
   ======================================================= */
 
   return (
-    <div className="min-h-screen bg-[#FFF9EE] flex justify-center">
+    <div className="captain-ride-page">
 
-      <div className="relative min-h-screen w-full max-w-[475px] overflow-hidden bg-[#FFF9EE] pb-24">
+      <div className="captain-ride-page__shell captain-ride-page__shell--tabs">
 
         {/* =================================================
             BACKGROUND
         ================================================= */}
 
-        <div className="pointer-events-none absolute -right-[135px] -top-[155px] h-[330px] w-[330px] rounded-full bg-[#FFEDB9]/75" />
 
-        <div className="pointer-events-none absolute -left-[190px] top-[560px] h-[300px] w-[300px] rounded-full bg-[#FFF2D1]/45" />
 
         {/* =================================================
             HEADER
         ================================================= */}
 
-        <header className="relative z-10 px-5 pt-5">
+        <div className="captain-ride-page__scroll">
+        <header className="captain-ride-page__header">
 
           <div className="flex items-center gap-2">
 
             <Route
               size={13}
-              className="text-[#B87700]"
+              className="text-[#171717]"
             />
 
-            <p className="text-[8px] font-black tracking-[0.16em] text-[#B87700]">
+            <p className="captain-ride-text--small font-extrabold tracking-[0.16em] text-[#171717]">
               DRIVER HISTORY
             </p>
           </div>
 
-          <h1 className="mt-2 text-[24px] font-black text-black">
+          <h1 className="mt-2 captain-ride-text--heading font-extrabold text-black">
             My Trips
           </h1>
 
-          <p className="mt-1.5 max-w-[310px] text-[9px] leading-[1.6] text-[#8C8276]">
+          <p className="mt-1.5 max-w-[310px] captain-ride-text--body leading-[1.6] text-[#534C40]">
             Review your completed duties, student trips and payment records.
           </p>
         </header>
@@ -585,15 +585,15 @@ function Trips() {
             CONTENT
         ================================================= */}
 
-        <main className="relative z-10 mt-5 px-4">
+        <main className="captain-ride-page__main">
 
           {/* =================================================
               SUMMARY
           ================================================= */}
 
-          <section className="rounded-[20px] border border-[#EEE3D1] bg-white p-3.5">
+          <section className="rounded-[20px] border border-[#E9DFCE] bg-[#FFFDFA] p-3.5 captain-ride-page__card">
 
-            <p className="px-1 text-[8px] font-black tracking-[0.14em] text-[#A0968A]">
+            <p className="px-1 captain-ride-text--small font-extrabold tracking-[0.14em] text-[#5B5248]">
               OVERVIEW
             </p>
 
@@ -601,28 +601,28 @@ function Trips() {
 
               {/* TRIPS */}
 
-              <div className="rounded-[14px] bg-[#FFF9EE] px-2.5 py-3">
+              <div className="rounded-[14px] bg-[#F4F0E8] px-2.5 py-3">
 
-                <div className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#FFF0C5]">
+                <div className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#FFF0BD] captain-ride-page__icon">
 
                   <Route
                     size={14}
-                    className="text-[#A97000]"
+                    className="text-[#514A3F]"
                   />
                 </div>
 
-                <p className="mt-2 text-[18px] font-black text-black">
+                <p className="mt-2 captain-ride-text--section font-extrabold text-black">
                   {totalTrips}
                 </p>
 
-                <p className="text-[6.5px] font-bold text-[#91877C]">
+                <p className="captain-ride-text--xs font-bold text-[#5B5248]">
                   TRIPS
                 </p>
               </div>
 
               {/* INVOICES */}
 
-              <div className="rounded-[14px] bg-[#FFF9EE] px-2.5 py-3">
+              <div className="rounded-[14px] bg-[#F4F0E8] px-2.5 py-3">
 
                 <div className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#EDF6EB]">
 
@@ -632,18 +632,18 @@ function Trips() {
                   />
                 </div>
 
-                <p className="mt-2 text-[18px] font-black text-black">
+                <p className="mt-2 captain-ride-text--section font-extrabold text-black">
                   {invoiceError ? "—" : totalInvoices}
                 </p>
 
-                <p className="text-[6.5px] font-bold text-[#91877C]">
+                <p className="captain-ride-text--xs font-bold text-[#5B5248]">
                   {invoiceError ? "INVOICES UNAVAILABLE" : totalInvoices === 0 ? "NO SERVICE RECORDS YET" : "SERVICE RECORDS"}
                 </p>
               </div>
 
               {/* DRIVER PAYOUTS COMPLETED */}
 
-              <div className="rounded-[14px] bg-[#FFF9EE] px-2.5 py-3">
+              <div className="rounded-[14px] bg-[#F4F0E8] px-2.5 py-3">
 
                 <div className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#FBE7E4]">
 
@@ -653,18 +653,18 @@ function Trips() {
                   />
                 </div>
 
-                <p className="mt-2 text-[14px] font-black text-black">
+                <p className="mt-2 captain-ride-text--large font-extrabold text-black">
                   {payoutError ? "—" : `₹${paidPayoutTotal.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
                 </p>
 
-                <p className="text-[6.5px] font-bold text-[#91877C]">
+                <p className="captain-ride-text--xs font-bold text-[#5B5248]">
                   {payoutError ? "PAYMENT DATA UNAVAILABLE" : `PAID TO DRIVER · ${paidPayouts.length} INSTALLMENTS`}
                 </p>
               </div>
 
               {/* OUTSTANDING */}
 
-              <div className="rounded-[14px] bg-[#FFF9EE] px-2.5 py-3">
+              <div className="rounded-[14px] bg-[#F4F0E8] px-2.5 py-3">
 
                 <div className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#FBE7E4]">
 
@@ -674,15 +674,15 @@ function Trips() {
                   />
                 </div>
 
-                <p className="mt-2 text-[14px] font-black text-black">
+                <p className="mt-2 captain-ride-text--large font-extrabold text-black">
                   {payoutError ? "—" : `₹${pendingPayoutTotal.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
                 </p>
 
-                <p className="text-[6.5px] font-bold text-[#91877C]">
+                <p className="captain-ride-text--xs font-bold text-[#5B5248]">
                   {payoutError ? "PAYMENT DATA UNAVAILABLE" : `DRIVER PAYOUT PENDING · ${pendingPayouts.length} INSTALLMENTS`}
                 </p>
                 {!payoutError && pendingPayouts.length > 0 && (
-                  <p className="mt-1 text-[5.5px] font-semibold leading-3 text-[#A0968A]">Driver distance charges; platform fee excluded</p>
+                  <p className="mt-1 captain-ride-text--xs font-semibold leading-normal text-[#5B5248]">Driver distance charges; platform fee excluded</p>
                 )}
               </div>
 
@@ -690,11 +690,11 @@ function Trips() {
           </section>
 
           {(invoiceError || payoutError || locationAdjustmentError) && (
-            <div role="alert" className="mt-3 rounded-[14px] border border-[#F0D1CC] bg-white px-3 py-2.5 text-[7px] leading-4 text-[#A64D45]">
+            <div role="alert" className="mt-3 rounded-[14px] border border-[#F0D1CC] bg-[#FFFDFA] px-3 py-2.5 captain-ride-text--small leading-normal text-[#A64D45]">
               {invoiceError && <p>Invoices: {invoiceError}</p>}
               {payoutError && <p>Driver payments: {payoutError}</p>}
               {locationAdjustmentError && <p>Parent route changes: {locationAdjustmentError}</p>}
-              <button type="button" onClick={fetchTrips} className="mt-1 font-black underline">RETRY</button>
+              <button type="button" onClick={fetchTrips} className="mt-1 font-extrabold underline">RETRY</button>
             </div>
           )}
 
@@ -702,7 +702,7 @@ function Trips() {
               TABS
           ================================================= */}
 
-          <div className="mt-4 flex rounded-[15px] border border-[#EEE3D1] bg-white p-1">
+          <div className="captain-ride-page__tabs">
 
             {[
               "All",
@@ -723,12 +723,7 @@ function Trips() {
                       tab
                     )
                   }
-                  className={`flex-1 rounded-[11px] py-2.5 text-[7px] font-black transition ${
-                    activeTab ===
-                    tab
-                      ? "bg-[#FFF0C5] text-[#936200]"
-                      : "text-[#8F857A]"
-                  }`}
+                  className="captain-ride-page__tab" aria-pressed={activeTab === tab}
                 >
                   {tab.toUpperCase()}
                 </button>
@@ -742,16 +737,16 @@ function Trips() {
 
           <div className="mb-3 mt-5 px-1">
 
-            <p className="text-[8px] font-black tracking-[0.15em] text-[#B87700]">
+            <p className="captain-ride-text--small font-extrabold tracking-[0.15em] text-[#171717]">
               {activeTab ===
               "Payments"
                 ? "PAYMENT RECORDS"
                 : "TRIP HISTORY"}
             </p>
 
-            <div className="mt-1 flex items-end justify-between">
+            <div className="mt-1 flex flex-wrap items-end justify-between gap-2">
 
-              <h2 className="text-[18px] font-black text-black">
+              <h2 className="captain-ride-text--section font-extrabold text-black">
 
                 {activeTab ===
                 "Payments"
@@ -762,7 +757,7 @@ function Trips() {
                   : `${activeTab} Trips`}
               </h2>
 
-              <span className="text-[7px] font-bold text-[#91877C]">
+              <span className="captain-ride-text--small font-bold text-[#5B5248]">
 
                 {activeTab ===
                 "Payments"
@@ -777,18 +772,18 @@ function Trips() {
           ================================================= */}
 
           {error && (
-            <div className="mb-3 rounded-[17px] border border-[#F0D1CC] bg-white p-4 text-center">
+            <div className="mb-3 rounded-[17px] border border-[#F0D1CC] bg-[#FFFDFA] p-4 text-center captain-ride-page__card">
 
               <AlertCircle
                 size={20}
                 className="mx-auto text-[#C85E55]"
               />
 
-              <p className="mt-2 text-[9px] font-black text-[#A64D45]">
+              <p className="mt-2 captain-ride-text--body font-extrabold text-[#A64D45]">
                 Unable to load trips
               </p>
 
-              <p className="mt-1 text-[7px] leading-4 text-[#9A756F]">
+              <p className="mt-1 captain-ride-text--small leading-normal text-[#9A756F]">
                 {error}
               </p>
 
@@ -797,7 +792,7 @@ function Trips() {
                 onClick={
                   fetchTrips
                 }
-                className="mt-3 rounded-[11px] bg-[#FFB000] px-4 py-2.5 text-[7px] font-black text-black"
+                className="mt-3 rounded-[11px] bg-[#FFD400] px-4 py-2.5 captain-ride-text--small font-extrabold text-black"
               >
                 TRY AGAIN
               </button>
@@ -817,21 +812,21 @@ function Trips() {
               {!error &&
                 groupedTrips.length ===
                   0 && (
-                  <div className="rounded-[20px] border border-[#EEE3D1] bg-white py-12 text-center">
+                  <div className="rounded-[20px] border border-[#E9DFCE] bg-[#FFFDFA] py-12 text-center captain-ride-page__card">
 
-                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[15px] bg-[#FFF0C5]">
+                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[15px] bg-[#FFF0BD] captain-ride-page__icon">
 
                       <Route
                         size={20}
-                        className="text-[#A97000]"
+                        className="text-[#514A3F]"
                       />
                     </div>
 
-                    <h3 className="mt-3 text-[12px] font-black text-black">
+                    <h3 className="mt-3 captain-ride-text--label font-extrabold text-black">
                       No trips found
                     </h3>
 
-                    <p className="mt-1 text-[7.5px] text-[#91877C]">
+                    <p className="mt-1 captain-ride-text--small text-[#5B5248]">
                       Your completed trips will appear here.
                     </p>
                   </div>
@@ -886,7 +881,7 @@ function Trips() {
                                 }
                               )
                             }
-                            className="w-full rounded-[18px] border border-[#EEE3D1] bg-white p-4 text-left"
+                            className="w-full rounded-[18px] border border-[#E9DFCE] bg-[#FFFDFA] p-4 text-left captain-ride-page__card"
                           >
 
                             {/* HEADER */}
@@ -895,17 +890,17 @@ function Trips() {
 
                               {/* ICON */}
 
-                              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[#FFF0C5]">
+                              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[#FFF0BD] captain-ride-page__icon">
 
                                 {isMorning ? (
                                   <Cloud
                                     size={18}
-                                    className="text-[#A97000]"
+                                    className="text-[#514A3F]"
                                   />
                                 ) : (
                                   <Sun
                                     size={18}
-                                    className="text-[#A97000]"
+                                    className="text-[#514A3F]"
                                   />
                                 )}
                               </div>
@@ -914,21 +909,21 @@ function Trips() {
 
                               <div className="min-w-0 flex-1">
 
-                                <div className="flex items-start justify-between gap-2">
+                                <div className="flex items-start justify-between gap-2 flex-wrap">
 
                                   <div>
 
-                                    <p className="text-[7px] font-black tracking-[0.12em] text-[#A0968A]">
+                                    <p className="captain-ride-text--small font-extrabold tracking-[0.12em] text-[#5B5248]">
                                       DUTY HISTORY
                                     </p>
 
-                                    <h3 className="mt-1 text-[12px] font-black capitalize text-black">
+                                    <h3 className="mt-1 captain-ride-text--label font-extrabold capitalize text-black">
                                       {trip.tripType} Trip
                                     </h3>
                                   </div>
 
                                   <span
-                                    className={`shrink-0 rounded-full px-2 py-1 text-[6px] font-black ${status.className}`}
+                                    className={`rounded-full px-2 py-1 max-w-full captain-ride-text--xs font-extrabold ${status.className}`}
                                   >
                                     {
                                       status.label
@@ -940,10 +935,10 @@ function Trips() {
 
                                   <CalendarDays
                                     size={10}
-                                    className="text-[#A97000]"
+                                    className="text-[#514A3F]"
                                   />
 
-                                  <span className="text-[7px] font-semibold text-[#8A8177]">
+                                  <span className="captain-ride-text--small font-semibold text-[#534C40]">
                                     {formatDate(
                                       trip.createdAt
                                     )}
@@ -956,42 +951,42 @@ function Trips() {
 
                             <div className="mt-3 grid grid-cols-2 gap-2">
 
-                              <div className="flex items-center gap-2 rounded-[11px] bg-[#FFF9EE] px-3 py-2.5">
+                              <div className="flex items-center gap-2 rounded-[11px] bg-[#F4F0E8] px-3 py-2.5">
 
                                 <Users
                                   size={13}
-                                  className="text-[#A97000]"
+                                  className="text-[#514A3F]"
                                 />
 
                                 <div>
 
-                                  <p className="text-[8px] font-black text-black">
+                                  <p className="captain-ride-text--small font-extrabold text-black">
                                     {
                                       trip.totalStudents
                                     }
                                   </p>
 
-                                  <p className="text-[6px] text-[#92887D]">
+                                  <p className="captain-ride-text--xs text-[#5B5248]">
                                     Students
                                   </p>
                                 </div>
                               </div>
 
-                              <div className="flex items-center gap-2 rounded-[11px] bg-[#FFF9EE] px-3 py-2.5">
+                              <div className="flex items-center gap-2 rounded-[11px] bg-[#F4F0E8] px-3 py-2.5">
 
                                 <Clock
                                   size={13}
-                                  className="text-[#A97000]"
+                                  className="text-[#514A3F]"
                                 />
 
                                 <div>
 
-                                  <p className="text-[8px] font-black text-black">
+                                  <p className="captain-ride-text--small font-extrabold text-black">
                                     {trip.duration ||
                                       "N/A"}
                                   </p>
 
-                                  <p className="text-[6px] text-[#92887D]">
+                                  <p className="captain-ride-text--xs text-[#5B5248]">
                                     Minutes
                                   </p>
                                 </div>
@@ -1001,7 +996,7 @@ function Trips() {
                             {trip.paymentsReceived > 0 && (
                               <div className="mt-2 flex items-center gap-2 rounded-[11px] bg-[#EDF6EB] px-3 py-2.5">
                                 <CheckCircle2 size={12} className="text-[#4E854A]" />
-                                <p className="text-[7px] font-bold text-[#4E854A]">
+                                <p className="captain-ride-text--small font-bold text-[#4E854A]">
                                   Payment recorded for {trip.paymentsReceived} of {trip.totalStudents} {trip.totalStudents === 1 ? "student" : "students"}
                                 </p>
                               </div>
@@ -1009,17 +1004,17 @@ function Trips() {
 
                             {/* FOOTER */}
 
-                            <div className="mt-3 flex items-center justify-between border-t border-[#F1E9DC] pt-3">
+                            <div className="mt-3 flex items-center justify-between border-t border-[#E9DFCE] pt-3">
 
-                              <p className="text-[7px] font-semibold text-[#8A8177]">
+                              <p className="captain-ride-text--small font-semibold text-[#534C40]">
                                 View student trip details
                               </p>
 
-                              <div className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#FFF0C5]">
+                              <div className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#FFF0BD] captain-ride-page__icon">
 
                                 <ChevronRight
                                   size={14}
-                                  className="text-[#A97000]"
+                                  className="text-[#514A3F]"
                                 />
                               </div>
                             </div>
@@ -1039,32 +1034,32 @@ function Trips() {
               {/* EMPTY */}
 
               {displayPayouts.length === 0 && locationAdjustments.length === 0 && (
-                <div className="rounded-[20px] border border-[#EEE3D1] bg-white py-12 text-center">
+                <div className="rounded-[20px] border border-[#E9DFCE] bg-[#FFFDFA] py-12 text-center captain-ride-page__card">
 
-                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[15px] bg-[#FFF0C5]">
+                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[15px] bg-[#FFF0BD] captain-ride-page__icon">
 
                     <Receipt
                       size={20}
-                      className="text-[#A97000]"
+                      className="text-[#514A3F]"
                     />
                   </div>
 
-                  <h3 className="mt-3 text-[12px] font-black text-black">
+                  <h3 className="mt-3 captain-ride-text--label font-extrabold text-black">
                     {payoutError || locationAdjustmentError ? "Payment records unavailable" : "No payment records yet"}
                   </h3>
 
-                  <p className="mt-1 text-[7.5px] text-[#91877C]">
+                  <p className="mt-1 captain-ride-text--small text-[#5B5248]">
                     {payoutError || locationAdjustmentError || "Monthly driver installments and parent-paid route adjustments will appear here."}
                   </p>
                 </div>
               )}
 
               {routeUpdatesWithoutInstallments.length > 0 && (
-                <section className="mb-3 rounded-[18px] border border-[#EEE3D1] bg-white p-4">
+                <section className="mb-3 rounded-[18px] border border-[#E9DFCE] bg-[#FFFDFA] p-4 captain-ride-page__card">
                   <div className="mb-3">
-                    <p className="text-[7px] font-black tracking-[0.12em] text-[#A0968A]">ROUTE UPDATES</p>
-                    <h3 className="mt-1 text-[11px] font-black text-black">Changed locations</h3>
-                    <p className="mt-1 text-[7px] leading-4 text-[#8A8177]">Any added driver distance charge appears in the scheduled installments below.</p>
+                    <p className="captain-ride-text--small font-extrabold tracking-[0.12em] text-[#5B5248]">ROUTE UPDATES</p>
+                    <h3 className="mt-1 captain-ride-text--label font-extrabold text-black">Changed locations</h3>
+                    <p className="mt-1 captain-ride-text--small leading-normal text-[#534C40]">Any added driver distance charge appears in the scheduled installments below.</p>
                   </div>
                   <div className="space-y-2.5">
                     {routeUpdatesWithoutInstallments.map((adjustment) => {
@@ -1074,16 +1069,16 @@ function Trips() {
                       const serviceEndAmount = (driverDistancePaise - Math.round(driverDistancePaise / 2)) / 100;
                       const locationLabel = adjustment.locationType === "home" ? "Home pickup" : "School drop-off";
                       return (
-                        <article key={adjustment._id} className="rounded-[14px] border border-[#F0E4CE] bg-[#FFFBF4] p-3">
-                          <div className="flex items-start justify-between gap-2">
+                        <article key={adjustment._id} className="rounded-[14px] border border-[#E9DFCE] bg-[#FFFDF8] p-3">
+                          <div className="flex items-start justify-between gap-2 flex-wrap">
                             <div className="flex min-w-0 items-start gap-2">
-                              <MapPin size={13} className="mt-0.5 shrink-0 text-[#A97000]" />
+                              <MapPin size={13} className="mt-0.5 shrink-0 text-[#514A3F]" />
                               <div className="min-w-0">
-                                <p className="text-[8px] font-black text-black">{adjustment.childName} · {locationLabel}</p>
-                                <p className="mt-1 break-words text-[7px] leading-4 text-[#746B61]">{adjustment.address || "Updated location"}</p>
+                                <p className="captain-ride-text--small font-extrabold text-black">{adjustment.childName} · {locationLabel}</p>
+                                <p className="mt-1 break-words captain-ride-text--small leading-normal text-[#746B61]">{adjustment.address || "Updated location"}</p>
                               </div>
                             </div>
-                            <span className={`shrink-0 rounded-full px-2 py-1 text-[6px] font-black ${paid ? "bg-[#E8F5EB] text-[#347344]" : "bg-[#F3F1ED] text-[#766F66]"}`}>
+                            <span className={`rounded-full px-2 py-1 max-w-full captain-ride-text--xs font-extrabold ${paid ? "bg-[#E8F5EB] text-[#347344]" : "bg-[#F3F1ED] text-[#766F66]"}`}>
                               {Number(adjustment.distanceCharge || 0) > 0 ? "PAYOUT SCHEDULED" : "NO EXTRA CHARGE"}
                             </span>
                           </div>
@@ -1095,17 +1090,17 @@ function Trips() {
                           </div>
                           {paid && (
                             <div className="mt-2 rounded-[11px] bg-[#EDF6EB] px-3 py-2.5">
-                              <div className="flex justify-between gap-2 text-[7px]">
+                              <div className="flex justify-between gap-2 captain-ride-text--small">
                                 <span className="text-[#52715B]">Distance charges</span>
                                 <strong className="text-[#2F7041]">₹{Number(adjustment.distanceCharge || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>
                               </div>
-                              <div className="mt-2 space-y-1 border-t border-[#D8EBDD] pt-2 text-[6px] text-[#52715B]">
+                              <div className="mt-2 space-y-1 border-t border-[#D8EBDD] pt-2 captain-ride-text--xs text-[#52715B]">
                                 <div className="flex justify-between gap-2"><span>After half the service</span><strong>₹{midServiceAmount.toFixed(2)}</strong></div>
                                 <div className="flex justify-between gap-2"><span>At service end</span><strong>₹{serviceEndAmount.toFixed(2)}</strong></div>
                               </div>
                             </div>
                           )}
-                          {!paid && adjustment.appliedAt && <p className="mt-2 text-[6px] text-[#91877C]">Route updated {formatDate(adjustment.appliedAt)}. No adjustment payment was due.</p>}
+                          {!paid && adjustment.appliedAt && <p className="mt-2 captain-ride-text--xs text-[#5B5248]">Route updated {formatDate(adjustment.appliedAt)}. No adjustment payment was due.</p>}
                         </article>
                       );
                     })}
@@ -1131,38 +1126,38 @@ function Trips() {
                           key={
                             payout._id
                           }
-                          className="rounded-[18px] border border-[#EEE3D1] bg-white p-4"
+                          className="rounded-[18px] border border-[#E9DFCE] bg-[#FFFDFA] p-4 captain-ride-page__card"
                         >
 
                           {/* HEADER */}
 
                           <div className="flex items-start gap-3">
 
-                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-[#FFF0C5]">
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-[#FFF0BD] captain-ride-page__icon">
 
                               <Receipt
                                 size={16}
-                                className="text-[#A97000]"
+                                className="text-[#514A3F]"
                               />
                             </div>
 
                             <div className="min-w-0 flex-1">
 
-                              <div className="flex items-start justify-between gap-2">
+                              <div className="flex items-start justify-between gap-2 flex-wrap">
 
                                 <div>
 
-                                  <p className="text-[7px] font-black tracking-[0.12em] text-[#A0968A]">
+                                  <p className="captain-ride-text--small font-extrabold tracking-[0.12em] text-[#5B5248]">
                                     {payout.installment === "mid_service" ? "AFTER HALF THE SERVICE" : "AT SERVICE END"}
                                   </p>
 
-                                  <h3 className="mt-1 text-[11px] font-black text-black">
+                                  <h3 className="mt-1 captain-ride-text--label font-extrabold text-black">
                                     {payout.serviceReference || invoice.invoiceNumber || "Monthly service"}
                                   </h3>
                                 </div>
 
                                 <span
-                                  className={`rounded-full px-2 py-1 text-[6px] font-black ${status.className}`}
+                                  className={`rounded-full px-2 py-1 captain-ride-text--xs font-extrabold ${status.className}`}
                                 >
                                   {
                                     status.label
@@ -1200,21 +1195,21 @@ function Trips() {
 
                             {/* AMOUNT */}
 
-                            <div className="rounded-[12px] bg-[#FFF9EE] px-3 py-2.5">
+                            <div className="rounded-[12px] bg-[#F4F0E8] px-3 py-2.5">
 
                               <div className="flex items-center gap-1">
 
                                 <IndianRupee
                                   size={10}
-                                  className="text-[#A97000]"
+                                  className="text-[#514A3F]"
                                 />
 
-                                <p className="text-[6px] font-bold text-[#91877C]">
+                                <p className="captain-ride-text--xs font-bold text-[#5B5248]">
                                   DRIVER DISTANCE CHARGES
                                 </p>
                               </div>
 
-                              <p className="mt-1 text-[10px] font-black text-black">
+                              <p className="mt-1 captain-ride-text--body font-extrabold text-black">
                                   ₹
                                 {Number(payout.amount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                               </p>
@@ -1223,7 +1218,7 @@ function Trips() {
                           </div>
 
                           {payout.payoutType === "location_adjustment" && payout.routeChange && (
-                            <p className="mt-2 rounded-[11px] bg-[#FFF9EE] px-3 py-2 text-[6px] font-semibold text-[#746B61]">
+                            <p className="mt-2 rounded-[11px] bg-[#F4F0E8] px-3 py-2 captain-ride-text--xs font-semibold text-[#746B61]">
                               Route distance {Number(payout.routeChange.oldDistanceKm || 0).toFixed(2)} km → {Number(payout.routeChange.newDistanceKm || 0).toFixed(2)} km · Added {Math.max(0, Number(payout.routeChange.newDistanceKm || 0) - Number(payout.routeChange.oldDistanceKm || 0)).toFixed(2)} km
                             </p>
                           )}
@@ -1236,7 +1231,7 @@ function Trips() {
                                   className="text-[#4E854A]"
                                 />
 
-                                <p className="text-[7px] font-bold text-[#4E854A]">
+                                <p className="captain-ride-text--small font-bold text-[#4E854A]">
                                   Paid on{" "}
                                   {formatDate(
                                     payout.paidAt
@@ -1247,8 +1242,8 @@ function Trips() {
 
                           {payout.proofAvailable && (
                             <div className="mt-2 rounded-[11px] bg-[#F5F3EF] px-3 py-2">
-                              <p className="text-[6px] font-bold uppercase text-[#91877C]">Payment confirmation</p>
-                              <button type="button" className="mt-1 text-[7px] font-bold text-[#A97000]" onClick={async () => { try { const { data } = await axios.get(`${API}/api/invoices/driver/payouts/${payout._id}/proof`, { responseType: "blob" }); const url = URL.createObjectURL(data); const tab = window.open(url, "_blank", "noopener,noreferrer"); if (!tab) URL.revokeObjectURL(url); else setTimeout(() => URL.revokeObjectURL(url), 60000); } catch (proofError) { console.error("Could not open payout proof", proofError); } }}>View transfer receipt</button>
+                              <p className="captain-ride-text--xs font-bold uppercase text-[#5B5248]">Payment confirmation</p>
+                              <button type="button" className="mt-1 captain-ride-text--small font-bold text-[#514A3F]" onClick={async () => { try { const { data } = await axios.get(`${API}/api/invoices/driver/payouts/${payout._id}/proof`, { responseType: "blob" }); const url = URL.createObjectURL(data); const tab = window.open(url, "_blank", "noopener,noreferrer"); if (!tab) URL.revokeObjectURL(url); else setTimeout(() => URL.revokeObjectURL(url), 60000); } catch (proofError) { console.error("Could not open payout proof", proofError); } }}>View transfer receipt</button>
                             </div>
                           )}
                         </section>
@@ -1260,114 +1255,27 @@ function Trips() {
             </>
           )}
         </main>
+        </div>
 
         {/* =================================================
             BOTTOM NAV
         ================================================= */}
 
-        <div className="fixed bottom-3 left-1/2 z-50 w-[calc(100%-24px)] max-w-[451px] -translate-x-1/2">
-
-          <nav className="grid grid-cols-4 rounded-[20px] border border-[#E9DDC9] bg-white/95 px-2 py-2 shadow-[0_12px_35px_rgba(60,45,20,0.12)] backdrop-blur-md">
-
+          <nav className="captain-ride-page__nav" aria-label="Main navigation">
             {[
-              {
-                icon:
-                  Home,
-
-                label:
-                  "Home",
-
-                path:
-                  "/dashboard",
-              },
-
-              {
-                icon:
-                  Users,
-
-                label:
-                  "Students",
-
-                path:
-                  "/students",
-              },
-
-              {
-                icon:
-                  Clock,
-
-                label:
-                  "Trips",
-
-                path:
-                  "/trips",
-              },
-
-              {
-                icon:
-                  User,
-
-                label:
-                  "Profile",
-
-                path:
-                  "/profile",
-              },
-            ].map(
-              (
-                item
-              ) => {
-                const Icon =
-                  item.icon;
-
-                const active =
-                  item.label ===
-                  "Trips";
-
-                return (
-                  <button
-                    key={
-                      item.label
-                    }
-                    type="button"
-                    onClick={() =>
-                      navigate(
-                        item.path
-                      )
-                    }
-                    className={`flex flex-col items-center justify-center rounded-[14px] py-1.5 ${
-                      active
-                        ? "bg-[#FFF0C5]"
-                        : ""
-                    }`}
-                  >
-
-                    <Icon
-                      size={17}
-                      className={
-                        active
-                          ? "text-[#A97000]"
-                          : "text-[#8A8177]"
-                      }
-                    />
-
-                    <span
-                      className={`mt-1 text-[6.5px] font-black ${
-                        active
-                          ? "text-[#A97000]"
-                          : "text-[#8A8177]"
-                      }`}
-                    >
-                      {
-                        item.label
-                      }
-                    </span>
-                  </button>
-                );
-              }
-            )}
+              { icon: Home, label: "Home", path: "/dashboard" },
+              { icon: Users, label: "Students", path: "/students" },
+              { icon: Clock, label: "Trips", path: "/trips" },
+              { icon: User, label: "Profile", path: "/profile" },
+            ].map(({ icon: Icon, label, path }) => (
+              <button key={path} type="button" className="captain-ride-page__nav-item"
+                aria-current={label === "Trips" ? "page" : undefined}
+                onClick={() => navigate(path)}>
+                <span className="captain-ride-page__nav-icon"><Icon size={21} strokeWidth={label === "Trips" ? 2.2 : 1.9} aria-hidden="true" /></span>
+                <span>{label}</span>
+              </button>
+            ))}
           </nav>
-        </div>
       </div>
     </div>
   );
@@ -1382,13 +1290,13 @@ function InvoiceItem({
   value,
 }) {
   return (
-    <div className="rounded-[12px] bg-[#FFF9EE] px-3 py-2.5">
+    <div className="rounded-[12px] bg-[#F4F0E8] px-3 py-2.5">
 
-      <p className="text-[6px] font-bold uppercase text-[#91877C]">
+      <p className="captain-ride-text--xs font-bold uppercase text-[#5B5248]">
         {label}
       </p>
 
-      <p className="mt-1 break-words text-[8px] font-black leading-[1.4] text-black">
+      <p className="mt-1 break-words captain-ride-text--small font-extrabold leading-[1.4] text-black">
         {value ||
           "Not Available"}
       </p>

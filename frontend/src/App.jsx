@@ -787,6 +787,7 @@ function App() {
       <ConnectionNotice /><NotificationAccess role="driver" readNotification={(id) => axios.put(`/notifications/${id}/read`)} />
       <Toaster
         position="top-center"
+        toastOptions={{ style: { background: "#fffdfa", color: "#171717", border: "1px solid #e9dfce", borderRadius: 12, fontFamily: "ASAN Onboarding Manrope, Segoe UI, sans-serif", fontWeight: 700, fontSize: 13 }, success: { iconTheme: { primary: "#35824b", secondary: "#fffdfa" } }, error: { iconTheme: { primary: "#c64038", secondary: "#fffdfa" } } }}
       />
 
       {(!isLoaded && (loadError || mapsTimedOut || !import.meta.env.VITE_GOOGLE_MAPS_API_KEY)) && (

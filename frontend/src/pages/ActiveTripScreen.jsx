@@ -3929,26 +3929,26 @@ function ActiveTripScreen({
   ======================================================= */
 
   return (
-    <div className="min-h-screen bg-[#FFF9EE] flex justify-center">
+    <div className="flex min-h-screen justify-center bg-gradient-to-b from-[#fbf5e8] via-[#fffdf8] to-[#fffdf8] font-sans text-[#171717]">
 
-      <div className="relative min-h-screen w-full max-w-[475px] overflow-hidden bg-[#FFF9EE]">
+      <div className="relative min-h-screen w-full min-w-0 max-w-[475px] overflow-hidden min-[576px]:max-w-[580px] min-[900px]:max-w-[640px]">
 
         {/* =================================================
             MAP
         ================================================= */}
 
-        <section className="relative h-[calc(var(--asan-layout-height)*0.36)] min-h-[270px] max-h-[340px] w-full overflow-hidden bg-[#EEE8DD]">
+        <section className="relative h-[calc(var(--asan-layout-height)*0.36)] min-h-[270px] max-h-[340px] w-full overflow-hidden bg-[#f4f0e8]">
 
           {!GOOGLE_KEY ? (
             <MapLoadingState
-              title="Google Maps key missing"
-              message="VITE_GOOGLE_MAPS_API_KEY is not configured."
+              title="Trip map unavailable"
+              message="The trip map is temporarily unavailable. Contact support if this continues."
               error
             />
           ) : mapsLoadError ? (
             <MapLoadingState
-              title="Unable to load map"
-              message="Check Maps JavaScript API, billing and API key restrictions."
+              title="Unable to load trip map"
+              message="We could not load your trip map. Check your connection and try again."
               error
             />
           ) : !mapsLoaded ||
@@ -4163,11 +4163,11 @@ function ActiveTripScreen({
 
           {/* LIVE */}
 
-          <div className="absolute left-4 right-4 top-4 z-10">
+          <div className="absolute left-4 right-4 top-[calc(16px+var(--asan-inset-top,0px))] z-10">
 
             <div className="flex items-center justify-between">
 
-              <div className="flex items-center gap-2 rounded-full border border-white/80 bg-white/95 px-3 py-2 shadow-sm backdrop-blur">
+              <div className="flex items-center gap-2 rounded-full border border-[#e9dfce] bg-[#fffdfa]/95 px-3 py-2 shadow-sm backdrop-blur">
 
                 <span className="relative flex h-2 w-2">
 
@@ -4177,15 +4177,15 @@ function ActiveTripScreen({
 
                 </span>
 
-                <span className="text-[7px] font-black tracking-[0.12em] text-black">
+                <span className="text-[12px] font-black tracking-[0.12em] text-black">
                   LIVE TRIP
                 </span>
 
               </div>
 
-              <div className="rounded-full border border-white/80 bg-white/95 px-3 py-2 shadow-sm backdrop-blur">
+              <div className="rounded-full border border-[#e9dfce] bg-[#fffdfa]/95 px-3 py-2 shadow-sm backdrop-blur">
 
-                <span className="text-[7px] font-black text-[#A97000]">
+                <span className="text-[12px] font-black text-[#725600]">
 
                   {allAbsent
                     ? "ALL ABSENT"
@@ -4206,26 +4206,26 @@ function ActiveTripScreen({
 
           <div className="absolute bottom-4 left-4 right-4 z-10">
 
-            <div className="flex items-center justify-between rounded-[16px] border border-white/80 bg-white/95 px-3.5 py-3 shadow-[0_8px_25px_rgba(30,20,10,0.12)] backdrop-blur">
+            <div className="flex items-center justify-between rounded-[16px] border border-[#e9dfce] bg-[#fffdfa]/95 px-3.5 py-3 shadow-[0_8px_25px_rgba(30,20,10,0.12)] backdrop-blur">
 
               <div className="flex min-w-0 items-center gap-2.5">
 
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] bg-[#FFF0C5]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#fff0a7]">
 
                   <Navigation
                     size={15}
-                    className="text-[#A97000]"
+                    className="text-[#725600]"
                   />
 
                 </div>
 
                 <div className="min-w-0">
 
-                  <p className="text-[6px] font-black tracking-[0.12em] text-[#9A9084]">
+                  <p className="text-[10px] font-black tracking-[0.12em] text-[#534c40]">
                     NEXT STOP
                   </p>
 
-                  <p className="mt-0.5 truncate text-[9px] font-black text-black">
+                  <p className="mt-0.5 truncate text-[13px] font-black text-black">
 
                     {allAbsent
                       ? "No ride required"
@@ -4243,11 +4243,11 @@ function ActiveTripScreen({
 
               <div className="text-right">
 
-                <p className="text-[6px] font-bold text-[#9A9084]">
+                <p className="text-[10px] font-bold text-[#534c40]">
                   ETA
                 </p>
 
-                <p className="mt-0.5 text-[11px] font-black text-[#A97000]">
+                <p className="mt-0.5 text-[15px] font-black text-[#725600]">
                   {allAbsent
                     ? "--"
                     : eta}
@@ -4265,7 +4265,7 @@ function ActiveTripScreen({
             CONTENT
         ================================================= */}
 
-        <main className="relative z-10 px-4 pb-8 pt-4">
+        <main className="relative z-10 px-[clamp(16px,5vw,24px)] pb-[calc(32px+var(--asan-inset-bottom,0px))] pt-4">
 
           <div className="px-1">
 
@@ -4273,18 +4273,18 @@ function ActiveTripScreen({
 
               <Route
                 size={12}
-                className="text-[#B87700]"
+                className="text-[#725600]"
               />
 
-              <p className="text-[8px] font-black tracking-[0.15em] text-[#B87700]">
+              <p className="text-[12px] font-black tracking-[0.15em] text-[#725600]">
                 ACTIVE DUTY
               </p>
 
             </div>
 
-            <div className="mt-1 flex items-end justify-between">
+            <div className="mt-1 flex flex-wrap items-end justify-between gap-2">
 
-              <h1 className="text-[20px] font-black text-black">
+              <h1 className="text-[clamp(20px,5.8vw,24px)] font-extrabold tracking-tight text-[#171717]">
                 Trip in Progress
               </h1>
 
@@ -4292,10 +4292,10 @@ function ActiveTripScreen({
 
                 <Timer
                   size={10}
-                  className="text-[#91877C]"
+                  className="text-[#534c40]"
                 />
 
-                <span className="text-[8px] font-black text-[#70675F]">
+                <span className="text-[12px] font-black text-[#534c40]">
                   {tripDuration}
                 </span>
 
@@ -4385,11 +4385,11 @@ function ActiveTripScreen({
 
                 <div>
 
-                  <p className="text-[9px] font-black text-[#3F713B]">
+                  <p className="text-[13px] font-black text-[#3F713B]">
                     All students are absent
                   </p>
 
-                  <p className="mt-1 text-[7px] leading-[1.5] text-[#668062]">
+                  <p className="mt-1 text-[12px] leading-[1.5] text-[#668062]">
                     No final destination check is required. You can end the trip now.
                   </p>
 
@@ -4421,17 +4421,17 @@ function ActiveTripScreen({
 
             <div>
 
-              <p className="text-[8px] font-black tracking-[0.15em] text-[#B87700]">
+              <p className="text-[12px] font-black tracking-[0.15em] text-[#725600]">
                 STUDENTS
               </p>
 
-              <h2 className="mt-1 text-[17px] font-black text-black">
+              <h2 className="mt-1 text-[20px] font-extrabold tracking-tight text-[#171717]">
                 Trip List
               </h2>
 
             </div>
 
-            <p className="text-[7px] font-bold text-[#91877C]">
+            <p className="text-[12px] font-bold text-[#534c40]">
               {students.length} TOTAL
             </p>
 
@@ -4441,14 +4441,14 @@ function ActiveTripScreen({
 
           {students.length ===
             0 && (
-            <div className="rounded-[18px] border border-[#EEE3D1] bg-white py-9 text-center">
+            <div className="rounded-[18px] border border-[#e9dfce] bg-[#fffdfa] py-9 text-center">
 
               <Users
                 size={20}
-                className="mx-auto text-[#A97000]"
+                className="mx-auto text-[#725600]"
               />
 
-              <p className="mt-2 text-[10px] font-black text-black">
+              <p className="mt-2 text-[14px] font-black text-black">
                 No students available
               </p>
 
@@ -4508,7 +4508,7 @@ function ActiveTripScreen({
                     !previous
                 )
               }
-              className="mt-3 flex h-10 w-full items-center justify-center gap-1.5 rounded-[12px] border border-[#EEE3D1] bg-white text-[7px] font-black text-[#776E65]"
+              className="mt-3 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-[12px] border border-[#e9dfce] bg-[#fffdfa] text-[12px] font-black text-[#534c40]"
             >
 
               {showAllStudents ? (
@@ -4559,7 +4559,7 @@ function ActiveTripScreen({
             onClick={
               handleEndTripRequest
             }
-            className={`mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-[15px] text-[8px] font-black transition ${
+            className={`mt-5 flex h-12 w-full items-center justify-center gap-2 rounded-[15px] text-[12px] font-black transition ${
               isUploading ||
               endingTrip ||
               (
@@ -4569,7 +4569,7 @@ function ActiveTripScreen({
                 ? "cursor-not-allowed bg-[#E4DED5] text-[#968C82]"
                 : allAbsent ||
                   insideEndRadius
-                ? "bg-black text-white active:scale-[0.99]"
+                ? "bg-[#ffd400] text-[#171717] active:scale-[0.99]"
                 : "border border-[#E2B856] bg-[#FFF2C6] text-[#8B6200] active:scale-[0.99]"
             }`}
           >
@@ -4593,7 +4593,7 @@ function ActiveTripScreen({
 
           {!allStudentsCompleted &&
             !allAbsent && (
-              <p className="mt-2 text-center text-[6.5px] font-semibold text-[#9A9084]">
+              <p className="mt-2 text-center text-[11px] font-semibold text-[#534c40]">
                 Complete all remaining student rides before ending the trip.
               </p>
             )}
@@ -4601,7 +4601,7 @@ function ActiveTripScreen({
           {allStudentsCompleted &&
             !allAbsent &&
             !insideEndRadius && (
-              <p className="mt-2 text-center text-[6.5px] font-semibold text-[#A97000]">
+              <p className="mt-2 text-center text-[11px] font-semibold text-[#725600]">
                 Reach within 500 m of the final ride location before ending the trip.
               </p>
             )}
@@ -4609,18 +4609,18 @@ function ActiveTripScreen({
           {allStudentsCompleted &&
             !allAbsent &&
             insideEndRadius && (
-              <p className="mt-2 text-center text-[6.5px] font-semibold text-[#4E854A]">
+              <p className="mt-2 text-center text-[11px] font-semibold text-[#4E854A]">
                 Final destination reached. Trip can now be ended.
               </p>
             )}
 
           {allAbsent && (
-            <p className="mt-2 text-center text-[6.5px] font-semibold text-[#4E854A]">
+            <p className="mt-2 text-center text-[11px] font-semibold text-[#4E854A]">
               All students are absent. Trip can be ended immediately.
             </p>
           )}
 
-          <p className="mt-1 text-center text-[6px] text-[#A59A8D]">
+          <p className="mt-1 text-center text-[10px] text-[#534c40]">
             Trips also automatically end after a maximum of 3 hours.
           </p>
 
@@ -4633,15 +4633,15 @@ function ActiveTripScreen({
         {showDistancePopup && (
           <div className="app-scroll-dialog fixed inset-0 z-[110] flex items-center justify-center bg-black/45 px-5 backdrop-blur-[2px]">
 
-            <div className="w-full max-w-[350px] rounded-[22px] border border-[#EEE3D1] bg-white p-5 shadow-[0_20px_60px_rgba(0,0,0,0.18)]">
+            <div className="w-full max-w-[400px] rounded-[22px] border border-[#e9dfce] bg-[#fffdfa] p-5 shadow-[0_20px_60px_rgba(0,0,0,0.18)]">
 
               <div className="flex items-start justify-between">
 
-                <div className="flex h-12 w-12 items-center justify-center rounded-[15px] bg-[#FFF0C5]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-[15px] bg-[#fff0a7]">
 
                   <LocateFixed
                     size={20}
-                    className="text-[#A97000]"
+                    className="text-[#725600]"
                   />
 
                 </div>
@@ -4653,7 +4653,7 @@ function ActiveTripScreen({
                       false
                     )
                   }
-                  className="flex h-9 w-9 items-center justify-center rounded-[11px] bg-[#F5F1EA]"
+                  className="flex h-11 w-11 items-center justify-center rounded-[11px] bg-[#f4f0e8]"
                 >
 
                   <X
@@ -4664,21 +4664,21 @@ function ActiveTripScreen({
 
               </div>
 
-              <h2 className="mt-4 text-[16px] font-black text-black">
+              <h2 className="mt-4 text-[20px] font-extrabold tracking-tight text-[#171717]">
                 Final Location Not Reached
               </h2>
 
               {!driverLocation ? (
-                <p className="mt-2 text-[8px] leading-[1.65] text-[#83796E]">
+                <p className="mt-2 text-[12px] leading-[1.65] text-[#534c40]">
                   Your current GPS location is unavailable. Enable location permission and wait for GPS before ending the trip.
                 </p>
               ) : !lastRideLocationRef.current ? (
-                <p className="mt-2 text-[8px] leading-[1.65] text-[#83796E]">
+                <p className="mt-2 text-[12px] leading-[1.65] text-[#534c40]">
                   The final ride location could not be verified yet. Please wait for trip information to refresh and try again.
                 </p>
               ) : (
                 <>
-                  <p className="mt-2 text-[8px] leading-[1.65] text-[#83796E]">
+                  <p className="mt-2 text-[12px] leading-[1.65] text-[#534c40]">
                     You must reach within{" "}
                     <span className="font-black text-black">
                       500 metres
@@ -4686,19 +4686,19 @@ function ActiveTripScreen({
                     of the final student's ride location before ending this trip.
                   </p>
 
-                  <div className="mt-4 rounded-[14px] border border-[#EEE3D1] bg-[#FFF9EE] p-3">
+                  <div className="mt-4 rounded-[14px] border border-[#e9dfce] bg-[#f4f0e8] p-3">
 
-                    <p className="text-[6px] font-black tracking-[0.12em] text-[#9A9084]">
+                    <p className="text-[10px] font-black tracking-[0.12em] text-[#534c40]">
                       CURRENT DISTANCE
                     </p>
 
-                    <p className="mt-1 text-[18px] font-black text-[#A97000]">
+                    <p className="mt-1 text-[22px] font-black text-[#725600]">
                       {formatDistance(
                         endTripDistance
                       )}
                     </p>
 
-                    <p className="mt-1 text-[7px] text-[#83796E]">
+                    <p className="mt-1 text-[12px] text-[#534c40]">
                       Required: 500 m or less
                     </p>
 
@@ -4713,7 +4713,7 @@ function ActiveTripScreen({
                     false
                   )
                 }
-                className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-[13px] bg-[#FFB000] text-[8px] font-black text-black"
+                className="mt-5 flex min-h-11 w-full items-center justify-center gap-2 rounded-[13px] px-2 py-2 bg-[#ffd400] text-[12px] font-black text-black"
               >
 
                 <Navigation
@@ -4736,7 +4736,7 @@ function ActiveTripScreen({
         {showEndPopup && (
           <div className="app-scroll-dialog fixed inset-0 z-[100] flex items-center justify-center bg-black/45 px-5 backdrop-blur-[2px]">
 
-            <div className="w-full max-w-[350px] rounded-[22px] border border-[#EEE3D1] bg-white p-5">
+            <div className="w-full max-w-[400px] rounded-[22px] border border-[#e9dfce] bg-[#fffdfa] p-5">
 
               <div className="flex items-start justify-between">
 
@@ -4759,7 +4759,7 @@ function ActiveTripScreen({
                       false
                     )
                   }
-                  className="flex h-9 w-9 items-center justify-center rounded-[11px] bg-[#F5F1EA] disabled:opacity-50"
+                  className="flex h-11 w-11 items-center justify-center rounded-[11px] bg-[#f4f0e8] disabled:opacity-50"
                 >
 
                   <X
@@ -4770,16 +4770,16 @@ function ActiveTripScreen({
 
               </div>
 
-              <h2 className="mt-4 text-[16px] font-black text-black">
+              <h2 className="mt-4 text-[20px] font-extrabold tracking-tight text-[#171717]">
                 End Current Trip?
               </h2>
 
               {allAbsent ? (
-                <p className="mt-2 text-[8px] leading-[1.65] text-[#83796E]">
+                <p className="mt-2 text-[12px] leading-[1.65] text-[#534c40]">
                   All students were marked absent. No destination verification is required. The trip can be closed now.
                 </p>
               ) : (
-                <p className="mt-2 text-[8px] leading-[1.65] text-[#83796E]">
+                <p className="mt-2 text-[12px] leading-[1.65] text-[#534c40]">
                   The final ride location has been reached. Live tracking will stop and this duty will be added to trip history.
                 </p>
               )}
@@ -4796,7 +4796,7 @@ function ActiveTripScreen({
                       false
                     )
                   }
-                  className="h-11 rounded-[13px] border border-[#EEE3D1] bg-[#FFF9EE] text-[8px] font-black disabled:opacity-50"
+                  className="min-h-11 rounded-[13px] border border-[#e9dfce] bg-[#f4f0e8] text-[12px] font-black disabled:opacity-50"
                 >
                   CANCEL
                 </button>
@@ -4812,7 +4812,7 @@ function ActiveTripScreen({
                         false,
                     })
                   }
-                  className="flex h-11 items-center justify-center gap-2 rounded-[13px] bg-black text-[8px] font-black text-white disabled:opacity-60"
+                  className="flex h-11 items-center justify-center gap-2 rounded-[13px] bg-black text-[12px] font-black text-white disabled:opacity-60"
                 >
 
                   {endingTrip && (
@@ -4894,14 +4894,14 @@ function MapLoadingState({
   error = false,
 }) {
   return (
-    <div className="flex h-full w-full items-center justify-center bg-[#EFE9DE] px-6">
+    <div className="flex h-full w-full items-center justify-center bg-[#f4f0e8] px-6">
 
       <div className="text-center">
 
         {loading ? (
           <Loader2
             size={30}
-            className="mx-auto animate-spin text-[#A97000]"
+            className="mx-auto animate-spin text-[#ffd400]"
           />
         ) : error ? (
           <AlertTriangle
@@ -4911,16 +4911,16 @@ function MapLoadingState({
         ) : (
           <MapPin
             size={28}
-            className="mx-auto text-[#A97000]"
+            className="mx-auto text-[#725600]"
           />
         )}
 
-        <p className="mt-3 text-[9px] font-black text-black">
+        <p className="mt-3 text-[13px] font-black text-black">
           {title}
         </p>
 
         {message && (
-          <p className="mx-auto mt-1.5 max-w-[240px] text-[7px] leading-[1.5] text-[#8A8177]">
+          <p className="mx-auto mt-1.5 max-w-[240px] text-[12px] leading-[1.5] text-[#534c40]">
             {message}
           </p>
         )}
@@ -4951,10 +4951,10 @@ function FinalLocationStatus({
       <div className="flex items-start gap-3">
 
         <div
-          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px] ${
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
             insideRadius
               ? "bg-[#E7F4E3]"
-              : "bg-[#FFF0C5]"
+              : "bg-[#fff0a7]"
           }`}
         >
 
@@ -4966,7 +4966,7 @@ function FinalLocationStatus({
           ) : (
             <Navigation
               size={15}
-              className="text-[#A97000]"
+              className="text-[#725600]"
             />
           )}
 
@@ -4975,10 +4975,10 @@ function FinalLocationStatus({
         <div className="min-w-0 flex-1">
 
           <p
-            className={`text-[8px] font-black ${
+            className={`text-[12px] font-black ${
               insideRadius
                 ? "text-[#4E854A]"
-                : "text-[#A97000]"
+                : "text-[#725600]"
             }`}
           >
             {insideRadius
@@ -4986,7 +4986,7 @@ function FinalLocationStatus({
               : "REACH FINAL LOCATION"}
           </p>
 
-          <p className="mt-1 text-[7px] leading-[1.5] text-[#81776D]">
+          <p className="mt-1 text-[12px] leading-[1.5] text-[#534c40]">
 
             {insideRadius
               ? "You are within 500 m of the final ride destination."
@@ -5006,10 +5006,10 @@ function FinalLocationStatus({
           distance
         ) && (
           <span
-            className={`shrink-0 rounded-full px-2 py-1 text-[6px] font-black ${
+            className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-black ${
               insideRadius
                 ? "bg-[#E7F4E3] text-[#4E854A]"
-                : "bg-[#FFF0C5] text-[#936200]"
+                : "bg-[#fff0a7] text-[#725600]"
             }`}
           >
             {formatDistance(
@@ -5036,32 +5036,32 @@ function NextStudentCard({
   completed,
 }) {
   return (
-    <section className="rounded-[18px] border border-[#EEE3D1] bg-white p-4">
+    <section className="rounded-[18px] border border-[#e9dfce] bg-[#fffdfa] p-4 shadow-[0_5px_16px_#6549180b]">
 
       <div className="flex items-start gap-3">
 
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[#FFF0C5]">
+        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#fff0a7]">
 
           <Navigation
             size={17}
-            className="text-[#A97000]"
+            className="text-[#725600]"
           />
 
         </div>
 
         <div className="min-w-0 flex-1">
 
-          <div className="flex items-start justify-between gap-2">
+          <div className="flex flex-wrap items-start justify-between gap-2">
 
             <div className="min-w-0">
 
-              <p className="text-[7px] font-black tracking-[0.13em] text-[#A0968A]">
+              <p className="text-[12px] font-black tracking-[0.13em] text-[#534c40]">
                 {completed
                   ? "ROUTE STATUS"
                   : "NEXT STUDENT"}
               </p>
 
-              <h2 className="mt-1 truncate text-[13px] font-black text-black">
+              <h2 className="mt-1 break-words text-[16px] font-black text-black">
 
                 {allAbsent
                   ? "No ride required"
@@ -5075,7 +5075,7 @@ function NextStudentCard({
 
             </div>
 
-            <span className="shrink-0 rounded-full bg-[#FFF0C5] px-2.5 py-1 text-[6px] font-black text-[#936200]">
+            <span className="shrink-0 rounded-full bg-[#fff0a7] px-2.5 py-1 text-[10px] font-black text-[#725600]">
 
               {allAbsent
                 ? "ABSENT"
@@ -5090,16 +5090,16 @@ function NextStudentCard({
 
           </div>
 
-          <div className="mt-2 flex items-center justify-between">
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-1">
 
             <div className="flex items-center gap-1.5">
 
               <Clock3
                 size={11}
-                className="text-[#A97000]"
+                className="text-[#725600]"
               />
 
-              <span className="text-[7px] text-[#81776D]">
+              <span className="text-[12px] text-[#534c40]">
                 {completed
                   ? "Route completion"
                   : "Estimated arrival"}
@@ -5107,7 +5107,7 @@ function NextStudentCard({
 
             </div>
 
-            <span className="text-[11px] font-black text-[#A97000]">
+            <span className="text-[15px] font-black text-[#725600]">
 
               {allAbsent ||
               completed
@@ -5138,23 +5138,23 @@ function TripProgress({
   progress,
 }) {
   return (
-    <section className="rounded-[18px] border border-[#EEE3D1] bg-white p-4">
+    <section className="rounded-[18px] border border-[#e9dfce] bg-[#fffdfa] p-4 shadow-[0_5px_16px_#6549180b]">
 
       <div className="flex items-center justify-between">
 
         <div>
 
-          <p className="text-[7px] font-black tracking-[0.13em] text-[#A0968A]">
+          <p className="text-[12px] font-black tracking-[0.13em] text-[#534c40]">
             TRIP PROGRESS
           </p>
 
-          <h3 className="mt-1 text-[12px] font-black text-black">
+          <h3 className="mt-1 text-[15px] font-black text-black">
             Student Completion
           </h3>
 
         </div>
 
-        <span className="text-[16px] font-black text-[#A97000]">
+        <span className="text-[20px] font-black text-[#725600]">
           {Math.round(
             progress
           )}
@@ -5163,10 +5163,10 @@ function TripProgress({
 
       </div>
 
-      <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-[#F1ECE4]">
+      <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-[#f4f0e8]">
 
         <div
-          className="h-full rounded-full bg-[#FFB000] transition-all"
+          className="h-full rounded-full bg-[#ffd400] transition-all"
           style={{
             width:
               `${Math.min(
@@ -5178,7 +5178,7 @@ function TripProgress({
 
       </div>
 
-      <div className="mt-4 grid grid-cols-4 gap-1.5">
+      <div className="mt-4 grid grid-cols-2 gap-2 min-[360px]:grid-cols-4">
 
         <ProgressStat
           label="Total"
@@ -5215,13 +5215,13 @@ function ProgressStat({
   value,
 }) {
   return (
-    <div className="rounded-[11px] bg-[#FFF9EE] px-2 py-2.5 text-center">
+    <div className="min-w-0 rounded-[11px] bg-[#f4f0e8] px-1.5 py-2.5 text-center">
 
-      <p className="text-[12px] font-black text-black">
+      <p className="text-[15px] font-black text-black">
         {value}
       </p>
 
-      <p className="mt-0.5 text-[5.5px] font-bold uppercase text-[#91877C]">
+      <p className="mt-0.5 text-[10px] font-bold uppercase text-[#534c40]">
         {label}
       </p>
 
@@ -5240,43 +5240,43 @@ function TripSummary({
   return (
     <section className="grid grid-cols-2 gap-2.5">
 
-      <div className="rounded-[16px] border border-[#EEE3D1] bg-white p-3">
+      <div className="rounded-[16px] border border-[#e9dfce] bg-[#fffdfa] p-3 shadow-[0_5px_16px_#6549180b]">
 
-        <div className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#FFF0C5]">
+        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#fff0a7]">
 
           <Clock3
             size={13}
-            className="text-[#A97000]"
+            className="text-[#725600]"
           />
 
         </div>
 
-        <p className="mt-2 text-[6.5px] font-bold text-[#91877C]">
+        <p className="mt-2 text-[11px] font-bold text-[#534c40]">
           TRIP DURATION
         </p>
 
-        <p className="mt-1 text-[11px] font-black">
+        <p className="mt-1 text-[15px] font-black">
           {tripDuration}
         </p>
 
       </div>
 
-      <div className="rounded-[16px] border border-[#EEE3D1] bg-white p-3">
+      <div className="rounded-[16px] border border-[#e9dfce] bg-[#fffdfa] p-3 shadow-[0_5px_16px_#6549180b]">
 
-        <div className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#FFF0C5]">
+        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#fff0a7]">
 
           <Route
             size={13}
-            className="text-[#A97000]"
+            className="text-[#725600]"
           />
 
         </div>
 
-        <p className="mt-2 text-[6.5px] font-bold text-[#91877C]">
+        <p className="mt-2 text-[11px] font-bold text-[#534c40]">
           CURRENT PHASE
         </p>
 
-        <p className="mt-1 text-[11px] font-black capitalize">
+        <p className="mt-1 text-[15px] font-black capitalize">
           {tripPhase}
         </p>
 
@@ -5326,7 +5326,7 @@ function StudentCard({
               "WAITING",
 
             className:
-              "bg-[#FFF0C5] text-[#936200]",
+              "bg-[#fff0a7] text-[#725600]",
 
             icon:
               CircleDot,
@@ -5398,13 +5398,13 @@ function StudentCard({
     status.icon;
 
   return (
-    <section className="rounded-[18px] border border-[#EEE3D1] bg-white p-4">
+    <section className="rounded-[18px] border border-[#e9dfce] bg-[#fffdfa] p-4 shadow-[0_5px_16px_#6549180b]">
 
       <div className="flex items-start gap-3">
 
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-[#FFF0C5]">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#fff0a7]">
 
-          <span className="text-[10px] font-black text-[#A97000]">
+          <span className="text-[14px] font-black text-[#725600]">
 
             {String(
               student.name ||
@@ -5431,11 +5431,11 @@ function StudentCard({
 
         <div className="min-w-0 flex-1">
 
-          <div className="flex items-start justify-between gap-2">
+          <div className="flex flex-wrap items-start justify-between gap-2">
 
             <div className="min-w-0">
 
-              <h3 className="truncate text-[11px] font-black">
+              <h3 className="break-words text-[15px] font-black">
                 {student.name ||
                   "Student"}
               </h3>
@@ -5444,10 +5444,10 @@ function StudentCard({
 
                 <MapPin
                   size={10}
-                  className="mt-0.5 shrink-0 text-[#A97000]"
+                  className="mt-0.5 shrink-0 text-[#725600]"
                 />
 
-                <p className="line-clamp-2 text-[7px] leading-[1.45] text-[#91877C]">
+                <p className="line-clamp-2 text-[12px] leading-[1.45] text-[#534c40]">
                   {location ||
                     "Location unavailable"}
                 </p>
@@ -5457,7 +5457,7 @@ function StudentCard({
             </div>
 
             <span
-              className={`flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-[5.5px] font-black ${status.className}`}
+              className={`flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-[10px] font-black ${status.className}`}
             >
 
               <StatusIcon
@@ -5520,7 +5520,7 @@ function StudentCard({
                       student.tripId
                     )
                   }
-                  className="flex h-10 items-center justify-center gap-1.5 rounded-[12px] bg-[#FFB000] text-[7px] font-black disabled:opacity-50"
+                  className="flex min-h-11 items-center justify-center gap-1.5 rounded-[12px] bg-[#ffd400] text-[12px] font-black text-[#171717] disabled:opacity-50"
                 >
 
                   <UserCheck
@@ -5541,7 +5541,7 @@ function StudentCard({
                       student._id
                     )
                   }
-                  className="flex h-10 items-center justify-center gap-1.5 rounded-[12px] border border-[#EEE3D1] bg-[#FFF9EE] text-[7px] font-black disabled:opacity-50"
+                  className="flex min-h-11 items-center justify-center gap-1.5 rounded-[12px] border border-[#e9dfce] bg-[#f4f0e8] text-[12px] font-black disabled:opacity-50"
                 >
 
                   <UserX
@@ -5571,7 +5571,7 @@ function StudentCard({
                     student.tripId
                   )
                 }
-                className="flex h-10 w-full items-center justify-center gap-1.5 rounded-[12px] bg-[#FFB000] text-[7px] font-black disabled:opacity-50"
+                className="flex min-h-11 w-full items-center justify-center gap-1.5 rounded-[12px] bg-[#ffd400] text-[12px] font-black text-[#171717] disabled:opacity-50"
               >
 
                 <CheckCircle2
@@ -5601,13 +5601,13 @@ function TimeBlock({
   value,
 }) {
   return (
-    <div className="rounded-[11px] bg-[#FFF9EE] px-3 py-2">
+    <div className="rounded-[11px] bg-[#f4f0e8] px-3 py-2">
 
-      <p className="text-[5.5px] font-bold uppercase text-[#91877C]">
+      <p className="text-[10px] font-bold uppercase text-[#534c40]">
         {label}
       </p>
 
-      <p className="mt-0.5 text-[7.5px] font-black">
+      <p className="mt-0.5 text-[13px] font-black">
         {value}
       </p>
 

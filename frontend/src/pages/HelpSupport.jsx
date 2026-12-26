@@ -1,3 +1,5 @@
+import { useCaptainDialogs } from "../components/CaptainDialogs";
+import "./CaptainSupportVerification.css";
 import { lockAppScroll } from "../layout/appViewport";
 import {
   useState,
@@ -39,6 +41,7 @@ import {
 function HelpSupport() {
   const navigate =
     useNavigate();
+  const { showNotice } = useCaptainDialogs();
 
   /* =======================================================
      STATES
@@ -604,9 +607,7 @@ function HelpSupport() {
         !subject.trim() ||
         !description.trim()
       ) {
-        alert(
-          "Please enter the subject and describe your issue."
-        );
+        void showNotice("Missing information", "Please enter the subject and describe your issue.");
 
         return;
       }
@@ -646,91 +647,47 @@ function HelpSupport() {
   ======================================================= */
 
   return (
-    <div className="min-h-screen bg-[#FFF9EE] flex justify-center">
-      <div className="relative min-h-screen w-full max-w-[475px] overflow-hidden bg-[#FFF9EE] pb-8">
+    <div className="captain-support">
+      <div className="captain-support__shell">
 
         {/* =================================================
             BACKGROUND
         ================================================= */}
 
-        <div className="pointer-events-none absolute -right-[130px] -top-[150px] h-[330px] w-[330px] rounded-full bg-[#FFEDB9]/75" />
 
-        <div className="pointer-events-none absolute -left-[190px] top-[430px] h-[300px] w-[300px] rounded-full bg-[#FFF2D1]/50" />
 
         {/* =================================================
             HEADER
         ================================================= */}
 
-        <header className="relative z-10 px-5 pt-5">
-
-          {/* BACK BUTTON RIGHT */}
-
-          <div className="flex justify-end">
-            <button
-              type="button"
-              onClick={() =>
-                navigate(-1)
-              }
-              className="flex h-10 w-10 items-center justify-center rounded-[14px] border border-[#EEE1CB] bg-[#FFFDF8]"
-            >
-              <ArrowLeft
-                size={18}
-                className="text-black"
-              />
-            </button>
-          </div>
-
-          {/* TEXT MOVED UP + LEFT */}
-
-          <div className="-mt-7">
-            <div className="flex items-center gap-2">
-              <Headphones
-                size={13}
-                className="text-[#B87700]"
-              />
-
-              <p className="text-[8px] font-black tracking-[0.16em] text-[#B87700]">
-                DRIVER SUPPORT
-              </p>
-            </div>
-
-            <h1 className="mt-2 text-[24px] leading-tight font-black text-black">
-              Help & Support
-            </h1>
-
-            <p className="mt-1.5 max-w-[320px] text-[9px] leading-[1.6] text-[#8C8276]">
-              Find quick solutions for trips, students, GPS,
-              camera access, notifications and account issues.
-            </p>
-          </div>
-        </header>
+        <header className="captain-support__header"><div className="captain-support__top"><button type="button" aria-label="Go back" className="captain-support__back" onClick={() => navigate(-1)}><ArrowLeft size={21}/></button><h1>Help &amp; Support</h1><span aria-hidden="true" /></div><p className="captain-support__intro">Find quick solutions for trips, students, GPS, camera access, notifications and account issues.</p></header>
 
         {/* =================================================
             CONTENT
         ================================================= */}
 
-        <main className="relative z-10 mt-5 space-y-5 px-4">
+        <main className="captain-support__main">
 
           {/* =================================================
               GUIDED SUPPORT ACTION
           ================================================= */}
 
-          <section className="rounded-[20px] border border-[#EEE3D1] bg-[#FFFDF8] p-4">
+          <section className="rounded-[20px] border border-[#E9DFCE] bg-[#FFFDFA] p-4">
             <div className="flex items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] bg-[#FFF0C5]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFF0BD]">
                   <MessageCircle
                     size={17}
-                    className="text-[#A97000]"
+                    className="text-[#514A3F]"
                   />
                 </div>
 
                 <div>
-                  <p className="text-[11px] font-black text-black">
+                  <p className="text-[16px] font-extrabold text-black">
                     Guided Support
                   </p>
 
-                  <p className="mt-0.5 text-[8px] leading-4 text-[#91877B]">
+                  <p className="mt-0.5 text-[13px] leading-[1.5] text-[#534C40]">
                     Select your issue and get the exact solution.
                   </p>
                 </div>
@@ -741,7 +698,8 @@ function HelpSupport() {
                 onClick={
                   openSupportChat
                 }
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-[#FFB000] text-black"
+                aria-label="Open guided support"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FFD400] text-black"
               >
                 <ChevronRight
                   size={15}
@@ -756,16 +714,16 @@ function HelpSupport() {
 
           <section>
             <div className="mb-3 px-1">
-              <p className="text-[8px] font-black tracking-[0.15em] text-[#B87700]">
+              <p className="text-[13px] font-extrabold tracking-[0.15em] text-[#514A3F]">
                 QUICK ANSWERS
               </p>
 
-              <h2 className="mt-1.5 text-[18px] font-black text-black">
+              <h2 className="mt-1.5 text-[21px] font-extrabold text-black">
                 Common Questions
               </h2>
             </div>
 
-            <div className="overflow-hidden rounded-[20px] border border-[#EEE3D1] bg-[#FFFDF8]">
+            <div className="overflow-hidden rounded-[20px] border border-[#E9DFCE] bg-[#FFFDFA]">
               {faqs.map(
                 (
                   faq,
@@ -793,18 +751,18 @@ function HelpSupport() {
                             : index
                         )
                       }
-                      className="flex w-full items-center justify-between gap-4 px-4 py-4 text-left"
+                      aria-expanded={openFAQ === index} className="flex w-full items-center justify-between gap-4 px-4 py-4 text-left"
                     >
-                      <span className="text-[10px] font-bold leading-5 text-black">
+                      <span className="text-[15px] font-bold leading-[1.45] text-black">
                         {
                           faq.question
                         }
                       </span>
 
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[11px] bg-[#FFF3D3]">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[11px] bg-[#FFF0BD]">
                         <ChevronDown
                           size={15}
-                          className={`text-[#A97000] transition-transform duration-200 ${
+                          className={`text-[#514A3F] transition-transform duration-200 ${
                             openFAQ ===
                             index
                               ? "rotate-180"
@@ -849,7 +807,7 @@ function HelpSupport() {
                           }}
                           className="overflow-hidden"
                         >
-                          <p className="px-4 pb-4 pr-14 text-[9px] leading-[1.7] text-[#8C8276]">
+                          <p className="px-4 pb-4 pr-8 text-[14px] leading-[1.7] text-[#534C40]">
                             {
                               faq.answer
                             }
@@ -875,24 +833,24 @@ function HelpSupport() {
               <div className="flex items-center gap-2">
                 <FileText
                   size={13}
-                  className="text-[#B87700]"
+                  className="text-[#514A3F]"
                 />
 
-                <p className="text-[8px] font-black tracking-[0.15em] text-[#B87700]">
+                <p className="text-[13px] font-extrabold tracking-[0.15em] text-[#514A3F]">
                   SUPPORT REQUEST
                 </p>
               </div>
 
-              <h2 className="mt-1.5 text-[18px] font-black text-black">
+              <h2 className="mt-1.5 text-[21px] font-extrabold text-black">
                 Report an Issue
               </h2>
 
-              <p className="mt-1 text-[9px] text-[#8C8276]">
+              <p className="mt-1 text-[14px] text-[#534C40]">
                 Use this only if Guided Support did not solve your issue.
               </p>
             </div>
 
-            <div className="rounded-[20px] border border-[#EEE3D1] bg-[#FFFDF8] p-4">
+            <div className="rounded-[20px] border border-[#E9DFCE] bg-[#FFFDFA] p-4">
 
               {/* SUCCESS */}
 
@@ -925,11 +883,11 @@ function HelpSupport() {
                     />
 
                     <div>
-                      <p className="text-[9px] font-black text-[#4F754B]">
+                      <p className="text-[14px] font-extrabold text-[#4F754B]">
                         Request submitted
                       </p>
 
-                      <p className="mt-0.5 text-[7px] text-[#71826F]">
+                      <p className="mt-0.5 text-[12px] text-[#71826F]">
                         Support will review your issue.
                       </p>
                     </div>
@@ -937,12 +895,13 @@ function HelpSupport() {
                 )}
               </AnimatePresence>
 
-              <label className="text-[8px] font-black tracking-[0.1em] text-[#8F8579]">
+              <label htmlFor="captain-support-subject" className="text-[13px] font-extrabold tracking-[0.1em] text-[#534C40]">
                 SUBJECT
               </label>
 
               <input
                 type="text"
+                id="captain-support-subject"
                 value={
                   subject
                 }
@@ -955,15 +914,16 @@ function HelpSupport() {
                   )
                 }
                 placeholder="Example: GPS not updating"
-                className="mt-2 h-[48px] w-full rounded-[14px] border border-[#E9DFD0] bg-white px-4 text-[10px] text-black outline-none transition focus:border-[#D9A534]"
+                className="mt-2 h-[48px] w-full rounded-[14px] border border-[#E9DFCE] bg-[#FFFDFA] px-4 text-[15px] text-black outline-none transition focus:border-[#FFD400]"
               />
 
-              <label className="mt-4 block text-[8px] font-black tracking-[0.1em] text-[#8F8579]">
+              <label htmlFor="captain-support-description" className="mt-4 block text-[13px] font-extrabold tracking-[0.1em] text-[#534C40]">
                 DESCRIBE THE ISSUE
               </label>
 
               <textarea
                 rows="5"
+                id="captain-support-description"
                 value={
                   description
                 }
@@ -976,7 +936,7 @@ function HelpSupport() {
                   )
                 }
                 placeholder="Explain what happened and what you were trying to do..."
-                className="mt-2 w-full resize-none rounded-[14px] border border-[#E9DFD0] bg-white px-4 py-3 text-[10px] leading-[1.6] text-black outline-none transition focus:border-[#D9A534]"
+                className="mt-2 w-full resize-none rounded-[14px] border border-[#E9DFCE] bg-[#FFFDFA] px-4 py-3 text-[15px] leading-[1.6] text-black outline-none transition focus:border-[#FFD400]"
               />
 
               <button
@@ -984,7 +944,7 @@ function HelpSupport() {
                 onClick={
                   submitTicket
                 }
-                className="mt-4 h-[49px] w-full rounded-[15px] bg-[#FFB000] text-[10px] font-black text-black transition active:scale-[0.99]"
+                className="mt-4 h-[49px] w-full rounded-[15px] bg-[#FFD400] text-[15px] font-extrabold text-black transition active:scale-[0.99]"
               >
                 SUBMIT REQUEST
               </button>
@@ -1041,7 +1001,7 @@ function HelpSupport() {
                   stiffness:
                     260,
                 }}
-                className="fixed bottom-0 left-0 right-0 z-[80] mx-auto flex h-[calc(var(--asan-layout-height)*0.76)] w-full max-w-[475px] flex-col overflow-hidden rounded-t-[30px] border border-b-0 border-[#EEE1CC] bg-[#FFFDF8] shadow-[0_-12px_35px_rgba(0,0,0,0.12)]"
+                role="dialog" aria-modal="true" aria-label="Guided support" className="captain-support__sheet fixed bottom-0 left-0 right-0 z-[80] mx-auto flex w-full flex-col overflow-hidden rounded-t-[30px] border border-b-0 border-[#EEE1CC] bg-[#FFFDFA] shadow-[0_-12px_35px_rgba(0,0,0,0.12)]"
               >
                 {/* HANDLE */}
 
@@ -1051,21 +1011,21 @@ function HelpSupport() {
 
                 {/* SHEET HEADER */}
 
-                <div className="flex shrink-0 items-center justify-between border-b border-[#EEE5D8] px-5 pb-4 pt-4">
+                <div className="flex shrink-0 items-center justify-between border-b border-[#E9DFCE] px-5 pb-4 pt-4">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-[#FFF0C5]">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFF0BD]">
                       <Headphones
                         size={18}
-                        className="text-[#A97000]"
+                        className="text-[#514A3F]"
                       />
                     </div>
 
                     <div>
-                      <h3 className="text-[13px] font-black text-black">
+                      <h3 className="text-[18px] font-extrabold text-black">
                         ASAN Support
                       </h3>
 
-                      <p className="mt-0.5 text-[7px] font-semibold text-[#92887C]">
+                      <p className="mt-0.5 text-[12px] font-semibold text-[#534C40]">
                         Guided Driver Assistance
                       </p>
                     </div>
@@ -1076,6 +1036,7 @@ function HelpSupport() {
                     onClick={
                       closeSupportChat
                     }
+                    aria-label="Close guided support"
                     className="flex h-9 w-9 items-center justify-center rounded-[12px] bg-[#F3EFE8]"
                   >
                     <X
@@ -1093,15 +1054,15 @@ function HelpSupport() {
 
                   {!selectedCategory && (
                     <>
-                      <p className="text-[8px] font-black tracking-[0.14em] text-[#B87700]">
+                      <p className="text-[13px] font-extrabold tracking-[0.14em] text-[#514A3F]">
                         GUIDED SUPPORT
                       </p>
 
-                      <h3 className="mt-2 text-[17px] font-black text-black">
+                      <h3 className="mt-2 text-[20px] font-extrabold text-black">
                         What do you need help with?
                       </h3>
 
-                      <p className="mt-1 text-[8px] leading-4 text-[#92887C]">
+                      <p className="mt-1 text-[13px] leading-[1.5] text-[#534C40]">
                         Select the category closest to your issue.
                       </p>
 
@@ -1128,29 +1089,29 @@ function HelpSupport() {
                                     null
                                   );
                                 }}
-                                className="rounded-[17px] border border-[#EEE3D1] bg-white p-3.5 text-left transition active:scale-[0.98]"
+                                className="rounded-[17px] border border-[#E9DFCE] bg-[#FFFDFA] p-3.5 text-left transition active:scale-[0.98]"
                               >
-                                <div className="flex h-9 w-9 items-center justify-center rounded-[12px] bg-[#FFF3D3]">
+                                <div className="flex h-9 w-9 items-center justify-center rounded-[12px] bg-[#FFF0BD]">
                                   <Icon
                                     size={16}
-                                    className="text-[#A97000]"
+                                    className="text-[#514A3F]"
                                   />
                                 </div>
 
-                                <p className="mt-3 text-[10px] font-black text-black">
+                                <p className="mt-3 text-[15px] font-extrabold text-black">
                                   {
                                     category.title
                                   }
                                 </p>
 
-                                <p className="mt-1 text-[7px] leading-3 text-[#9A9187]">
+                                <p className="mt-1 text-[12px] leading-[1.45] text-[#534C40]">
                                   {
                                     category.description
                                   }
                                 </p>
 
                                 <div className="mt-3 flex items-center justify-between">
-                                  <span className="text-[7px] font-bold text-[#A79D91]">
+                                  <span className="text-[12px] font-bold text-[#534C40]">
                                     {
                                       category
                                         .questions
@@ -1161,7 +1122,7 @@ function HelpSupport() {
 
                                   <ChevronRight
                                     size={13}
-                                    className="text-[#B87700]"
+                                    className="text-[#514A3F]"
                                   />
                                 </div>
                               </button>
@@ -1184,7 +1145,7 @@ function HelpSupport() {
                               null
                             )
                           }
-                          className="flex items-center gap-1 text-[8px] font-black text-[#B87700]"
+                          className="flex items-center gap-1 text-[13px] font-extrabold text-[#514A3F]"
                         >
                           <ArrowLeft
                             size={13}
@@ -1194,17 +1155,17 @@ function HelpSupport() {
                         </button>
 
                         <div className="mt-4">
-                          <p className="text-[8px] font-black tracking-[0.14em] text-[#B87700]">
+                          <p className="text-[13px] font-extrabold tracking-[0.14em] text-[#514A3F]">
                             {
                               selectedCategory.title
                             }
                           </p>
 
-                          <h3 className="mt-2 text-[17px] font-black text-black">
+                          <h3 className="mt-2 text-[20px] font-extrabold text-black">
                             Select your issue
                           </h3>
 
-                          <p className="mt-1 text-[8px] text-[#92887C]">
+                          <p className="mt-1 text-[13px] text-[#534C40]">
                             Choose the option that best matches what is happening.
                           </p>
                         </div>
@@ -1224,9 +1185,9 @@ function HelpSupport() {
                                     item
                                   )
                                 }
-                                className="flex w-full items-center justify-between gap-3 rounded-[15px] border border-[#EEE3D1] bg-white px-4 py-4 text-left transition active:scale-[0.99]"
+                                className="flex w-full items-center justify-between gap-3 rounded-[15px] border border-[#E9DFCE] bg-[#FFFDFA] px-4 py-4 text-left transition active:scale-[0.99]"
                               >
-                                <p className="text-[10px] font-bold leading-4 text-black">
+                                <p className="text-[15px] font-bold leading-[1.5] text-black">
                                   {
                                     item.question
                                   }
@@ -1234,7 +1195,7 @@ function HelpSupport() {
 
                                 <ChevronRight
                                   size={15}
-                                  className="shrink-0 text-[#B87700]"
+                                  className="shrink-0 text-[#514A3F]"
                                 />
                               </button>
                             )
@@ -1254,7 +1215,7 @@ function HelpSupport() {
                             null
                           )
                         }
-                        className="flex items-center gap-1 text-[8px] font-black text-[#B87700]"
+                        className="flex items-center gap-1 text-[13px] font-extrabold text-[#514A3F]"
                       >
                         <ArrowLeft
                           size={13}
@@ -1263,21 +1224,21 @@ function HelpSupport() {
                         Back
                       </button>
 
-                      <div className="mt-4 rounded-[17px] border border-[#EEE3D1] bg-white p-4">
-                        <p className="text-[7px] font-black tracking-[0.13em] text-[#9A9187]">
+                      <div className="mt-4 rounded-[17px] border border-[#E9DFCE] bg-[#FFFDFA] p-4">
+                        <p className="text-[12px] font-extrabold tracking-[0.13em] text-[#534C40]">
                           YOUR ISSUE
                         </p>
 
-                        <h3 className="mt-2 text-[12px] font-black leading-5 text-black">
+                        <h3 className="mt-2 text-[17px] font-extrabold leading-[1.45] text-black">
                           {
                             selectedQuestion.question
                           }
                         </h3>
                       </div>
 
-                      <div className="mt-3 rounded-[18px] border border-[#EED69B] bg-[#FFF3D3] p-4">
+                      <div className="mt-3 rounded-[18px] border border-[#EED69B] bg-[#FFF0BD] p-4">
                         <div className="flex items-center gap-2">
-                          <div className="flex h-8 w-8 items-center justify-center rounded-[11px] bg-[#FFB000]">
+                          <div className="flex h-8 w-8 items-center justify-center rounded-[11px] bg-[#FFD400]">
                             <Headphones
                               size={14}
                               className="text-black"
@@ -1285,17 +1246,17 @@ function HelpSupport() {
                           </div>
 
                           <div>
-                            <p className="text-[9px] font-black text-[#805700]">
+                            <p className="text-[14px] font-extrabold text-[#514A3F]">
                               ASAN Support
                             </p>
 
-                            <p className="text-[7px] text-[#A77F35]">
+                            <p className="text-[12px] text-[#534C40]">
                               Recommended solution
                             </p>
                           </div>
                         </div>
 
-                        <p className="mt-4 text-[9px] leading-[1.75] text-[#5E5548]">
+                        <p className="mt-4 text-[14px] leading-[1.75] text-[#5E5548]">
                           {
                             selectedQuestion.answer
                           }
@@ -1310,7 +1271,7 @@ function HelpSupport() {
 
                             closeSupportChat();
                           }}
-                          className="flex h-[46px] items-center justify-center gap-1.5 rounded-[14px] border border-[#CFE5CC] bg-[#EEF7EC] text-[8px] font-black text-[#4E854A]"
+                          className="flex h-[46px] items-center justify-center gap-1.5 rounded-[14px] border border-[#CFE5CC] bg-[#EEF7EC] text-[13px] font-extrabold text-[#4E854A]"
                         >
                           <CheckCircle2
                             size={14}
@@ -1324,7 +1285,7 @@ function HelpSupport() {
                           onClick={
                             handleStillNeedHelp
                           }
-                          className="h-[46px] rounded-[14px] bg-[#FFB000] text-[8px] font-black text-black"
+                          className="h-[46px] rounded-[14px] bg-[#FFD400] text-[13px] font-extrabold text-black"
                         >
                           Still Need Help
                         </button>
@@ -1335,7 +1296,7 @@ function HelpSupport() {
                         onClick={
                           resetSupportChat
                         }
-                        className="mt-3 h-[44px] w-full rounded-[14px] border border-[#EEE3D1] bg-white text-[8px] font-bold text-[#756D64]"
+                        className="mt-3 h-[44px] w-full rounded-[14px] border border-[#E9DFCE] bg-[#FFFDFA] text-[13px] font-bold text-[#756D64]"
                       >
                         Choose Another Issue
                       </button>

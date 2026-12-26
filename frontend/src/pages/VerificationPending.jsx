@@ -1,3 +1,4 @@
+import "./CaptainSupportVerification.css";
 import { session } from '../session/session';
 import {
   useCallback,
@@ -806,16 +807,14 @@ function VerificationPending() {
   ======================================================= */
 
   return (
-    <div className="min-h-screen bg-[#FFF9EE] flex justify-center">
-      <div className="relative flex min-h-screen w-full max-w-[475px] items-center justify-center overflow-hidden bg-[#FFF9EE] px-5">
+    <div className="captain-verification">
+      <div className="captain-verification__shell">
 
         {/* =================================================
             BACKGROUND
         ================================================= */}
 
-        <div className="pointer-events-none absolute -right-[130px] -top-[145px] h-[330px] w-[330px] rounded-full bg-[#FFEDB9]/80" />
 
-        <div className="pointer-events-none absolute -left-[170px] bottom-[20px] h-[280px] w-[280px] rounded-full bg-[#FFF2D1]/55" />
 
         {/* =================================================
             CONTENT
@@ -828,13 +827,13 @@ function VerificationPending() {
           ================================================= */}
 
           <div className="mb-3 flex justify-center">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF0C5] px-3 py-1.5">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF0BD] px-3 py-1.5">
               <Clock3
                 size={11}
-                className="text-[#A97000]"
+                className="text-[#514A3F]"
               />
 
-              <span className="text-[7px] font-black tracking-[0.14em] text-[#936200]">
+              <span className="text-[12px] font-extrabold tracking-[0.14em] text-[#514A3F]">
                 VERIFICATION IN PROGRESS
               </span>
             </div>
@@ -844,20 +843,20 @@ function VerificationPending() {
               MAIN CARD
           ================================================= */}
 
-          <section className="rounded-[26px] border border-[#EEE3D1] bg-white px-5 py-6 text-center">
+          <section className="captain-verification__card rounded-[20px] border border-[#E9DFCE] bg-[#FFFDFA] px-5 py-6 text-center">
 
             {/* =================================================
                 ICON
             ================================================= */}
 
-            <div className="relative mx-auto flex h-[86px] w-[86px] items-center justify-center rounded-[24px] bg-[#FFF0C5]">
+            <div className="relative mx-auto flex h-[86px] w-[86px] items-center justify-center rounded-full bg-[#FFF0BD]">
               <ShieldCheck
                 size={38}
-                className="text-[#A97000]"
+                className="text-[#514A3F]"
               />
 
-              <div className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full border-[3px] border-white bg-[#FFB000]">
-                <div className="h-3 w-3 animate-spin rounded-full border-2 border-black border-t-transparent" />
+              <div className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full border-[3px] border-white bg-[#FFD400]">
+                <div className="h-3 w-3 animate-spin rounded-full border-2 border-white border-t-transparent" />
               </div>
             </div>
 
@@ -865,11 +864,11 @@ function VerificationPending() {
                 TITLE
             ================================================= */}
 
-            <h1 className="mt-5 text-[23px] font-black leading-tight text-black">
+            <h1 className="mt-5 text-[26px] font-extrabold leading-tight text-black">
               Verification Pending
             </h1>
 
-            <p className="mx-auto mt-2 max-w-[300px] text-[9px] leading-[1.7] text-[#83796E]">
+            <p className="mx-auto mt-2 max-w-[390px] text-[14px] leading-[1.7] text-[#534C40]">
               Your Driver profile and submitted documents are currently being reviewed by the ASAN team.
             </p>
 
@@ -877,8 +876,8 @@ function VerificationPending() {
                 AUTO CHECK INFO
             ================================================= */}
 
-            <div className="mt-5 rounded-[15px] border border-[#EEE3D1] bg-[#FFF9EE] px-4 py-3">
-              <p className="text-[7.5px] font-semibold leading-[1.6] text-[#81776D]">
+            <div className="mt-5 rounded-[15px] border border-[#E9DFCE] bg-[#F4F0E8] px-4 py-3">
+              <p className="text-[13px] font-semibold leading-[1.6] text-[#534C40]">
                 No action is required right now. This page checks your application status automatically.
               </p>
             </div>
@@ -894,7 +893,7 @@ function VerificationPending() {
                   className="mt-0.5 shrink-0 text-[#B54532]"
                 />
 
-                <p className="text-[7px] font-semibold leading-[1.5] text-[#9A3D2D]">
+                <p className="text-[12px] font-semibold leading-[1.5] text-[#9A3D2D]">
                   {error}
                 </p>
               </div>
@@ -905,7 +904,7 @@ function VerificationPending() {
             ================================================= */}
 
             <div className="mt-5 text-left">
-              <p className="text-[7px] font-black tracking-[0.14em] text-[#A0968A]">
+              <p className="text-[12px] font-extrabold tracking-[0.14em] text-[#534C40]">
                 VERIFICATION STATUS
               </p>
 
@@ -945,27 +944,27 @@ function VerificationPending() {
                 AUTO REDIRECT MESSAGE
             ================================================= */}
 
-            <div className="mt-5 flex items-start gap-2 rounded-[14px] bg-[#FFF0C5] px-3.5 py-3 text-left">
+            <div className="mt-5 flex items-start gap-2 rounded-[14px] bg-[#FFF0BD] px-3.5 py-3 text-left">
               <Clock3
                 size={14}
-                className="mt-0.5 shrink-0 text-[#A97000]"
+                className="mt-0.5 shrink-0 text-[#514A3F]"
               />
 
               <div>
                 <div className="flex items-center gap-1.5">
-                  <p className="text-[8px] font-black text-[#936200]">
+                  <p className="text-[13px] font-extrabold text-[#514A3F]">
                     Automatic status check
                   </p>
 
                   {checking && (
                     <Loader2
                       size={9}
-                      className="animate-spin text-[#936200]"
+                      className="animate-spin text-[#514A3F]"
                     />
                   )}
                 </div>
 
-                <p className="mt-0.5 text-[7px] leading-[1.5] text-[#9C772D]">
+                <p className="mt-0.5 text-[12px] leading-[1.5] text-[#534C40]">
                   Once approved, you'll be taken directly to the Driver dashboard.
                 </p>
               </div>
@@ -980,10 +979,10 @@ function VerificationPending() {
           <div className="mt-4 flex items-center justify-center gap-1.5">
             <ShieldCheck
               size={9}
-              className="text-[#AAA095]"
+              className="text-[#534C40]"
             />
 
-            <p className="text-[6.5px] text-[#AAA095]">
+            <p className="text-[12px] text-[#534C40]">
               ASAN Driver verification
             </p>
           </div>
@@ -1012,16 +1011,14 @@ function RejectedApplication({
       : null;
 
   return (
-    <div className="min-h-screen bg-[#FFF9EE] flex justify-center">
-      <div className="relative flex min-h-screen w-full max-w-[475px] items-center justify-center overflow-hidden bg-[#FFF9EE] px-5 py-8">
+    <div className="captain-verification">
+      <div className="captain-verification__shell">
 
         {/* =================================================
             BACKGROUND
         ================================================= */}
 
-        <div className="pointer-events-none absolute -right-[130px] -top-[145px] h-[330px] w-[330px] rounded-full bg-[#FFE6DE]/70" />
 
-        <div className="pointer-events-none absolute -left-[170px] bottom-[20px] h-[280px] w-[280px] rounded-full bg-[#FFF2D1]/55" />
 
         {/* =================================================
             CONTENT
@@ -1040,7 +1037,7 @@ function RejectedApplication({
                 className="text-[#B5412E]"
               />
 
-              <span className="text-[7px] font-black tracking-[0.14em] text-[#A03827]">
+              <span className="text-[12px] font-extrabold tracking-[0.14em] text-[#A03827]">
                 APPLICATION REVIEWED
               </span>
             </div>
@@ -1050,13 +1047,13 @@ function RejectedApplication({
               CARD
           ================================================= */}
 
-          <section className="rounded-[26px] border border-[#EEE3D1] bg-white px-5 py-6 text-center">
+          <section className="captain-verification__card rounded-[20px] border border-[#E9DFCE] bg-[#FFFDFA] px-5 py-6 text-center">
 
             {/* =================================================
                 ICON
             ================================================= */}
 
-            <div className="mx-auto flex h-[86px] w-[86px] items-center justify-center rounded-[24px] bg-[#FDEAE6]">
+            <div className="mx-auto flex h-[86px] w-[86px] items-center justify-center rounded-full bg-[#FDEAE6]">
               <XCircle
                 size={40}
                 strokeWidth={2}
@@ -1068,11 +1065,11 @@ function RejectedApplication({
                 TITLE
             ================================================= */}
 
-            <h1 className="mt-5 text-[23px] font-black leading-tight text-black">
+            <h1 className="mt-5 text-[26px] font-extrabold leading-tight text-black">
               Application Rejected
             </h1>
 
-            <p className="mx-auto mt-2 max-w-[310px] text-[9px] leading-[1.7] text-[#83796E]">
+            <p className="mx-auto mt-2 max-w-[390px] text-[14px] leading-[1.7] text-[#534C40]">
               Your Driver application was reviewed by the ASAN verification team and could not be approved at this time.
             </p>
 
@@ -1087,12 +1084,12 @@ function RejectedApplication({
                   className="shrink-0 text-[#B5412E]"
                 />
 
-                <p className="text-[7px] font-black tracking-[0.12em] text-[#A03827]">
+                <p className="text-[12px] font-extrabold tracking-[0.12em] text-[#A03827]">
                   REJECTION REASON
                 </p>
               </div>
 
-              <p className="mt-3 break-words text-[9px] font-semibold leading-[1.7] text-[#66342B]">
+              <p className="mt-3 break-words text-[14px] font-semibold leading-[1.7] text-[#66342B]">
                 {rejection?.rejectionReason ||
                   "Your Driver application did not meet the current verification requirements."}
               </p>
@@ -1106,10 +1103,10 @@ function RejectedApplication({
               <div className="mt-3 flex items-center justify-center gap-1.5">
                 <Clock3
                   size={10}
-                  className="text-[#9A9187]"
+                  className="text-[#534C40]"
                 />
 
-                <p className="text-[6.5px] font-semibold text-[#9A9187]">
+                <p className="text-[12px] font-semibold text-[#534C40]">
                   Reviewed on {rejectedDate}
                 </p>
               </div>
@@ -1119,12 +1116,12 @@ function RejectedApplication({
                 WHAT NEXT
             ================================================= */}
 
-            <div className="mt-5 rounded-[15px] border border-[#EEE3D1] bg-[#FFF9EE] px-4 py-3.5 text-left">
-              <p className="text-[7px] font-black tracking-[0.12em] text-[#8F8376]">
+            <div className="mt-5 rounded-[15px] border border-[#E9DFCE] bg-[#F4F0E8] px-4 py-3.5 text-left">
+              <p className="text-[12px] font-extrabold tracking-[0.12em] text-[#534C40]">
                 WHAT YOU CAN DO
               </p>
 
-              <p className="mt-2 text-[7.5px] font-semibold leading-[1.65] text-[#81776D]">
+              <p className="mt-2 text-[13px] font-semibold leading-[1.65] text-[#534C40]">
                 Review the reason above and correct the issue before submitting a new Driver registration.
               </p>
             </div>
@@ -1140,7 +1137,7 @@ function RejectedApplication({
                   className="mt-0.5 shrink-0 text-[#B54532]"
                 />
 
-                <p className="text-[7px] font-semibold leading-[1.5] text-[#9A3D2D]">
+                <p className="text-[12px] font-semibold leading-[1.5] text-[#9A3D2D]">
                   {error}
                 </p>
               </div>
@@ -1158,7 +1155,7 @@ function RejectedApplication({
               onClick={
                 onContinue
               }
-              className="mt-5 flex w-full items-center justify-center gap-2 rounded-[15px] bg-black px-4 py-3.5 text-[9px] font-black text-white transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-5 flex w-full items-center justify-center gap-2 rounded-[15px] bg-[#FFD400] px-4 py-3.5 text-[14px] font-extrabold text-black transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? (
                 <>
@@ -1189,10 +1186,10 @@ function RejectedApplication({
           <div className="mt-4 flex items-center justify-center gap-1.5">
             <ShieldCheck
               size={9}
-              className="text-[#AAA095]"
+              className="text-[#534C40]"
             />
 
-            <p className="text-[6.5px] text-[#AAA095]">
+            <p className="text-[12px] text-[#534C40]">
               ASAN Driver verification
             </p>
           </div>
@@ -1215,7 +1212,7 @@ function StatusStep({
   active = false,
 }) {
   return (
-    <div className="flex items-start gap-3 rounded-[14px] bg-[#FFF9EE] px-3 py-3">
+    <div className="flex items-start gap-3 rounded-[14px] bg-[#F4F0E8] px-3 py-3">
 
       {/* ICON */}
 
@@ -1224,7 +1221,7 @@ function StatusStep({
           completed
             ? "bg-[#EDF6EB]"
             : active
-              ? "bg-[#FFF0C5]"
+              ? "bg-[#FFF0BD]"
               : "bg-[#F2EEE7]"
         }`}
       >
@@ -1234,7 +1231,7 @@ function StatusStep({
             completed
               ? "text-[#4E854A]"
               : active
-                ? "text-[#A97000]"
+                ? "text-[#514A3F]"
                 : "text-[#8A8177]"
           }
         />
@@ -1243,25 +1240,25 @@ function StatusStep({
       {/* TEXT */}
 
       <div className="min-w-0 flex-1">
-        <div className="flex items-center justify-between gap-2">
-          <p className="text-[8.5px] font-black text-black">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-[14px] font-extrabold text-black">
             {title}
           </p>
 
           {completed && (
-            <span className="rounded-full bg-[#EDF6EB] px-2 py-1 text-[5.5px] font-black text-[#4E854A]">
+            <span className="rounded-full bg-[#EDF6EB] px-2 py-1 text-[10px] font-extrabold text-[#4E854A]">
               DONE
             </span>
           )}
 
           {active && (
-            <span className="rounded-full bg-[#FFF0C5] px-2 py-1 text-[5.5px] font-black text-[#936200]">
+            <span className="rounded-full bg-[#FFF0BD] px-2 py-1 text-[10px] font-extrabold text-[#514A3F]">
               REVIEWING
             </span>
           )}
         </div>
 
-        <p className="mt-1 text-[6.5px] leading-[1.5] text-[#91877C]">
+        <p className="mt-1 text-[12px] leading-[1.5] text-[#534C40]">
           {description}
         </p>
       </div>

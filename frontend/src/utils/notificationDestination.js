@@ -4,10 +4,10 @@ export function notificationDestination(notification, role = "parent") {
   const data = { ...(source.meta || {}), ...(source.data || {}) };
   const type = String(data.notificationKey || source.notificationKey || data.type || source.type || "").toLowerCase();
   if (role === "driver") {
+    if (/payment|invoice|payout/.test(type)) return "/payments";
     if (/booking|driver_request|driver_assigned/.test(type) || data.requestId) return "/dashboard";
     if (/trip_ended|trip_completed|trip_cancelled/.test(type)) return "/trips";
     if (/trip|pickup|drop|approach|arrived|emergency/.test(type)) return "/activetrip";
-    if (/payment|invoice/.test(type)) return "/trips";
     return "/notifications";
   }
   if (id(data.invoiceId)) return `/invoice/${id(data.invoiceId)}`;

@@ -33,6 +33,7 @@ import {
   CheckCircle2,
   Navigation,
   ClipboardList,
+  Wallet,
 } from "lucide-react";
 
 import ActiveTripScreen from "./ActiveTripScreen";
@@ -2224,7 +2225,7 @@ function DriverDashboard() {
                     </p>
 
                     <p className="captain-dashboard__stat-label">
-                      RIDERS
+                      PASSENGERS
                     </p>
                   </div>
 
@@ -2255,8 +2256,8 @@ function DriverDashboard() {
             <nav aria-label="Captain navigation" className="captain-dashboard__nav">
               {[
                 { icon: Home, label: "Home", path: "/dashboard" },
-                { icon: Users, label: "Riders", path: "/students" },
                 { icon: Clock, label: "Trips", path: "/trips" },
+                { icon: Wallet, label: "Payments", path: "/payments" },
                 { icon: User, label: "Profile", path: "/profile" },
               ].map(({ icon: Icon, label, path }) => (
                 <button type="button" key={path} onClick={() => navigate(path)} aria-current={path === "/dashboard" ? "page" : undefined} className="captain-dashboard__nav-item">

@@ -12,6 +12,7 @@ import {
   Home,
   User,
   Receipt,
+  Wallet,
   IndianRupee,
   AlertCircle,
   CheckCircle2,
@@ -21,9 +22,11 @@ import {
   MapPin,
 } from "lucide-react";
 import "./CaptainRidePages.css";
+import Students from "./Students";
 
 import {
   useNavigate,
+  useSearchParams,
 } from "react-router-dom";
 
 import axios from "../utils/axiosInstance";
@@ -40,7 +43,7 @@ const API =
    TRIPS
 ========================================================= */
 
-function Trips() {
+function Trips({ paymentsOnly = false }) {
   const navigate =
     useNavigate();
 
@@ -48,12 +51,15 @@ function Trips() {
      STATE
   ======================================================= */
 
-  const [
-    activeTab,
-    setActiveTab,
-  ] = useState(
-    "All"
-  );
+  const [searchParams, setSearchParams] = useSearchParams();
+  const requestedTab = searchParams.get("view");
+  const activeTab = paymentsOnly ? "Payments" : requestedTab === "morning" ? "Morning" : requestedTab === "afternoon" ? "Afternoon" : requestedTab === "passengers" ? "Passengers" : "All";
+  const setActiveTab = (tab) => {
+    const next = new URLSearchParams(searchParams);
+    if (tab === "All") next.delete("view");
+    else next.set("view", tab.toLowerCase());
+    if (tab !== activeTab) setSearchParams(next);
+  };
 
   const [
     tripsData,
@@ -127,32 +133,33 @@ function Trips() {
     if (!driver?.driverId) { navigate("/"); return; }
     setLoading(true);
     setError("");
-    // Independent sections load concurrently; history is usable before payments finish.
-    await Promise.allSettled([
-      (async () => {
+    try {
+      if (!paymentsOnly) {
         try {
           const { data } = await axios.get(`${API}/api/trip/history/${driver.driverId}`);
           setTripsData(Array.isArray(data?.data) ? data.data : []);
         } catch (error) { setError(error?.response?.data?.message || "Unable to load trip history."); }
-        finally { setLoading(false); }
-      })(),
-      (async () => {
-        setInvoiceError("");
-        try {
-          const { data } = await axios.get(`${API}/api/invoices/driver/${driver.driverId}`);
-          setInvoices(Array.isArray(data?.data) ? data.data : []);
-        } catch { setInvoiceError("Unable to load invoices. Please retry."); }
-      })(),
-      (async () => {
-        setPayoutError("");
-        setLocationAdjustmentError("");
-        try {
-          const { data } = await axios.get(`${API}/api/invoices/driver/payouts`);
-          setPayouts(Array.isArray(data?.data) ? data.data : []);
-          setLocationAdjustments(Array.isArray(data?.locationAdjustments) ? data.locationAdjustments : []);
-        } catch { setPayoutError("Unable to load driver payments. Please retry."); }
-      })(),
-    ]);
+      } else {
+        await Promise.allSettled([
+          (async () => {
+            setInvoiceError("");
+            try {
+              const { data } = await axios.get(`${API}/api/invoices/driver/${driver.driverId}`);
+              setInvoices(Array.isArray(data?.data) ? data.data : []);
+            } catch { setInvoiceError("Unable to load invoices. Please retry."); }
+          })(),
+          (async () => {
+            setPayoutError("");
+            setLocationAdjustmentError("");
+            try {
+              const { data } = await axios.get(`${API}/api/invoices/driver/payouts`);
+              setPayouts(Array.isArray(data?.data) ? data.data : []);
+              setLocationAdjustments(Array.isArray(data?.locationAdjustments) ? data.locationAdjustments : []);
+            } catch { setPayoutError("Unable to load driver payments. Please retry."); }
+          })(),
+        ]);
+      }
+    } finally { setLoading(false); }
   };
 
   /* =======================================================
@@ -182,7 +189,7 @@ function Trips() {
       unbindSessionSocket();
       socket.disconnect();
     };
-  }, []);
+  }, [paymentsOnly]);
 
   /* =======================================================
      TOTAL TRIPS
@@ -276,7 +283,7 @@ function Trips() {
     "All"
       ? tripsData
       : activeTab ===
-          "Payments"
+          "Payments" || activeTab === "Passengers"
       ? []
       : tripsData.filter(
           (
@@ -522,22 +529,6 @@ function Trips() {
      LOADING
   ======================================================= */
 
-  if (loading) {
-    return (
-      <div className="captain-ride-page captain-ride-page--center captain-ride-page--loading">
-
-        <div className="flex flex-col items-center">
-
-          <div className="h-9 w-9 rounded-full border-[3px] border-[#FFD400] border-t-transparent animate-spin" />
-
-          <p className="mt-4 captain-ride-text--body font-semibold text-[#534C40]">
-            Loading trip history...
-          </p>
-        </div>
-      </div>
-    );
-  }
-
   /* =======================================================
      UI
   ======================================================= */
@@ -562,22 +553,19 @@ function Trips() {
 
           <div className="flex items-center gap-2">
 
-            <Route
-              size={13}
-              className="text-[#171717]"
-            />
+            {paymentsOnly ? <Wallet size={13} className="text-[#171717]" /> : <Route size={13} className="text-[#171717]" />}
 
             <p className="captain-ride-text--small font-extrabold tracking-[0.16em] text-[#171717]">
-              DRIVER HISTORY
+              {paymentsOnly ? "EARNINGS & PAYOUTS" : "DRIVER HISTORY"}
             </p>
           </div>
 
           <h1 className="mt-2 captain-ride-text--heading font-extrabold text-black">
-            My Trips
+            {paymentsOnly ? "Payments" : "My Trips"}
           </h1>
 
           <p className="mt-1.5 max-w-[310px] captain-ride-text--body leading-[1.6] text-[#534C40]">
-            Review your completed duties, student trips and payment records.
+            {paymentsOnly ? "Track your earnings, scheduled installments and route adjustments." : "Review completed duties and your assigned passengers."}
           </p>
         </header>
 
@@ -586,21 +574,59 @@ function Trips() {
         ================================================= */}
 
         <main className="captain-ride-page__main">
+          {!paymentsOnly && (
+          <div className="captain-ride-page__tabs">
+
+            {[
+              "All",
+              "Morning",
+              "Afternoon",
+              "Passengers",
+            ].map(
+              (
+                tab
+              ) => (
+                <button
+                  key={
+                    tab
+                  }
+                  type="button"
+                  onClick={() =>
+                    setActiveTab(
+                      tab
+                    )
+                  }
+                  className="captain-ride-page__tab" aria-pressed={activeTab === tab}
+                >
+                  {tab}
+                </button>
+              )
+            )}
+          </div>
+
+          )}
+          {activeTab === "Passengers" ? <Students /> : loading ? (
+            <div className="py-12 text-center" role="status">
+              <div className="mx-auto h-9 w-9 rounded-full border-[3px] border-[#FFD400] border-t-transparent animate-spin" />
+              <p className="mt-3 captain-ride-text--body text-[#534C40]">{paymentsOnly ? "Loading payments..." : "Loading trip history..."}</p>
+            </div>
+          ) : <>
+
 
           {/* =================================================
               SUMMARY
           ================================================= */}
 
-          <section className="rounded-[20px] border border-[#E9DFCE] bg-[#FFFDFA] p-3.5 captain-ride-page__card">
+          <section className="mt-3 rounded-[20px] border border-[#E9DFCE] bg-[#FFFDFA] p-3.5 captain-ride-page__card">
 
             <p className="px-1 captain-ride-text--small font-extrabold tracking-[0.14em] text-[#5B5248]">
               OVERVIEW
             </p>
 
-            <div className="mt-3 grid grid-cols-2 gap-2">
+            <div className={paymentsOnly ? "mt-3 grid grid-cols-2 gap-2" : "mt-3"}>
 
               {/* TRIPS */}
-
+              {!paymentsOnly && (
               <div className="rounded-[14px] bg-[#F4F0E8] px-2.5 py-3">
 
                 <div className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#FFF0BD] captain-ride-page__icon">
@@ -620,9 +646,10 @@ function Trips() {
                 </p>
               </div>
 
+              )}
               {/* INVOICES */}
-
-              <div className="rounded-[14px] bg-[#F4F0E8] px-2.5 py-3">
+              {paymentsOnly && <>
+              <div className="col-span-2 rounded-[14px] bg-[#F4F0E8] px-2.5 py-3">
 
                 <div className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#EDF6EB]">
 
@@ -645,7 +672,7 @@ function Trips() {
 
               <div className="rounded-[14px] bg-[#F4F0E8] px-2.5 py-3">
 
-                <div className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#FBE7E4]">
+                <div className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#EDF6EB]">
 
                   <CheckCircle2
                     size={14}
@@ -658,7 +685,7 @@ function Trips() {
                 </p>
 
                 <p className="captain-ride-text--xs font-bold text-[#5B5248]">
-                  {payoutError ? "PAYMENT DATA UNAVAILABLE" : `PAID TO DRIVER · ${paidPayouts.length} INSTALLMENTS`}
+                  {payoutError ? "PAYMENT DATA UNAVAILABLE" : `PAID TO DRIVER · ${paidPayouts.length} ${paidPayouts.length === 1 ? "INSTALLMENT" : "INSTALLMENTS"}`}
                 </p>
               </div>
 
@@ -679,17 +706,18 @@ function Trips() {
                 </p>
 
                 <p className="captain-ride-text--xs font-bold text-[#5B5248]">
-                  {payoutError ? "PAYMENT DATA UNAVAILABLE" : `DRIVER PAYOUT PENDING · ${pendingPayouts.length} INSTALLMENTS`}
+                  {payoutError ? "PAYMENT DATA UNAVAILABLE" : `DRIVER PAYOUT PENDING · ${pendingPayouts.length} ${pendingPayouts.length === 1 ? "INSTALLMENT" : "INSTALLMENTS"}`}
                 </p>
                 {!payoutError && pendingPayouts.length > 0 && (
                   <p className="mt-1 captain-ride-text--xs font-semibold leading-normal text-[#5B5248]">Driver distance charges; platform fee excluded</p>
                 )}
               </div>
 
+              </>}
             </div>
           </section>
 
-          {(invoiceError || payoutError || locationAdjustmentError) && (
+          {paymentsOnly && (invoiceError || payoutError || locationAdjustmentError) && (
             <div role="alert" className="mt-3 rounded-[14px] border border-[#F0D1CC] bg-[#FFFDFA] px-3 py-2.5 captain-ride-text--small leading-normal text-[#A64D45]">
               {invoiceError && <p>Invoices: {invoiceError}</p>}
               {payoutError && <p>Driver payments: {payoutError}</p>}
@@ -701,35 +729,6 @@ function Trips() {
           {/* =================================================
               TABS
           ================================================= */}
-
-          <div className="captain-ride-page__tabs">
-
-            {[
-              "All",
-              "Morning",
-              "Afternoon",
-              "Payments",
-            ].map(
-              (
-                tab
-              ) => (
-                <button
-                  key={
-                    tab
-                  }
-                  type="button"
-                  onClick={() =>
-                    setActiveTab(
-                      tab
-                    )
-                  }
-                  className="captain-ride-page__tab" aria-pressed={activeTab === tab}
-                >
-                  {tab.toUpperCase()}
-                </button>
-              )
-            )}
-          </div>
 
           {/* =================================================
               SECTION TITLE
@@ -771,7 +770,7 @@ function Trips() {
               ERROR
           ================================================= */}
 
-          {error && (
+          {!paymentsOnly && error && (
             <div className="mb-3 rounded-[17px] border border-[#F0D1CC] bg-[#FFFDFA] p-4 text-center captain-ride-page__card">
 
               <AlertCircle
@@ -803,8 +802,7 @@ function Trips() {
               TRIPS
           ================================================= */}
 
-          {activeTab !==
-          "Payments" ? (
+          {!paymentsOnly ? (
             <>
 
               {/* EMPTY */}
@@ -967,7 +965,7 @@ function Trips() {
                                   </p>
 
                                   <p className="captain-ride-text--xs text-[#5B5248]">
-                                    Riders
+                                    {trip.totalStudents === 1 ? "Passenger" : "Passengers"}
                                   </p>
                                 </div>
                               </div>
@@ -993,21 +991,12 @@ function Trips() {
                               </div>
                             </div>
 
-                            {trip.paymentsReceived > 0 && (
-                              <div className="mt-2 flex items-center gap-2 rounded-[11px] bg-[#EDF6EB] px-3 py-2.5">
-                                <CheckCircle2 size={12} className="text-[#4E854A]" />
-                                <p className="captain-ride-text--small font-bold text-[#4E854A]">
-                                  Payment recorded for {trip.paymentsReceived} of {trip.totalStudents} {trip.totalStudents === 1 ? "rider" : "riders"}
-                                </p>
-                              </div>
-                            )}
-
                             {/* FOOTER */}
 
                             <div className="mt-3 flex items-center justify-between border-t border-[#E9DFCE] pt-3">
 
                               <p className="captain-ride-text--small font-semibold text-[#534C40]">
-                                View rider trip details
+                                View passenger trip details
                               </p>
 
                               <div className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#FFF0BD] captain-ride-page__icon">
@@ -1174,7 +1163,7 @@ function Trips() {
                             {/* STUDENT */}
 
                             <InvoiceItem
-                              label="Student"
+                              label="Passenger"
                               value={
                                 payout.serviceName || invoice.childId
                                   ?.name ||
@@ -1254,6 +1243,7 @@ function Trips() {
               )}
             </>
           )}
+          </>}
         </main>
         </div>
 
@@ -1264,14 +1254,14 @@ function Trips() {
           <nav className="captain-ride-page__nav" aria-label="Main navigation">
             {[
               { icon: Home, label: "Home", path: "/dashboard" },
-              { icon: Users, label: "Riders", path: "/students" },
               { icon: Clock, label: "Trips", path: "/trips" },
+              { icon: Wallet, label: "Payments", path: "/payments" },
               { icon: User, label: "Profile", path: "/profile" },
             ].map(({ icon: Icon, label, path }) => (
               <button key={path} type="button" className="captain-ride-page__nav-item"
-                aria-current={label === "Trips" ? "page" : undefined}
+                aria-current={label === (paymentsOnly ? "Payments" : "Trips") ? "page" : undefined}
                 onClick={() => navigate(path)}>
-                <span className="captain-ride-page__nav-icon"><Icon size={21} strokeWidth={label === "Trips" ? 2.2 : 1.9} aria-hidden="true" /></span>
+                <span className="captain-ride-page__nav-icon"><Icon size={21} strokeWidth={label === (paymentsOnly ? "Payments" : "Trips") ? 2.2 : 1.9} aria-hidden="true" /></span>
                 <span>{label}</span>
               </button>
             ))}

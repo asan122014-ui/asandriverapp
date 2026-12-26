@@ -48,7 +48,6 @@ import axios from "./utils/axiosInstance";
 import DriverLogin from "./pages/DriverLogin";
 import DriverDashboard from "./pages/DriverDashboard";
 import Profile from "./pages/Profile";
-import Students from "./pages/Students";
 import Trips from "./pages/Trips";
 import TripDetails from "./pages/TripDetails";
 import ActiveTripScreen from "./pages/ActiveTripScreen";
@@ -886,7 +885,7 @@ function App() {
           path="/students"
           element={
             <ProtectedRoute>
-              <Students />
+              <Navigate to="/trips?view=passengers" replace />
             </ProtectedRoute>
           }
         />
@@ -899,10 +898,12 @@ function App() {
           path="/trips"
           element={
             <ProtectedRoute>
-              <Trips />
+              <Trips key="trips" />
             </ProtectedRoute>
           }
         />
+
+        <Route path="/payments" element={<ProtectedRoute><Trips key="payments" paymentsOnly /></ProtectedRoute>} />
 
         {/* =================================================
             TRIP DETAILS

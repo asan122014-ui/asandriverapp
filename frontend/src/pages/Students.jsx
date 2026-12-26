@@ -8,9 +8,6 @@ import {
 import {
   Search,
   Users,
-  Home,
-  Clock,
-  User,
   MapPin,
   School,
   Navigation,
@@ -150,7 +147,7 @@ function Students() {
         setError(
           error?.response?.data
             ?.message ||
-            "Unable to load assigned riders."
+            "Unable to load assigned passengers."
         );
       } finally {
         setLoading(false);
@@ -237,7 +234,7 @@ function Students() {
           ) ||
           school.includes(
             term
-          )
+          ) || String(student?.pickupLocation || "").toLowerCase().includes(term) || String(student?.dropoffLocation || student?.dropLocation || "").toLowerCase().includes(term)
         );
       }
     );
@@ -265,7 +262,7 @@ function Students() {
       name
     ) => {
       if (!name) {
-        return "R";
+        return "P";
       }
 
       return String(name)
@@ -368,14 +365,14 @@ function Students() {
 
   if (loading) {
     return (
-      <div className="captain-ride-page captain-ride-page--center captain-ride-page--loading">
+      <div className="py-10 text-center" role="status">
 
         <div className="flex flex-col items-center">
 
           <div className="h-9 w-9 rounded-full border-[3px] border-[#FFD400] border-t-transparent animate-spin" />
 
           <p className="mt-4 captain-ride-text--body font-semibold text-[#534C40]">
-            Loading riders...
+            Loading passengers...
           </p>
         </div>
       </div>
@@ -387,50 +384,11 @@ function Students() {
   ======================================================= */
 
   return (
-    <div className="captain-ride-page">
-
-      <div className="captain-ride-page__shell captain-ride-page__shell--tabs">
-
-        {/* =================================================
-            BACKGROUND
-        ================================================= */}
-
-
-
-        {/* =================================================
-            HEADER
-        ================================================= */}
-
-        <div className="captain-ride-page__scroll">
-        <header className="captain-ride-page__header">
-
-          <div className="flex items-center gap-2">
-
-            <Users
-              size={13}
-              className="text-[#171717]"
-            />
-
-            <p className="captain-ride-text--small font-extrabold tracking-[0.16em] text-[#171717]">
-              ASSIGNED RIDERS
-            </p>
-          </div>
-
-          <h1 className="mt-2 captain-ride-text--heading font-extrabold text-black">
-            My Riders
-          </h1>
-
-          <p className="mt-1.5 captain-ride-text--body leading-[1.6] text-[#534C40]">
-            {studentsData.length} {studentsData.length === 1 ? "rider" : "riders"} currently assigned to you.
-          </p>
-        </header>
-
-        {/* =================================================
-            CONTENT
-        ================================================= */}
-
-        <main className="captain-ride-page__main">
-
+    <section aria-labelledby="passenger-list-heading" className="mt-4">
+      <div className="mb-3">
+        <h2 id="passenger-list-heading" className="captain-ride-text--section font-extrabold text-black">My Passengers</h2>
+        <p className="mt-1 captain-ride-text--small text-[#534C40]">{studentsData.length} {studentsData.length === 1 ? "passenger" : "passengers"} currently assigned to you.</p>
+      </div>
           {/* =================================================
               SEARCH
           ================================================= */}
@@ -446,7 +404,7 @@ function Students() {
 
               <input
                 type="text"
-                aria-label="Search rider or school" placeholder="Search rider or school..."
+                aria-label="Search passengers by name or destination" placeholder="Search passengers..."
                 value={
                   search
                 }
@@ -481,7 +439,7 @@ function Students() {
 
           <div className="mb-3 mt-5 flex items-center justify-between gap-2 px-1">
             <p className="captain-ride-text--small font-extrabold tracking-[0.15em] text-[#171717]">
-              RIDER LIST
+              PASSENGER LIST
             </p>
             <p className="captain-ride-text--small font-bold text-[#5B5248]">
               {filteredStudents.length} SHOWN
@@ -496,7 +454,7 @@ function Students() {
             <div className="mb-3 rounded-[17px] border border-[#F0D1CC] bg-[#FFFDFA] p-4 text-center captain-ride-page__card">
 
               <p className="captain-ride-text--body font-extrabold text-[#A64D45]">
-                Unable to load riders
+                Unable to load passengers
               </p>
 
               <p className="mt-1 captain-ride-text--small leading-normal text-[#9A756F]">
@@ -533,11 +491,11 @@ function Students() {
                 </div>
 
                 <h3 className="mt-3 captain-ride-text--label font-extrabold text-black">
-                  No riders found
+                  No passengers found
                 </h3>
 
                 <p className="mt-1 captain-ride-text--small text-[#5B5248]">
-                  Try another name or school.
+                  Try another name or destination.
                 </p>
               </div>
             )}
@@ -602,25 +560,17 @@ function Students() {
 
                                 <h3 className="break-words captain-ride-text--label font-extrabold text-black">
                                   {student.name ||
-                                    "Rider"}
+                                    "Passenger"}
                                 </h3>
 
-                                <div className="mt-1 flex items-center gap-1">
-
-                                  <School
-                                    size={10}
-                                    className="shrink-0 text-[#514A3F]"
-                                  />
-
-                                  <p className="break-words captain-ride-text--small text-[#5B5248]">
-                                    {student.grade ||
-                                      "-"}
-                                    {" • "}
-                                    {student.school ||
-                                      student.schoolName ||
-                                      "School not available"}
-                                  </p>
-                                </div>
+                                {(student.grade || student.school || student.schoolName) && (
+                                  <div className="mt-1 flex items-center gap-1">
+                                    <School size={10} className="shrink-0 text-[#514A3F]" />
+                                    <p className="break-words captain-ride-text--small text-[#5B5248]">
+                                      {[student.grade, student.school || student.schoolName].filter(Boolean).join(" • ")}
+                                    </p>
+                                  </div>
+                                )}
                               </div>
 
                               {/* STATUS */}
@@ -698,30 +648,7 @@ function Students() {
                 )}
               </div>
             )}
-        </main>
-        </div>
-
-        {/* =================================================
-            BOTTOM NAV
-        ================================================= */}
-
-          <nav className="captain-ride-page__nav" aria-label="Main navigation">
-            {[
-              { icon: Home, label: "Home", path: "/dashboard" },
-              { icon: Users, label: "Riders", path: "/students" },
-              { icon: Clock, label: "Trips", path: "/trips" },
-              { icon: User, label: "Profile", path: "/profile" },
-            ].map(({ icon: Icon, label, path }) => (
-              <button key={path} type="button" className="captain-ride-page__nav-item"
-                aria-current={label === "Riders" ? "page" : undefined}
-                onClick={() => navigate(path)}>
-                <span className="captain-ride-page__nav-icon"><Icon size={21} strokeWidth={label === "Riders" ? 2.2 : 1.9} aria-hidden="true" /></span>
-                <span>{label}</span>
-              </button>
-            ))}
-          </nav>
-      </div>
-    </div>
+    </section>
   );
 }
 

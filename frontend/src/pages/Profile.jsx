@@ -13,6 +13,7 @@ import {
   Users,
   User,
   Clock,
+  Wallet,
   Pencil,
   Phone,
   IdCard,
@@ -3425,17 +3426,6 @@ function Profile() {
 
               {
                 icon:
-                  Users,
-
-                label:
-                  "Riders",
-
-                path:
-                  "/students",
-              },
-
-              {
-                icon:
                   Clock,
 
                 label:
@@ -3443,6 +3433,17 @@ function Profile() {
 
                 path:
                   "/trips",
+              },
+
+              {
+                icon:
+                  Wallet,
+
+                label:
+                  "Payments",
+
+                path:
+                  "/payments",
               },
 
               {

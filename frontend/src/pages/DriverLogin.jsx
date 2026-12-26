@@ -16,9 +16,7 @@ import {
   ArrowLeft,
   ArrowRight, MapPin, IdCard, ClipboardCheck, Camera as CameraIcon, MailCheck, Upload,
   CheckCircle2,
-  Mail,
   RefreshCw,
-  ShieldCheck,
 } from "lucide-react";
 
 import toast from "react-hot-toast";
@@ -28,6 +26,7 @@ import axios from "../utils/axiosInstance";
 import MapPicker from "../components/MapPicker";
 import CaptainAuthFirstStep from "../components/CaptainAuthFirstStep";
 import CaptainEmailVerified from "../components/CaptainEmailVerified";
+import CaptainLoginOtp from "../components/CaptainLoginOtp";
 import { IDENTITY_TYPES, identityUploadAllowed, nextIdentitySelection } from "../utils/identityUploadSelection";
 import { registrationErrors as getRegistrationErrors, uploadError, validOtp, normalizeCredential } from "../utils/driverRegistrationValidation";
 
@@ -60,6 +59,7 @@ function DriverLogin({ onBackToIntro }) {
   ======================================================= */
 
   const [reviewAccess, setReviewAccess] = useState(false);
+  const [loginOtpError, setLoginOtpError] = useState("");
 
   const [
     loginEmail,
@@ -508,6 +508,7 @@ function DriverLogin({ onBackToIntro }) {
 
   const handleSendLoginOtp =
     async () => {
+      setLoginOtpError("");
       const normalizedEmail =
         loginEmail
           .trim()
@@ -571,6 +572,7 @@ function DriverLogin({ onBackToIntro }) {
       } catch (
         error
       ) {
+        setLoginOtpError(error?.response?.data?.message || "Unable to send OTP. Please try again.");
         console.error(
           "SEND LOGIN OTP ERROR:",
           error?.response
@@ -597,6 +599,7 @@ function DriverLogin({ onBackToIntro }) {
 
   const handleVerifyLoginOtp =
     async () => {
+      setLoginOtpError("");
       if (
         !isValidOtp(
           loginOtp
@@ -642,6 +645,7 @@ function DriverLogin({ onBackToIntro }) {
           !token ||
           !driver
         ) {
+          setLoginOtpError(res.data?.message || "Login failed");
           toast.error(
             res.data
               ?.message ||
@@ -656,16 +660,11 @@ function DriverLogin({ onBackToIntro }) {
           driver
         );
 
-        toast.success(
-          "Login successful"
-        );
-
-        routeDriver(
-          driver
-        );
+        setVerifiedRegistration({ driver, email: loginEmail.trim().toLowerCase(), signIn: true });
       } catch (
         error
       ) {
+        setLoginOtpError(error?.response?.data?.message || "OTP verification failed. Please try again.");
         console.error(
           "VERIFY LOGIN OTP ERROR:",
           error?.response
@@ -1053,11 +1052,17 @@ function DriverLogin({ onBackToIntro }) {
   const inputClass =
     "mt-2 h-[54px] w-full rounded-[15px] border border-[#E8DED0] bg-white px-4 text-base font-semibold text-black outline-none transition placeholder:text-[#B3AAA0] focus:border-[#D9A534]";
 
-  const otpInputClass =
-    "mt-3 h-[62px] w-full rounded-[16px] border border-[#E8DED0] bg-white px-4 text-center text-[25px] font-black tracking-[0.18em] text-black outline-none transition placeholder:text-[#D0C8BE] focus:border-[#D9A534]";
-
   if (verifiedRegistration) {
-    return <CaptainEmailVerified email={verifiedRegistration.email} onContinue={() => routeDriver(verifiedRegistration.driver)} />;
+    return <CaptainEmailVerified email={verifiedRegistration.email} signIn={verifiedRegistration.signIn} onContinue={() => routeDriver(verifiedRegistration.driver)} />;
+  }
+
+  if (activeTab === "login" && loginOtpSent) {
+    const changeEmail = () => { setLoginOtpSent(false); setLoginOtp(""); setLoginOtpError(""); setReviewAccess(false); };
+    return <CaptainLoginOtp email={loginEmail} otp={loginOtp} loading={loading} resendTimer={loginResendTimer}
+      reviewAccess={reviewAccess} error={loginOtpError}
+      onOtpChange={value => { setLoginOtp(value); setLoginOtpError(""); }} onVerify={handleVerifyLoginOtp}
+      onResend={handleSendLoginOtp} onChangeEmail={changeEmail}
+      onCreateAccount={() => { changeEmail(); setActiveTab("signup"); setSignupStep(1); setAttemptedStep(0); }} />;
   }
 
   if ((activeTab === "login" && !loginOtpSent) || (activeTab === "signup" && signupStep === 1)) {
@@ -1524,336 +1529,7 @@ function DriverLogin({ onBackToIntro }) {
     </main>;
   }
 
-  const compactAuth = activeTab === "signup" || loginOtpSent;
-  return (
-    <div className="min-h-screen bg-[#FFF9EE]">
-      <div className="relative mx-auto min-h-screen w-full max-w-[475px] overflow-hidden bg-[#FFF9EE]">
-
-        {/* DECORATIVE BACKGROUND */}
-        <div className="pointer-events-none absolute -right-[125px] -top-[145px] h-[320px] w-[320px] rounded-full bg-[#FFEDB9]/70" />
-        <div className="pointer-events-none absolute -left-[175px] top-[430px] h-[300px] w-[300px] rounded-full bg-[#FFF2D1]/55" />
-
-        <div className="relative z-10 px-4 pb-10 pt-5">
-
-          {/* =================================================
-              BRAND BAR
-          ================================================= */}
-
-          <header className="flex flex-wrap items-center justify-between gap-3 px-1">
-            <div>
-              <p className="text-xl font-black tracking-[-0.025em] text-black">
-                ASAN Captain
-              </p>
-
-              <p className="mt-0.5 text-xs font-bold tracking-[0.15em] text-[#B87700]">
-                DRIVER EXPERIENCE
-              </p>
-            </div>
-
-            <div className="rounded-full border border-[#EED69B] bg-[#FFF6DB] px-3 py-1.5">
-              <p className="text-xs font-black tracking-[0.13em] text-[#956400]">
-                SECURE ACCESS
-              </p>
-            </div>
-          </header>
-
-          {/* =================================================
-              HERO
-          ================================================= */}
-
-          {!compactAuth && (
-            <section className="px-1 pb-5 pt-9">
-              <p className="text-xs font-black tracking-[0.18em] text-[#B87700]">
-                YOUR DRIVER WORKSPACE
-              </p>
-
-              <h1 className="mt-3 max-w-[350px] text-[clamp(1.75rem,7vw,2.25rem)] font-black leading-[1.15] tracking-[-0.045em] text-black">
-                Everything you need,
-                <span className="text-[#B87700]"> before the first pickup.</span>
-              </h1>
-
-              <p className="mt-3 max-w-[360px] text-sm leading-[1.75] text-[#8C8276]">
-                Sign in with your registered email or create your Captain account.
-                OTP verification keeps access simple and secure.
-              </p>
-
-              <div className="mt-4 flex flex-wrap gap-2">
-                {[
-                  "Passwordless login",
-                  "Verified driver access",
-                  "Secure OTP",
-                ].map((item) => (
-                  <span
-                    key={item}
-                    className="rounded-full border border-[#EEE1CB] bg-[#FFFDF8] px-3 py-1.5 text-xs font-bold text-[#8C8276]"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </section>
-          )}
-
-
-          {/* =================================================
-              AUTH SHELL
-          ================================================= */}
-
-          <section className={`${compactAuth ? "mt-5 " : ""}overflow-hidden rounded-[24px] border border-[#EED69B] bg-[#FFFDF8] shadow-[0_12px_35px_rgba(115,77,10,0.07)]`}>
-            <div className="h-[5px] bg-[#FFB000]" />
-
-            <div className="p-4 sm:p-5">
-
-              {/* TABS */}
-
-              <div className="grid grid-cols-2 gap-1 rounded-[16px] bg-[#F5EFE4] p-1.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveTab("login");
-                    setSignupStep(1);
-                  }}
-                  className={`h-[43px] rounded-[13px] text-sm font-black transition ${
-                    activeTab === "login"
-                      ? "bg-white text-black shadow-sm"
-                      : "text-[#968C80]"
-                  }`}
-                >
-                  SIGN IN
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    setActiveTab("signup")
-                  }
-                  className={`h-[43px] rounded-[13px] text-sm font-black transition ${
-                    activeTab === "signup"
-                      ? "bg-white text-black shadow-sm"
-                      : "text-[#968C80]"
-                  }`}
-                >
-                  CREATE ACCOUNT
-                </button>
-              </div>
-
-              {/* =================================================
-                  LOGIN
-              ================================================= */}
-
-              {activeTab === "login" && (
-                <div className="pt-6">
-                  {!loginOtpSent ? (
-                    <>
-                      <div className="flex items-start justify-between gap-4">
-                        <div>
-                          <p className="text-xs font-black tracking-[0.15em] text-[#B87700]">
-                            WELCOME BACK
-                          </p>
-
-                          <h2 className="mt-2 text-2xl font-black tracking-[-0.025em] text-black">
-                            Sign in to your duty.
-                          </h2>
-
-                          <p className="mt-2 max-w-[315px] text-sm leading-[1.7] text-[#8C8276]">
-                            Enter the email linked to your Driver account. We&apos;ll send a 6-digit OTP.
-                          </p>
-                        </div>
-
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[#FFF0C5]">
-                          <Mail
-                            size={18}
-                            className="text-[#A97000]"
-                          />
-                        </div>
-                      </div>
-
-                      <div className="mt-6">
-                        <label className="text-xs font-black tracking-[0.11em] text-[#8F8579]">
-                          REGISTERED EMAIL
-                        </label>
-
-                        <input
-                          type="email"
-                          placeholder="captain@example.com"
-                          value={loginEmail}
-                          onChange={(e) =>
-                            setLoginEmail(
-                              e.target.value
-                            )
-                          }
-                          className={inputClass}
-                        />
-
-                        <p className="mt-2 text-xs leading-[1.5] text-[#756B60]">
-                          Use the same email you registered with ASAN Captain.
-                        </p>
-                      </div>
-
-                      <button
-                        type="button"
-                        disabled={
-                          loading ||
-                          !isValidEmail(
-                            loginEmail
-                          )
-                        }
-                        onClick={
-                          handleSendLoginOtp
-                        }
-                        className="mt-5 flex h-[52px] w-full items-center justify-center rounded-[15px] bg-[#FFB000] text-sm font-black text-black transition active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-[#E7E1D7] disabled:text-[#756B60]"
-                      >
-                        {loading
-                          ? "SENDING OTP..."
-                          : "CONTINUE WITH OTP"}
-                      </button>
-
-                      <div className="mt-4 flex items-start gap-2 rounded-[14px] bg-[#FFF9EE] px-3.5 py-3">
-                        <ShieldCheck
-                          size={14}
-                          className="mt-0.5 shrink-0 text-[#B87700]"
-                        />
-
-                        <p className="text-xs leading-[1.55] text-[#8C8276]">
-                          Your password is never required. Access is verified through your registered email.
-                        </p>
-                      </div>
-                    </>
-                  ) : (
-                    <>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setLoginOtpSent(
-                            false
-                          );
-
-                          setLoginOtp(
-                            ""
-                          );
-                        }}
-                        className="flex items-center gap-1.5 text-xs font-black text-[#8C8276]"
-                      >
-                        <ArrowLeft
-                          size={13}
-                        />
-                        CHANGE EMAIL
-                      </button>
-
-                      <div className="mt-6 flex items-start justify-between gap-4">
-                        <div>
-                          <p className="text-xs font-black tracking-[0.15em] text-[#B87700]">
-                            VERIFY ACCESS
-                          </p>
-
-                          <h2 className="mt-2 text-2xl font-black tracking-[-0.025em] text-black">
-                            {reviewAccess ? "Enter your review code." : "Check your inbox."}
-                          </h2>
-
-                          <p className="mt-2 text-sm leading-[1.7] text-[#8C8276]">
-                            {reviewAccess ? "Use the reusable 6-digit code provided in Play Console for" : "Enter the 6-digit OTP sent to"}
-                          </p>
-
-                          <p className="mt-1 max-w-[270px] break-all text-sm font-black text-black">
-                            {loginEmail}
-                          </p>
-                        </div>
-
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[#EEF7EC]">
-                          <ShieldCheck
-                            size={18}
-                            className="text-[#4E854A]"
-                          />
-                        </div>
-                      </div>
-
-                      <div className="mt-6">
-                        <label className="text-xs font-black tracking-[0.11em] text-[#8F8579]">
-                          6-DIGIT OTP
-                        </label>
-
-                        <input
-                          type="text"
-                          inputMode="numeric"
-                          maxLength={6}
-                          value={loginOtp}
-                          onChange={(e) =>
-                            setLoginOtp(
-                              e.target.value
-                                .replace(
-                                  /\D/g,
-                                  ""
-                                )
-                                .slice(
-                                  0,
-                                  6
-                                )
-                            )
-                          }
-                          placeholder="000000"
-                          className={otpInputClass}
-                        />
-                      </div>
-
-                      <button
-                        type="button"
-                        disabled={
-                          loading ||
-                          !isValidOtp(
-                            loginOtp
-                          )
-                        }
-                        onClick={
-                          handleVerifyLoginOtp
-                        }
-                        className="mt-5 h-[52px] w-full rounded-[15px] bg-[#FFB000] text-sm font-black text-black transition active:scale-[0.99] disabled:cursor-not-allowed disabled:bg-[#E7E1D7] disabled:text-[#756B60]"
-                      >
-                        {loading
-                          ? "VERIFYING..."
-                          : "VERIFY & SIGN IN"}
-                      </button>
-
-                      <button
-                        type="button"
-                        disabled={
-                          loading ||
-                          loginResendTimer > 0
-                        }
-                        onClick={
-                          handleSendLoginOtp
-                        }
-                        className="mt-4 flex w-full items-center justify-center gap-2 text-sm font-black text-[#B87700] disabled:text-[#756B60]"
-                      >
-                        <RefreshCw
-                          size={13}
-                        />
-
-                        {loginResendTimer > 0
-                          ? `RESEND IN ${loginResendTimer}s`
-                          : "RESEND OTP"}
-                      </button>
-                    </>
-                  )}
-                </div>
-              )}
-
-
-            </div>
-          </section>
-
-          {/* =================================================
-              FOOTER
-          ================================================= */}
-
-          <div className="px-2 pt-5 text-center">
-            <p className="text-xs leading-[1.6] text-[#756B60]">
-              ASAN Captain • Secure Driver Access
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+  return null;
 }
 
 /* =========================================================

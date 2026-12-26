@@ -1,0 +1,33 @@
+.captain-login-otp .captain-auth__content {
+  padding-top: clamp(18px, 4dvh, 38px);
+}
+.captain-login-otp__art { width: min(224px, 68%); height: auto; margin: 0 auto 19px; }
+.captain-login-otp .captain-auth__copy p { max-width: 300px; }
+.captain-login-otp__address {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  min-height: 52px; padding: 10px 13px; border: 1px solid #e7d49b; border-radius: 13px; background: #fff9e6; margin-top: 24px;
+}
+.captain-login-otp__address svg { flex-shrink: 0; }
+.captain-login-otp__address span { flex: 1; min-width: 0; font-size: 14px; font-weight: 650; overflow-wrap: anywhere; text-align: left; }
+.captain-login-otp__address button { flex-shrink: 0; color: #765800; text-decoration: underline; font-size: 13px; font-weight: 800; min-height: 34px; }
+.captain-login-otp__field { margin-top: 21px; width: 100%; min-width: 0; text-align: left; }
+.captain-login-otp__field label { display: block; margin-bottom: 7px; font-size: 14px; color: #333; font-weight: 800; }
+.captain-login-otp__field input { display: block; width: 100%; box-sizing: border-box; min-height: 59px; border-radius: 13px; border: 1px solid #ddd7ca; background: #fff; color: #111; padding: 9px 14px; outline: none; box-shadow: none; }
+.captain-login-otp__field input:focus { outline: 2px solid #ffc400; outline-offset: 1px; }
+.captain-login-otp__field input[aria-invalid="true"] { border-color: #b91c1c; }
+.captain-login-otp__field input::placeholder { color: #9b978f; }
+.captain-login-otp__secure { display: flex; align-items: center; justify-content: center; gap: 5px; color: #5f574a; font-size: 12px; margin: 14px 0 0; text-align: center; }
+.captain-login-otp__secure svg { flex-shrink: 0; color: #9d7600; }
+.captain-login-otp .captain-auth__resend { margin-top: 13px; color: #765800; min-height: 40px; align-items: center; }
+.captain-login-otp .captain-auth__resend:disabled { color: #777; }
+.captain-login-otp .captain-auth__submit:disabled { opacity:.65; }
+@media(max-height:720px) {
+  .captain-login-otp .captain-auth__content { padding-top: 12px; }
+  .captain-login-otp__art { width: min(175px, 62%); margin-bottom: 12px; }
+  .captain-login-otp__address { margin-top: 16px; }
+  .captain-login-otp__field { margin-top: 15px; }
+  .captain-login-otp__secure { margin-top: 9px; }
+  .captain-login-otp .captain-auth__footer { padding-top: 10px; }
+  .captain-login-otp__field input { min-height: 53px; }
+  .captain-login-otp .captain-auth__resend { margin-top: 4px; }
+}

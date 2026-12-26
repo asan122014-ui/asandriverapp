@@ -1,7 +1,7 @@
 import { ArrowRight, Mail, Check } from "lucide-react";
 import "./CaptainEmailVerified.css";
 
-export default function CaptainEmailVerified({ email, onContinue }) {
+export default function CaptainEmailVerified({ email, onContinue, signIn = false }) {
   return (
     <main className="captain-auth captain-email-verified" aria-labelledby="captain-email-verified-title">
       <div className="captain-email-verified__inner">
@@ -12,8 +12,8 @@ export default function CaptainEmailVerified({ email, onContinue }) {
             <path d="m97 111 18 18 38-40" fill="none" stroke="#fff" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round"/>
             <path d="m174 35 7-21m7 29 19-19m-14 31 22-6" fill="none" stroke="#ffc000" strokeWidth="6" strokeLinecap="round"/>
           </svg>
-          <h1 id="captain-email-verified-title">Email Verified<br/>Successfully!</h1>
-          <p>Your email has been verified.</p>
+          <h1 id="captain-email-verified-title">{signIn ? "OTP Verified" : "Email Verified"}<br/>Successfully!</h1>
+          <p>{signIn ? "Your sign-in has been verified." : "Your email has been verified."}</p>
           <div className="captain-email-verified__address">
             <span className="captain-email-verified__mail"><Mail size={24} strokeWidth={1.9} aria-hidden="true" /></span>
             <span className="captain-email-verified__email">{email}</span>

@@ -289,7 +289,7 @@ function DriverLogin({ onBackToIntro }) {
     2: [!address.trim() || !Number.isFinite(latitude) || !Number.isFinite(longitude) ? "Select your home location on the map." : ""],
     3: [registrationErrors.licenseNumber, registrationErrors.vehicleNumber, registrationErrors.vehicleType, ...["licenseFront", "licenseBack", "rcFront", "rcBack", "insurance"].map((key) => uploadError(requiredUploads[key]) ? `${uploadLabels[key]}: ${uploadError(requiredUploads[key])}` : "")],
     4: [!selectedId ? "Select your identity document type." : "", ...["idFront", "idBack"].map((key) => uploadError(requiredUploads[key]) ? `${uploadLabels[key]}: ${uploadError(requiredUploads[key])}` : "")],
-    6: [uploadError(profilePhoto)],
+    6: [registrationErrors.email, uploadError(profilePhoto)],
     7: [!validOtp(registerOtp) ? "Enter the 6-digit verification code using numbers only." : ""],
   };
   const identityTypeRef = useRef("");
@@ -751,7 +751,7 @@ function DriverLogin({ onBackToIntro }) {
       } catch (
         error
       ) {
-        setRegistrationServerError(error?.response?.data?.message || "Unable to submit. Please try again.");
+        setRegistrationServerError(error?.response?.data?.code === "OTP_DELIVERY_FAILED" ? "We could not send a verification code. Check your email address in step 1 and try again." : error?.response?.data?.message || "Unable to submit. Please try again.");
         console.error(
           "SEND REGISTER OTP ERROR:",
           error?.response

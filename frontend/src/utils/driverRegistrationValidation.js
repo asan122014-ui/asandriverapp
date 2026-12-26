@@ -6,7 +6,9 @@ export function registrationErrors(values) {
   if (!name) errors.name = "Enter your full name.";
   else if (name.length < 2 || name.length > 100 || !/^[\p{L}\p{M}][\p{L}\p{M} '\u2019.-]*$/u.test(name)) errors.name = "Enter a name using letters and spaces, without numbers.";
   if (!/^[6-9]\d{9}$/.test(String(values.phone || ""))) errors.phone = "Enter a valid 10-digit Indian mobile number.";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(values.email || "").trim()) || String(values.email || "").length > 254) errors.email = "Enter a valid email address, such as captain@example.com.";
+  const email = String(values.email || "").trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) errors.email = "Enter a valid email address that you can access.";
+  else if (/(?:^|\.)(?:example\.(?:com|net|org)|example|invalid|test|localhost)$/i.test(email.split("@")[1])) errors.email = "Enter a real email address you can access. Example and test email domains cannot receive verification codes.";
   const license = normalizeCredential(values.licenseNumber);
   if (!/^(?=.*[A-Z])(?=.*\d)[A-Z0-9]{8,20}$/.test(license)) errors.licenseNumber = "Enter a license number with letters and numbers (8–20 characters).";
   const vehicle = normalizeCredential(values.vehicleNumber);

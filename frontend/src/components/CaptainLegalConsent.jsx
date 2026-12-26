@@ -1,0 +1,13 @@
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import CaptainTerms from "../pages/CaptainTerms";
+import PrivacyPolicy from "../pages/PrivacyPolicy";
+import "./CaptainLegalConsent.css";
+export default function CaptainLegalConsent({ accepted, onAccept, error, loading }) {
+  const [documentType,setDocumentType] = useState(""); const panel=useRef(null); const returnFocus=useRef(null);
+  const close = () => setDocumentType("");
+  const open=(event,type)=>{ if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return; event.preventDefault(); returnFocus.current=event.currentTarget; setDocumentType(type); };
+  useEffect(()=>{ if(!documentType)return; const previous = document.body.style.overflow; document.body.style.overflow="hidden"; panel.current?.querySelector("button")?.focus(); return ()=>{ document.body.style.overflow=previous; returnFocus.current?.focus(); }; },[documentType]);
+  const handleKey=(event)=>{if(event.key==="Escape"){event.preventDefault();close();return;}if(event.key!=="Tab")return;const items=[...panel.current.querySelectorAll("button:not(:disabled),a[href]")];if(!items.length)return;const first=items[0],last=items[items.length-1];if(event.shiftKey && document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}};
+  return <><div className="captain-legal__consent"><input id="captain-legal-check" type="checkbox" checked={accepted} disabled={accepted || loading} onChange={event=>onAccept(event.target.checked)} aria-label="I have read and agree to the Terms and Conditions and Privacy Policy"/><div className="captain-legal__copy"><label htmlFor="captain-legal-check">I have read and agree to the </label><a href="/terms-and-conditions" onClick={event=>open(event,"terms")}>Terms &amp; Conditions</a><span> and acknowledge the </span><a href="/privacy-policy" onClick={event=>open(event,"privacy")}>Privacy Policy</a><span>.</span></div></div>{error&&<p className="captain-auth__error" role="alert">{error}</p>}{documentType && createPortal(<div className="captain-legal__overlay"><div className="captain-legal__panel" ref={panel} role="dialog" aria-modal="true" aria-label={documentType==="terms"?"Terms and Conditions":"Privacy Policy"} onKeyDown={handleKey}>{documentType==="terms"?<CaptainTerms onClose={close}/>:<PrivacyPolicy onClose={close}/>}</div></div>,document.body)}</>;
+}

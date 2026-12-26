@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, IdCard, Mail, Phone, ShieldCheck, UserRound } from "lucide-react";
 import "./CaptainAuthFirstStep.css";
+import CaptainLegalConsent from "./CaptainLegalConsent";
 
 function AuthIllustration({ signup }) {
   return (
@@ -29,7 +30,7 @@ function AuthField({ icon: Icon, label, prefix, error, showError, ...inputProps 
 
 export default function CaptainAuthFirstStep({
   signup, loading, loginEmail, setLoginEmail, canSendOtp, onSendOtp, name, setName,
-  phone, setPhone, email, setEmail, errors, attempted, serverError, onContinue, onSwitch, onBack
+  phone, setPhone, email, setEmail, errors, attempted, serverError, onContinue, onSwitch, onBack, accepted, onAcceptAgreement, agreementError
 }) {
   return <main className={"captain-auth " + (signup ? "captain-auth--signup" : "captain-auth--signin")}>
     <div className="captain-auth__inner">
@@ -41,7 +42,7 @@ export default function CaptainAuthFirstStep({
           <div aria-label="Registration step 1 of 7" className="captain-auth__segments">{Array.from({length:7},(_,i)=><span key={i} className={i===0?"is-current":""}/>)}</div>
         </div>}
       </header>
-      <form className="captain-auth__form" noValidate onSubmit={(event) => { event.preventDefault(); if(!loading) signup ? onContinue() : canSendOtp && onSendOtp(); }}>
+      <form className="captain-auth__form" noValidate onSubmit={(event) => { event.preventDefault(); if(!loading && accepted) signup ? onContinue() : canSendOtp && onSendOtp(); }}>
         <section className="captain-auth__content">
           {!signup && <div className="captain-auth__email-art" aria-hidden="true">
           <svg viewBox="0 0 254 160" fill="none">
@@ -95,13 +96,15 @@ export default function CaptainAuthFirstStep({
               <AuthField key="phone" id="captain-signup-phone" icon={Phone} label="Contact number" prefix="+91" type="tel" inputMode="numeric" autoComplete="tel-national" placeholder="Enter contact number" value={phone} onChange={e=>setPhone(e.target.value.replace(/\D/g,"").slice(0,10))} error={errors.phone} showError={attempted} />
               <AuthField key="email" id="captain-signup-email" icon={Mail} label="Email address" type="email" autoComplete="email" placeholder="Enter email address" value={email} onChange={e=>setEmail(e.target.value)} error={errors.email} showError={attempted} maxLength={254} />
             </> : <AuthField key="signin-email" id="captain-signin-email" icon={Mail} label="Registered email address" type="email" autoComplete="email" placeholder="Enter email address" value={loginEmail} onChange={e=>setLoginEmail(e.target.value)} maxLength={254} />}
-            {!signup && <p className="captain-auth__secure"><ShieldCheck size={15} aria-hidden="true" />Secure sign-in with a one-time code.</p>}
+            {!signup && <p className="captain-auth__secure"><ShieldCheck size={15} aria-hidden="true" />Secure sign-in with a one-time code.</p>} 
+            {!signup && <CaptainLegalConsent accepted={accepted} onAccept={onAcceptAgreement} error={agreementError} loading={loading}/>}
             {signup && serverError && <p className="captain-auth__error" role="alert">{serverError}</p>}
           </div>
         </section>
         <footer className="captain-auth__footer">
           <p className="captain-auth__switch">{signup ? "Already have an account?" : "New to ASAN Captain?"} <button type="button" disabled={loading} onClick={onSwitch}>{signup ? "Sign in" : "Sign up"}</button></p>
-          <button className="captain-auth__submit" type="submit" disabled={loading || (!signup && !canSendOtp)}>{loading ? "Please wait…" : signup ? "Continue" : "Send OTP"}{signup && !loading && <ArrowRight size={23} strokeWidth={2.5} />}</button>
+          <button className="captain-auth__submit" type="submit" disabled={loading || !accepted || (!signup && !canSendOtp)}>{loading ? "Please wait…" : signup ? "Continue" : "Send OTP"}{signup && !loading && <ArrowRight size={23} strokeWidth={2.5} />}</button>
+          {signup && <CaptainLegalConsent accepted={accepted} onAccept={onAcceptAgreement} error={agreementError} loading={loading}/>}
         </footer>
       </form>
     </div>

@@ -27,6 +27,7 @@ import autoIcon from "../assets/auto.jpg";
 import axios from "../utils/axiosInstance";
 import MapPicker from "../components/MapPicker";
 import CaptainAuthFirstStep from "../components/CaptainAuthFirstStep";
+import { hasAcceptedCaptainAgreement, recordCaptainAgreement } from "../utils/captainLegalDocuments";
 import CaptainEmailVerified from "../components/CaptainEmailVerified";
 import CaptainLoginOtp from "../components/CaptainLoginOtp";
 import SignupCameraCapture from "../components/SignupCameraCapture";
@@ -54,6 +55,18 @@ function DriverLogin() {
   ] =
     useState(false);
 
+  const [accepted, setAccepted] = useState(() => hasAcceptedCaptainAgreement(localStorage));
+  const [agreementError, setAgreementError] = useState("");
+  const acceptAgreement = (checked) => {
+    if (!checked || accepted) return;
+    if (recordCaptainAgreement(localStorage, checked)) { setAccepted(true); setAgreementError(""); }
+    else setAgreementError("Could not save your agreement. Please try again.");
+  };
+  const requireAgreement = () => {
+    if (hasAcceptedCaptainAgreement(localStorage)) return true;
+    setAccepted(false); setAgreementError("Please read and accept the Terms & Conditions and Privacy Policy.");
+    toast.error("Please accept the Terms & Conditions and Privacy Policy to continue."); return false;
+  };
   const location = useLocation();
   const signupFlow = useRef(null);
   if (!signupFlow.current) signupFlow.current = globalThis.crypto?.randomUUID?.() || Math.random().toString(36).slice(2);
@@ -324,6 +337,7 @@ function DriverLogin() {
     if (identityUploadAllowed(expectedType) && identityTypeRef.current === expectedType) setter(file);
   };
   const continueSignup = (step) => {
+    if (!requireAgreement()) return;
     setAttemptedStep(step);
     setRegistrationServerError("");
     if (!(stepErrors[step] || []).some(Boolean)) setSignupStep(step + 1);
@@ -515,6 +529,7 @@ function DriverLogin() {
 
   const handleSendLoginOtp =
     async () => {
+      if (!requireAgreement()) return;
       setLoginOtpError("");
       const normalizedEmail =
         loginEmail
@@ -606,6 +621,7 @@ function DriverLogin() {
 
   const handleVerifyLoginOtp =
     async () => {
+      if (!requireAgreement()) return;
       setLoginOtpError("");
       if (
         !isValidOtp(
@@ -698,6 +714,7 @@ function DriverLogin() {
 
   const handleSendRegisterOtp =
     async () => {
+      if (!requireAgreement()) return;
       setAttemptedStep(6);
       setRegistrationServerError("");
       if ((stepErrors[6] || []).some(Boolean)) return;
@@ -789,6 +806,7 @@ function DriverLogin() {
 
   const handleCompleteRegistration =
     async () => {
+      if (!requireAgreement()) return;
       setAttemptedStep(7);
       setRegistrationServerError("");
       if ((stepErrors[7] || []).some(Boolean)) return;
@@ -1083,6 +1101,7 @@ function DriverLogin() {
     const signup = activeTab === "signup";
     return <CaptainAuthFirstStep
       signup={signup} loading={loading} loginEmail={loginEmail} setLoginEmail={setLoginEmail}
+      accepted={accepted} onAcceptAgreement={acceptAgreement} agreementError={agreementError}
       canSendOtp={isValidEmail(loginEmail)} onSendOtp={handleSendLoginOtp}
       name={name} setName={setName} phone={phone} setPhone={setPhone} email={email} setEmail={setEmail}
       errors={registrationErrors} attempted={attemptedStep === 1} serverError={registrationServerError}

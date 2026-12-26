@@ -1,0 +1,8 @@
+import { ArrowLeft, FileText } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { captainTerms } from "../utils/captainLegalDocuments";
+import "./CaptainAccountPages.css";
+export default function CaptainTerms({ onClose }) {
+  const navigate = useNavigate();
+  return <div className="captain-account captain-account__page"><div className="captain-account__shell captain-account__privacy"><header className="captain-account__edit-header"><div className="captain-account__back-row"><button type="button" aria-label="Go back" onClick={onClose || (() => navigate(-1))} className="captain-account__back-button"><ArrowLeft size={19}/></button></div><div className="captain-account__edit-heading"><p className="flex items-center gap-2 text-[11px] font-extrabold tracking-[0.11em] text-[#655322]"><FileText size={13}/> CAPTAIN AGREEMENT</p><h1 className="mt-2">Terms &amp; Conditions</h1><p className="mt-1.5 text-[14px] leading-[1.6] text-[#534C40]">Please read these responsibilities before using your Captain account.</p></div></header><main className="captain-account__body captain-account__privacy-body"><div className="space-y-3">{captainTerms.map(([title,body]) => <section key={title} className="captain-account__card p-4"><h2 className="text-[15px] font-extrabold text-black">{title}</h2><p className="mt-2 text-[13px] leading-[1.65] text-[#534C40]">{body}</p></section>)}</div></main></div></div>;
+}

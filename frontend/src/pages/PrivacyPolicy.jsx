@@ -22,7 +22,7 @@ import {
    PRIVACY POLICY
 ========================================================= */
 
-function PrivacyPolicy() {
+function PrivacyPolicy({ onClose } = {}) {
   const navigate =
     useNavigate();
 
@@ -174,9 +174,7 @@ function PrivacyPolicy() {
           <div className="captain-account__back-row">
             <button
               type="button"
-              onClick={() =>
-                navigate(-1)
-              }
+              onClick={onClose || (() => navigate(-1))}
               className="captain-account__back-button" aria-label="Go back"
             >
               <ArrowLeft

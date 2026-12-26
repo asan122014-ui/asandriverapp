@@ -1,0 +1,11 @@
+.captain-legal__consent { display:grid; grid-template-columns:24px minmax(0,1fr); align-items:start; gap:8px; margin-top:2px; padding:0 2px; font-size:12px; line-height:1.55; color:#333; }
+.captain-legal__consent input[type=checkbox] { appearance:auto; width:19px; height:19px; min-height:19px !important; margin:2px 0 0 0; accent-color:#ffd400; cursor:pointer; }
+.captain-legal__consent input:disabled { opacity:.75; cursor:default; }
+.captain-legal__copy a { color:#171717; text-decoration:underline; font-weight:800; }
+.captain-legal__copy label { cursor:pointer; }
+.captain-legal__overlay { position:fixed; inset:0; z-index:2147482999; background:#17171755; display:flex; justify-content:center; align-items:center; }
+.captain-legal__panel { width:min(100%,640px); height:var(--asan-layout-height,100dvh); overflow:auto; overscroll-behavior:contain; background:white; font-family:"ASAN Onboarding Manrope","Segoe UI",sans-serif; }
+.captain-legal__panel .captain-account__page { min-height:100%; }
+.captain-auth__footer .captain-auth__submit:disabled { opacity:.65; }
+@media(max-height:630px) { .captain-legal__consent { font-size:11px; } }
+.captain-auth--signin .captain-auth__fields .captain-legal__consent { margin-top: 12px; }

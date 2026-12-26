@@ -53,6 +53,7 @@ import TripDetails from "./pages/TripDetails";
 import ActiveTripScreen from "./pages/ActiveTripScreen";
 import TripSuccess from "./pages/TripSuccess";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import CaptainTerms from "./pages/CaptainTerms";
 import HelpSupport from "./pages/HelpSupport";
 import Notifications from "./pages/Notifications";
 import VerificationPending from "./pages/VerificationPending";
@@ -975,6 +976,8 @@ function App() {
             <PrivacyPolicy />
           }
         />
+
+        <Route path="/terms-and-conditions" element={<CaptainTerms />} />
 
         {/* =================================================
             HELP & SUPPORT

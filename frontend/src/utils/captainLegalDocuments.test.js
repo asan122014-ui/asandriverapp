@@ -1,0 +1,7 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { agreementKey, termsVersion, privacyVersion, hasAcceptedCaptainAgreement, recordCaptainAgreement } from "./captainLegalDocuments.js";
+function local(){const values=new Map();return {getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)};}
+test("fresh installation blocks continuation until affirmative acceptance",()=>{const s=local();assert.equal(hasAcceptedCaptainAgreement(s),false);assert.equal(recordCaptainAgreement(s,false),false);assert.equal(recordCaptainAgreement(s,true),true);assert.equal(hasAcceptedCaptainAgreement(s),true);});
+test("acceptance persists independently of session and requires current document versions",()=>{const s=local();recordCaptainAgreement(s,true);s.setItem("accessToken","fixture");s.removeItem("accessToken");assert.equal(hasAcceptedCaptainAgreement(s),true);s.setItem(agreementKey,JSON.stringify({termsVersion:"older",privacyVersion,acceptedAt:new Date().toISOString()}));assert.equal(hasAcceptedCaptainAgreement(s),false);s.setItem(agreementKey,JSON.stringify({termsVersion,privacyVersion,acceptedAt:"invalid"}));assert.equal(hasAcceptedCaptainAgreement(s),false);assert.equal(hasAcceptedCaptainAgreement(local()),false);});
+test("storage failure does not silently accept legal documents",()=>{const s={getItem:()=>{throw Error("blocked")},setItem:()=>{throw Error("blocked")}};assert.equal(recordCaptainAgreement(s,true),false);assert.equal(hasAcceptedCaptainAgreement(s),false);});

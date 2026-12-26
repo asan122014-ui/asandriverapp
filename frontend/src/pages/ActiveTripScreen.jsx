@@ -34,6 +34,7 @@ import {
 } from "../api/trip";
 
 import CameraCapture from "../components/CameraCapture";
+import { useCaptainDialogs } from "../components/CaptainDialogs";
 
 import {
   Geolocation,
@@ -383,8 +384,8 @@ function ActiveTripScreen({
   googleMapsLoaded = false,
   googleMapsError = null,
 }) {
-  const navigate =
-    useNavigate();
+  const navigate = useNavigate();
+  const { showNotice, confirmNotice } = useCaptainDialogs();
 
   /* =======================================================
      GOOGLE MAPS
@@ -1521,7 +1522,7 @@ function ActiveTripScreen({
         }
 
         const existingPermission = await Geolocation.checkPermissions();
-        if (existingPermission.location !== "granted" && existingPermission.coarseLocation !== "granted" && !window.confirm("ASAN Captain uses your location to share live ride progress with parents during trip tracking, including while the app is in the background. Location is not needed to browse the rest of the app. Continue to allow location?")) return false;
+        if (existingPermission.location !== "granted" && existingPermission.coarseLocation !== "granted" && !(await confirmNotice("Allow trip location?", "ASAN Captain uses your location to share live ride progress with parents during trip tracking, including while the app is in the background. Location is not needed to browse the rest of the app. Continue to allow location?"))) return false;
         const permission = await Geolocation.requestPermissions();
 
         const granted =
@@ -1535,9 +1536,7 @@ function ActiveTripScreen({
           return true;
         }
 
-        alert(
-          "Please enable location permission to track your trip."
-        );
+        showNotice("Location permission needed", "Enable location permission to track your trip.");
 
         return false;
       } catch (error) {
@@ -2849,12 +2848,10 @@ function ActiveTripScreen({
             return;
           }
 
-          alert(
-            error.response
+          showNotice("Unable to end trip", error.response
               ?.data
               ?.message ||
-              "Failed to end trip."
-          );
+              "Failed to end trip.");
         } finally {
           setEndingTrip(
             false
@@ -2891,14 +2888,12 @@ function ActiveTripScreen({
         !allStudentsCompleted &&
         !allAbsent
       ) {
-        alert(
-          `${actualRemaining} student${
+        showNotice("Students still remaining", `${actualRemaining} student${
             actualRemaining ===
             1
               ? ""
               : "s"
-          } still need to be completed before ending the trip.`
-        );
+          } still need to be completed before ending the trip.`);
 
         return;
       }
@@ -3585,12 +3580,10 @@ function ActiveTripScreen({
           error
         );
 
-        alert(
-          error.response
+        showNotice("Photo upload failed", error.response
             ?.data
             ?.message ||
-            "Failed to upload verification photo"
-        );
+            "Failed to upload verification photo");
       } finally {
         setIsUploading(
           false
@@ -3758,12 +3751,10 @@ function ActiveTripScreen({
           error
         );
 
-        alert(
-          error.response
+        showNotice("Unable to confirm pickup", error.response
             ?.data
             ?.message ||
-            "Failed to pickup student"
-        );
+            "Failed to pickup student");
       }
     };
 
@@ -3828,12 +3819,10 @@ function ActiveTripScreen({
             error
           );
 
-          alert(
-            error.response
+          showNotice("Unable to confirm drop-off", error.response
               ?.data
               ?.message ||
-            "Failed to drop student"
-          );
+            "Failed to drop student");
         } finally {
           setProcessingTripId(
             null
@@ -3890,12 +3879,10 @@ function ActiveTripScreen({
           error
         );
 
-        alert(
-          error.response
+        showNotice("Unable to mark absent", error.response
             ?.data
             ?.message ||
-            "Failed to mark student absent"
-        );
+            "Failed to mark student absent");
       }
     };
 

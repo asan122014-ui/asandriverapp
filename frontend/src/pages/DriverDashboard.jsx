@@ -37,6 +37,7 @@ import {
 
 import ActiveTripScreen from "./ActiveTripScreen";
 import "./CaptainDashboard.css";
+import { useCaptainDialogs } from "../components/CaptainDialogs";
 
 /* =========================================================
    SOCKET SERVER
@@ -51,6 +52,7 @@ const SOCKET_URL =
 
 function DriverDashboard() {
   const navigate = useNavigate();
+  const { showNotice } = useCaptainDialogs();
 
   /* =======================================================
      STATES
@@ -1204,9 +1206,7 @@ function DriverDashboard() {
           !navigator.mediaDevices
             ?.getUserMedia
         ) {
-          alert(
-            "Camera is not supported on this device."
-          );
+          showNotice("Camera unavailable", "This device does not support camera access.");
 
           return;
         }
@@ -1242,9 +1242,7 @@ function DriverDashboard() {
           cameras.length ===
           0
         ) {
-          alert(
-            "No camera found."
-          );
+          showNotice("Camera unavailable", "No camera was found. Connect or enable a camera and try again.");
 
           return;
         }
@@ -1274,9 +1272,7 @@ function DriverDashboard() {
           error
         );
 
-        alert(
-          "Unable to access camera."
-        );
+        showNotice("Camera access needed", "Allow camera access in your device settings and try again.");
       }
     };
 
@@ -1363,9 +1359,7 @@ function DriverDashboard() {
           error
         );
 
-        alert(
-          "Unable to start camera."
-        );
+        showNotice("Camera unavailable", "The camera could not start. Please try again.");
       }
     };
 
@@ -1428,9 +1422,7 @@ function DriverDashboard() {
         if (
           !driver?.driverId
         ) {
-          alert(
-            "Driver not found. Please login again."
-          );
+          showNotice("Sign in again", "Your driver session could not be found. Please sign in again.");
 
           return;
         }
@@ -1445,9 +1437,7 @@ function DriverDashboard() {
             "morning" &&
           currentHour >= 12
         ) {
-          alert(
-            "Morning duty has expired."
-          );
+          showNotice("Morning duty ended", "Morning duty is available before 12:00 PM.");
 
           return;
         }
@@ -1461,9 +1451,7 @@ function DriverDashboard() {
             "afternoon" &&
           currentHour < 12
         ) {
-          alert(
-            "Afternoon duty is not yet active."
-          );
+          showNotice("Afternoon duty not available", "Afternoon duty starts at 12:00 PM.");
 
           return;
         }
@@ -1478,9 +1466,7 @@ function DriverDashboard() {
             "afternoon" &&
           currentHour >= 18
         ) {
-          alert(
-            "Afternoon duty has expired."
-          );
+          showNotice("Afternoon duty ended", "Afternoon duty is available until 6:00 PM.");
 
           return;
         }
@@ -1502,9 +1488,7 @@ function DriverDashboard() {
         if (
           !active
         ) {
-          alert(
-            "Trip started but active trip could not be loaded."
-          );
+          showNotice("Trip status unavailable", "Your trip started, but its details could not be loaded. Check the dashboard before trying again.");
 
           return;
         }
@@ -1529,11 +1513,9 @@ function DriverDashboard() {
             error
         );
 
-        alert(
-          error?.response?.data
+        showNotice("Unable to start trip", error?.response?.data
             ?.message ||
-            "Trip start failed."
-        );
+            "Trip start failed.");
       }
     };
 
@@ -1998,9 +1980,7 @@ function DriverDashboard() {
                           currentHour >=
                           12
                         ) {
-                          alert(
-                            "Morning duty has expired."
-                          );
+                          showNotice("Morning duty ended", "Morning duty is available before 12:00 PM.");
 
                           return;
                         }
@@ -2050,9 +2030,7 @@ function DriverDashboard() {
                           currentHour <
                           12
                         ) {
-                          alert(
-                            "Afternoon duty is not yet active."
-                          );
+                          showNotice("Afternoon duty not available", "Afternoon duty starts at 12:00 PM.");
 
                           return;
                         }
@@ -2061,9 +2039,7 @@ function DriverDashboard() {
                           currentHour >=
                           18
                         ) {
-                          alert(
-                            "Afternoon duty has expired."
-                          );
+                          showNotice("Afternoon duty ended", "Afternoon duty is available until 6:00 PM.");
 
                           return;
                         }

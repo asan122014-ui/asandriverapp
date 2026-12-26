@@ -18,7 +18,9 @@ import {
   CheckCircle2,
   AlertTriangle,
   Info,
+  RefreshCw,
 } from "lucide-react";
+import "./CaptainNotifications.css";
 
 /* =========================================================
    SOCKET SERVER
@@ -927,288 +929,90 @@ function Notifications() {
   ======================================================= */
 
   return (
-    <div className="min-h-screen bg-[#FFF9EE] flex justify-center">
-      <div className="relative min-h-screen w-full max-w-[475px] overflow-hidden bg-[#FFF9EE]">
-
-        {/* =================================================
-            BACKGROUND
-        ================================================= */}
-
-        <div className="pointer-events-none absolute -right-[130px] -top-[150px] h-[330px] w-[330px] rounded-full bg-[#FFEDB9]/75" />
-
-        <div className="pointer-events-none absolute -left-[190px] top-[430px] h-[300px] w-[300px] rounded-full bg-[#FFF2D1]/45" />
-
-        {/* =================================================
-            HEADER
-        ================================================= */}
-
-        <header className="relative z-10 px-5 pt-5">
-
-          {/* BACK BUTTON */}
-
-          <div className="flex justify-end">
-            <button
-              type="button"
-              onClick={() =>
-                navigate(-1)
-              }
-              className="flex h-10 w-10 items-center justify-center rounded-[14px] border border-[#EEE1CB] bg-[#FFFDF8]"
-            >
-              <ArrowLeft
-                size={18}
-                className="text-black"
-              />
+    <div className="captain-notifications">
+      <div className="captain-notifications__shell">
+        <header className="captain-notifications__header">
+          <div className="captain-notifications__top">
+            <button type="button" onClick={() => navigate(-1)} className="captain-notifications__icon-button" aria-label="Go back">
+              <ArrowLeft size={21} strokeWidth={2.1} aria-hidden="true" />
+            </button>
+            <h1>Notifications</h1>
+            <button type="button" onClick={handleRetry} disabled={loading} className="captain-notifications__icon-button" aria-label="Refresh notifications">
+              <RefreshCw size={19} strokeWidth={2} aria-hidden="true" />
             </button>
           </div>
-
-          {/* HEADER TEXT */}
-
-          <div className="-mt-7">
-            <div className="flex items-center gap-2">
-              <Bell
-                size={13}
-                className="text-[#B87700]"
-              />
-
-              <p className="text-[8px] font-black tracking-[0.16em] text-[#B87700]">
-                DRIVER ALERTS
-              </p>
-            </div>
-
-            <h1 className="mt-2 text-[24px] leading-tight font-black text-black">
-              Notifications
-            </h1>
-
-            <p className="mt-1.5 max-w-[310px] text-[9px] leading-[1.6] text-[#8C8276]">
-              Stay updated with duty alerts, trip changes and important driver information.
-            </p>
-          </div>
+          <p className="captain-notifications__intro">Stay updated with duty alerts, trip changes and important driver information.</p>
         </header>
 
-        {/* =================================================
-            CONTENT
-        ================================================= */}
-
-        <main className="relative z-10 mt-6 px-4 pb-8">
-
-          {/* =================================================
-              STATUS
-          ================================================= */}
-
-          {!loading &&
-            !error && (
-              <section className="flex items-center justify-between rounded-[18px] border border-[#EEE3D1] bg-white px-4 py-3.5">
-                <div>
-                  <p className="text-[8px] font-black tracking-[0.13em] text-[#A0968A]">
-                    NOTIFICATION STATUS
-                  </p>
-
-                  <p className="mt-1 text-[12px] font-black text-black">
-                    You're all caught up
-                  </p>
-
-                  <p className="mt-0.5 text-[7px] text-[#948A7E]">
-                    All notifications have been viewed
-                  </p>
-                </div>
-
-                <div className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-[#EDF6EB]">
-                  <CheckCircle2
-                    size={17}
-                    className="text-[#4E854A]"
-                  />
-                </div>
-              </section>
-            )}
-
-          {/* =================================================
-              RECENT ACTIVITY
-          ================================================= */}
-
-          <div className="mb-3 mt-6 px-1">
-            <p className="text-[8px] font-black tracking-[0.15em] text-[#B87700]">
-              RECENT ACTIVITY
-            </p>
-
-            <h2 className="mt-1.5 text-[18px] font-black text-black">
-              Your Alerts
-            </h2>
-
-            {!loading &&
-              !error &&
-              notifications.length >
-                0 && (
-                <p className="mt-1 text-[8px] text-[#948A7E]">
-                  Alerts remain visible for up to 4 days.
-                </p>
-              )}
-          </div>
-
-          {/* =================================================
-              LOADING
-          ================================================= */}
-
-          {loading && (
-            <div className="flex flex-col items-center justify-center py-20">
-              <div className="h-9 w-9 rounded-full border-[3px] border-[#FFB000] border-t-transparent animate-spin" />
-
-              <p className="mt-4 text-[9px] font-medium text-[#8C8276]">
-                Loading alerts...
-              </p>
-            </div>
+        <main className="captain-notifications__main" aria-busy={loading}>
+          {!loading && !error && (
+            <section className="captain-notifications__card captain-notifications__status" aria-label="Notification status">
+              <span className="captain-notifications__status-icon"><CheckCircle2 size={21} strokeWidth={2} aria-hidden="true" /></span>
+              <div>
+                <h2>You're all caught up</h2>
+                <p>All notifications have been viewed</p>
+              </div>
+            </section>
           )}
 
-          {/* =================================================
-              ERROR
-          ================================================= */}
+          <section className="captain-notifications__activity" aria-labelledby="captain-alerts-heading">
+            <div className="captain-notifications__section-heading">
+              <h2 id="captain-alerts-heading">Your Alerts</h2>
+              {!loading && !error && notifications.length > 0 && (
+                <p>Alerts remain visible for up to 4 days.</p>
+              )}
+            </div>
 
-          {!loading &&
-            error && (
-              <div className="rounded-[18px] border border-[#F0D1CC] bg-white p-5 text-center">
-                <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-[14px] bg-[#FBE7E4]">
-                  <AlertTriangle
-                    size={20}
-                    className="text-[#C85E55]"
-                  />
-                </div>
-
-                <p className="mt-3 text-[11px] font-black text-[#A64D45]">
-                  Unable to load notifications
-                </p>
-
-                <p className="mt-1 text-[8px] leading-4 text-[#9A756F]">
-                  {error}
-                </p>
-
-                <button
-                  type="button"
-                  onClick={
-                    handleRetry
-                  }
-                  className="mt-4 h-10 rounded-[13px] bg-[#FFB000] px-5 text-[8px] font-black text-black"
-                >
-                  TRY AGAIN
-                </button>
+            {loading && (
+              <div className="captain-notifications__state" role="status">
+                <span className="captain-notifications__spinner" aria-hidden="true" />
+                <p>Loading alerts...</p>
               </div>
             )}
 
-          {/* =================================================
-              EMPTY
-          ================================================= */}
-
-          {!loading &&
-            !error &&
-            notifications.length ===
-              0 && (
-              <div className="rounded-[22px] border border-[#EEE3D1] bg-white px-5 py-14 text-center">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-[18px] bg-[#FFF0C5]">
-                  <Bell
-                    size={23}
-                    className="text-[#A97000]"
-                  />
-                </div>
-
-                <h2 className="mt-4 text-[15px] font-black text-black">
-                  No Notifications
-                </h2>
-
-                <p className="mx-auto mt-2 max-w-[250px] text-[8px] leading-[1.7] text-[#94897C]">
-                  New trip assignments, safety alerts and driver updates will appear here.
-                </p>
+            {!loading && error && (
+              <div className="captain-notifications__card captain-notifications__state" role="alert">
+                <span className="captain-notifications__state-icon captain-notifications__state-icon--urgent">
+                  <AlertTriangle size={23} strokeWidth={2} aria-hidden="true" />
+                </span>
+                <h3>Unable to load notifications</h3>
+                <p>{error}</p>
+                <button type="button" onClick={handleRetry} className="captain-notifications__retry">Try again</button>
               </div>
             )}
 
-          {/* =================================================
-              NOTIFICATION LIST
-          ================================================= */}
+            {!loading && !error && notifications.length === 0 && (
+              <div className="captain-notifications__card captain-notifications__state">
+                <span className="captain-notifications__state-icon"><Bell size={25} strokeWidth={1.9} aria-hidden="true" /></span>
+                <h3>No Notifications</h3>
+                <p>New trip assignments, safety alerts and driver updates will appear here.</p>
+              </div>
+            )}
 
-          {!loading &&
-            !error &&
-            notifications.length >
-              0 && (
-              <div className="space-y-2.5">
-                {notifications.map(
-                  (
-                    notification
-                  ) => {
-                    const priority =
-                      getPriorityStyle(
-                        notification.priority
-                      );
-
-                    const Icon =
-                      priority.Icon;
-
-                    return (
-                      <div
-                        key={
-                          notification._id
-                        }
-                        className="w-full rounded-[18px] border border-[#EEE3D1] bg-white p-4"
-                      >
-                        <div className="flex items-start gap-3">
-
-                          {/* ICON */}
-
-                          <div
-                            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] ${priority.iconBg}`}
-                          >
-                            <Icon
-                              size={17}
-                              className={
-                                priority.iconColor
-                              }
-                            />
-                          </div>
-
-                          {/* CONTENT */}
-
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-start justify-between gap-3">
-                              <div className="min-w-0">
-
-                                {/* PRIORITY */}
-
-                                <span
-                                  className={`inline-flex rounded-full px-2 py-0.5 text-[6px] font-black ${priority.labelStyle}`}
-                                >
-                                  {
-                                    priority.label
-                                  }
-                                </span>
-
-                                {/* TITLE */}
-
-                                <h3 className="mt-2 text-[11px] font-black leading-4 text-black">
-                                  {notification.title ||
-                                    "Driver Notification"}
-                                </h3>
-                              </div>
-
-                              {/* TIME */}
-
-                              <span className="shrink-0 text-[7px] font-medium text-[#A59A8D]">
-                                {formatTime(
-                                  notification.createdAt
-                                )}
-                              </span>
-                            </div>
-
-                            {/* MESSAGE */}
-
-                            <p className="mt-2 text-[9px] leading-[1.65] text-[#776E64]">
-                              {
-                                notification.message
-                              }
-                            </p>
-                          </div>
+            {!loading && !error && notifications.length > 0 && (
+              <ul className="captain-notifications__list">
+                {notifications.map((notification) => {
+                  const priority = getPriorityStyle(notification.priority);
+                  const Icon = priority.Icon;
+                  return (
+                    <li key={notification._id} className="captain-notifications__card captain-notifications__alert" data-priority={priority.label.toLowerCase()}>
+                      <span className="captain-notifications__alert-icon">
+                        <Icon size={21} strokeWidth={1.9} aria-hidden="true" />
+                      </span>
+                      <div className="captain-notifications__alert-content">
+                        <div className="captain-notifications__alert-meta">
+                          <span className="captain-notifications__pill">{priority.label}</span>
+                          <span className="captain-notifications__time">{formatTime(notification.createdAt)}</span>
                         </div>
+                        <h3>{notification.title || "Driver Notification"}</h3>
+                        <p>{notification.message}</p>
                       </div>
-                    );
-                  }
-                )}
-              </div>
+                    </li>
+                  );
+                })}
+              </ul>
             )}
+          </section>
         </main>
       </div>
     </div>
@@ -1216,3 +1020,4 @@ function Notifications() {
 }
 
 export default Notifications;
+

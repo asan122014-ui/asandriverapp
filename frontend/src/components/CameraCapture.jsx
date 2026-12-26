@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import { useCaptainDialogs } from "./CaptainDialogs";
 
 function CameraCapture({ onCapture, onCancel }) {
+  const { showNotice } = useCaptainDialogs();
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
   const streamRef = useRef(null);
@@ -26,7 +28,7 @@ function CameraCapture({ onCapture, onCancel }) {
 
   const startCamera = async () => {
     if (!navigator.mediaDevices?.getUserMedia) {
-      alert("Camera is not supported on this device.");
+      await showNotice("Camera unavailable", "This device does not support camera access.");
       onCancel();
       return;
     }
@@ -50,7 +52,7 @@ function CameraCapture({ onCapture, onCancel }) {
           await videoRef.current.play();
         } catch (err) {
           console.error(err);
-          alert("Failed to start camera.");
+          stopCamera(); await showNotice("Camera unavailable", "The camera could not start. Please try again.");
           stopCamera();
           onCancel();
         }
@@ -58,7 +60,7 @@ function CameraCapture({ onCapture, onCancel }) {
     } catch (err) {
       console.error(err);
       stopCamera();
-      alert("Unable to access camera.");
+      await showNotice("Camera access needed", "Allow camera access in your device settings and try again.");
       onCancel();
     }
   };
@@ -84,12 +86,12 @@ function CameraCapture({ onCapture, onCancel }) {
     const canvas = canvasRef.current;
 
     if (!video || !canvas) {
-      alert("Camera is not ready.");
+      showNotice("Camera not ready", "Please wait for the camera to open.");
       return;
     }
 
     if (!cameraReady || video.readyState < 2) {
-      alert("Camera is still loading.");
+      showNotice("Camera is loading", "Please wait a moment before taking the photo.");
       return;
     }
 
@@ -102,7 +104,7 @@ function CameraCapture({ onCapture, onCancel }) {
     canvas.toBlob(
       (blob) => {
         if (!blob) {
-          alert("Failed to capture photo.");
+          showNotice("Photo capture failed", "Please try taking the photo again.");
           return;
         }
 
@@ -133,7 +135,7 @@ function CameraCapture({ onCapture, onCancel }) {
       setPreviewUrl("");
     } catch (err) {
       console.error(err);
-      alert("Failed to upload photo.");
+      await showNotice("Photo upload failed", "The photo could not be uploaded. Please try again.");
 
       URL.revokeObjectURL(previewUrl);
       setPreviewBlob(null);

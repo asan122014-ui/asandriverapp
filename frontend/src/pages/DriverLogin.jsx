@@ -14,7 +14,7 @@ import {
 
 import {
   ArrowLeft,
-  ArrowRight, MapPin, CarFront, IdCard, ClipboardCheck, Camera as CameraIcon, MailCheck, Upload,
+  ArrowRight, MapPin, IdCard, ClipboardCheck, Camera as CameraIcon, MailCheck, Upload,
   CheckCircle2,
   Mail,
   RefreshCw,
@@ -142,12 +142,6 @@ function DriverLogin({ onBackToIntro }) {
   const [
     vehicleType,
     setVehicleType,
-  ] =
-    useState("");
-
-  const [
-    vehicleModel,
-    setVehicleModel,
   ] =
     useState("");
 
@@ -280,19 +274,19 @@ function DriverLogin({ onBackToIntro }) {
 
   const [attemptedStep, setAttemptedStep] = useState(0);
   const [registrationServerError, setRegistrationServerError] = useState("");
-  const registrationErrors = getRegistrationErrors({ name, phone, email, licenseNumber, vehicleNumber, vehicleType, vehicleModel });
+  const registrationErrors = getRegistrationErrors({ name, phone, email, licenseNumber, vehicleNumber, vehicleType });
   const isValidName = () => !registrationErrors.name;
   const isValidPhone = () => !registrationErrors.phone;
   const isValidOtp = validOtp;
   const isValidLicenseNumber = () => !registrationErrors.licenseNumber;
   const isValidVehicleNumber = () => !registrationErrors.vehicleNumber;
-  const isValidVehicleType = () => !registrationErrors.vehicleType && !registrationErrors.vehicleModel;
+  const isValidVehicleType = () => !registrationErrors.vehicleType;
   const uploadLabels = {"licenseFront": "License front", "licenseBack": "License back", "rcFront": "RC front", "rcBack": "RC back", "insurance": "Insurance certificate", "idFront": "Identity document front", "idBack": "Identity document back"};
   const requiredUploads = { licenseFront, licenseBack, rcFront, rcBack, insurance: insuranceFile, idFront, idBack, profilePhoto };
   const stepErrors = {
     1: [registrationErrors.name, registrationErrors.phone, registrationErrors.email],
     2: [!address.trim() || !Number.isFinite(latitude) || !Number.isFinite(longitude) ? "Select your home location on the map." : ""],
-    3: [registrationErrors.licenseNumber, registrationErrors.vehicleNumber, registrationErrors.vehicleType, registrationErrors.vehicleModel, ...["licenseFront", "licenseBack", "rcFront", "rcBack", "insurance"].map((key) => uploadError(requiredUploads[key]) ? `${uploadLabels[key]}: ${uploadError(requiredUploads[key])}` : "")],
+    3: [registrationErrors.licenseNumber, registrationErrors.vehicleNumber, registrationErrors.vehicleType, ...["licenseFront", "licenseBack", "rcFront", "rcBack", "insurance"].map((key) => uploadError(requiredUploads[key]) ? `${uploadLabels[key]}: ${uploadError(requiredUploads[key])}` : "")],
     4: [!selectedId ? "Select your identity document type." : "", ...["idFront", "idBack"].map((key) => uploadError(requiredUploads[key]) ? `${uploadLabels[key]}: ${uploadError(requiredUploads[key])}` : "")],
     6: [uploadError(profilePhoto)],
     7: [!validOtp(registerOtp) ? "Enter the 6-digit verification code using numbers only." : ""],
@@ -862,7 +856,7 @@ function DriverLogin({ onBackToIntro }) {
 
         formData.append(
           "vehicleModel",
-          vehicleModel.trim()
+          ""
         );
 
         formData.append(
@@ -1236,19 +1230,7 @@ function DriverLogin({ onBackToIntro }) {
                         </select>
                       </FieldLabel>
 
-                      <FieldLabel label="VEHICLE MODEL" error={registrationErrors.vehicleModel} showError={attemptedStep === 3}>
-                        <input
-                          type="text"
-                          placeholder="Optional"
-                          value={vehicleModel}
-                          onChange={(e) =>
-                            setVehicleModel(
-                              e.target.value
-                            )
-                          }
-                          className={inputClass}
-                        />
-                      </FieldLabel>
+
 
                       <div className="mt-4">
                         <UploadField showMissing={attemptedStep === signupStep}
@@ -1872,14 +1854,14 @@ function DriverLogin({ onBackToIntro }) {
 ========================================================= */
 
 function StepFrame({ eyebrow, title, description, children }) {
-  const icons = { "HOME BASE": MapPin, "VEHICLE & LICENSE": CarFront, "IDENTITY": IdCard,
+  const icons = { "HOME BASE": MapPin, "IDENTITY": IdCard,
     "REVIEW": ClipboardCheck, "PROFILE PHOTO": CameraIcon, "EMAIL VERIFICATION": MailCheck };
   const Icon = icons[eyebrow] || CheckCircle2;
   return <section className="captain-auth__step-frame">
     <div className="captain-auth__stage-copy">
       <h2>{title}</h2>
       <p>{description}</p>
-      <div aria-hidden="true" className="captain-auth__stage-art"><Icon /></div>
+      {eyebrow !== "VEHICLE & LICENSE" && <div aria-hidden="true" className="captain-auth__stage-art"><Icon /></div>}
     </div>
     <div className="captain-auth__stage-fields">{children}</div>
   </section>;

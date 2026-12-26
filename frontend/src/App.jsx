@@ -102,7 +102,11 @@ function App() {
     onboardingBusy.current = true;
     try {
       let alreadyCompleted = false;
-      try { alreadyCompleted = localStorage.getItem("asan_driver_onboarding_completed") === "true"; } catch { /* Storage unavailable. */ }
+      try {
+        alreadyCompleted = localStorage.getItem("asan_driver_onboarding_completed") === "true";
+        // Get Started is a one-time choice, even if the app is closed during a system permission prompt.
+        localStorage.setItem("asan_driver_onboarding_completed", "true");
+      } catch { /* Storage unavailable; retry saving when permission prompts finish. */ }
       if (Capacitor.getPlatform() === "android" && !alreadyCompleted) {
         setOnboardingPermissions(true);
         const result = await requestCaptainOnboardingPermissions({
@@ -819,7 +823,7 @@ function App() {
         <Route
           path="/DriverLogin"
           element={
-            <DriverLogin onBackToIntro={() => setShowDriverOnboarding(true)} />
+            <DriverLogin />
           }
         />
 

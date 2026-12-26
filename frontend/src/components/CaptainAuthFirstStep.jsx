@@ -34,7 +34,7 @@ export default function CaptainAuthFirstStep({
   return <main className={"captain-auth " + (signup ? "captain-auth--signup" : "captain-auth--signin")}>
     <div className="captain-auth__inner">
       <header className="captain-auth__header">
-        <button type="button" className="captain-auth__back" aria-label="Go back" disabled={loading} onClick={onBack}><ArrowLeft size={26} strokeWidth={2} /></button>
+        {signup ? <button type="button" className="captain-auth__back" aria-label="Go back" disabled={loading} onClick={onBack}><ArrowLeft size={26} strokeWidth={2} /></button> : <span aria-hidden="true" />}
         <img className="captain-auth__signin-logo" src="/onboarding/ASAN_Captain_Logo_Final.png" alt="ASAN Rides Captain" width={2169} height={725} />
         {signup && <div className="captain-auth__progress">
           <p>Step 1 of 7</p>

@@ -34,7 +34,7 @@ import { registrationErrors as getRegistrationErrors, uploadError, validOtp, nor
    DRIVER LOGIN / SIGNUP
 ========================================================= */
 
-function DriverLogin({ onBackToIntro }) {
+function DriverLogin() {
   const navigate =
     useNavigate();
 
@@ -1074,7 +1074,7 @@ function DriverLogin({ onBackToIntro }) {
       errors={registrationErrors} attempted={attemptedStep === 1} serverError={registrationServerError}
       onContinue={() => continueSignup(1)}
       onSwitch={() => { setActiveTab(signup ? "login" : "signup"); setSignupStep(1); setAttemptedStep(0); }}
-      onBack={() => { if (signup) { setActiveTab("login"); setAttemptedStep(0); } else onBackToIntro?.(); }}
+      onBack={signup ? () => { setActiveTab("login"); setAttemptedStep(0); } : undefined}
     />;
   }
 

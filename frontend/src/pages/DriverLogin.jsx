@@ -27,6 +27,7 @@ import autoIcon from "../assets/auto.jpg";
 import axios from "../utils/axiosInstance";
 import MapPicker from "../components/MapPicker";
 import CaptainAuthFirstStep from "../components/CaptainAuthFirstStep";
+import CaptainEmailVerified from "../components/CaptainEmailVerified";
 import { IDENTITY_TYPES, identityUploadAllowed, nextIdentitySelection } from "../utils/identityUploadSelection";
 import { registrationErrors as getRegistrationErrors, uploadError, validOtp, normalizeCredential } from "../utils/driverRegistrationValidation";
 
@@ -275,6 +276,7 @@ function DriverLogin({ onBackToIntro }) {
 
   const [attemptedStep, setAttemptedStep] = useState(0);
   const [registrationServerError, setRegistrationServerError] = useState("");
+  const [verifiedRegistration, setVerifiedRegistration] = useState(null);
   const registrationErrors = getRegistrationErrors({ name, phone, email, licenseNumber, vehicleNumber, vehicleType });
   const isValidName = () => !registrationErrors.name;
   const isValidPhone = () => !registrationErrors.phone;
@@ -958,13 +960,7 @@ function DriverLogin({ onBackToIntro }) {
           driver
         );
 
-        toast.success(
-          "Registration completed successfully"
-        );
-
-        routeDriver(
-          driver
-        );
+        setVerifiedRegistration({ driver, email: email.trim().toLowerCase() });
       } catch (
         error
       ) {
@@ -1052,13 +1048,17 @@ function DriverLogin({ onBackToIntro }) {
 
   useEffect(() => {
     scrollAppTo({ top: 0, left: 0, behavior: "instant" });
-  }, [activeTab, loginOtpSent, signupStep]);
+  }, [activeTab, loginOtpSent, signupStep, verifiedRegistration]);
 
   const inputClass =
     "mt-2 h-[54px] w-full rounded-[15px] border border-[#E8DED0] bg-white px-4 text-base font-semibold text-black outline-none transition placeholder:text-[#B3AAA0] focus:border-[#D9A534]";
 
   const otpInputClass =
     "mt-3 h-[62px] w-full rounded-[16px] border border-[#E8DED0] bg-white px-4 text-center text-[25px] font-black tracking-[0.18em] text-black outline-none transition placeholder:text-[#D0C8BE] focus:border-[#D9A534]";
+
+  if (verifiedRegistration) {
+    return <CaptainEmailVerified email={verifiedRegistration.email} onContinue={() => routeDriver(verifiedRegistration.driver)} />;
+  }
 
   if ((activeTab === "login" && !loginOtpSent) || (activeTab === "signup" && signupStep === 1)) {
     const signup = activeTab === "signup";

@@ -147,7 +147,7 @@ function Students() {
         setError(
           error?.response?.data
             ?.message ||
-            "Unable to load assigned passengers."
+            "Unable to load assigned customers."
         );
       } finally {
         setLoading(false);
@@ -372,7 +372,7 @@ function Students() {
           <div className="h-9 w-9 rounded-full border-[3px] border-[#FFD400] border-t-transparent animate-spin" />
 
           <p className="mt-4 captain-ride-text--body font-semibold text-[#534C40]">
-            Loading passengers...
+            Loading customers...
           </p>
         </div>
       </div>
@@ -384,10 +384,10 @@ function Students() {
   ======================================================= */
 
   return (
-    <section aria-labelledby="passenger-list-heading" className="mt-4">
+    <section aria-labelledby="customer-list-heading" className="mt-4">
       <div className="mb-3">
-        <h2 id="passenger-list-heading" className="captain-ride-text--section font-extrabold text-black">My Passengers</h2>
-        <p className="mt-1 captain-ride-text--small text-[#534C40]">{studentsData.length} {studentsData.length === 1 ? "passenger" : "passengers"} currently assigned to you.</p>
+        <h2 id="customer-list-heading" className="captain-ride-text--section font-extrabold text-black">My Customers</h2>
+        <p className="mt-1 captain-ride-text--small text-[#534C40]">{studentsData.length} {studentsData.length === 1 ? "customer" : "customers"} currently assigned to you.</p>
       </div>
           {/* =================================================
               SEARCH
@@ -404,7 +404,7 @@ function Students() {
 
               <input
                 type="text"
-                aria-label="Search passengers by name or destination" placeholder="Search passengers..."
+                aria-label="Search customers by name or destination" placeholder="Search customers..."
                 value={
                   search
                 }
@@ -439,7 +439,7 @@ function Students() {
 
           <div className="mb-3 mt-5 flex items-center justify-between gap-2 px-1">
             <p className="captain-ride-text--small font-extrabold tracking-[0.15em] text-[#171717]">
-              PASSENGER LIST
+              CUSTOMER LIST
             </p>
             <p className="captain-ride-text--small font-bold text-[#5B5248]">
               {filteredStudents.length} SHOWN
@@ -454,7 +454,7 @@ function Students() {
             <div className="mb-3 rounded-[17px] border border-[#F0D1CC] bg-[#FFFDFA] p-4 text-center captain-ride-page__card">
 
               <p className="captain-ride-text--body font-extrabold text-[#A64D45]">
-                Unable to load passengers
+                Unable to load customers
               </p>
 
               <p className="mt-1 captain-ride-text--small leading-normal text-[#9A756F]">
@@ -491,7 +491,7 @@ function Students() {
                 </div>
 
                 <h3 className="mt-3 captain-ride-text--label font-extrabold text-black">
-                  No passengers found
+                  No customers found
                 </h3>
 
                 <p className="mt-1 captain-ride-text--small text-[#5B5248]">
@@ -560,7 +560,7 @@ function Students() {
 
                                 <h3 className="break-words captain-ride-text--label font-extrabold text-black">
                                   {student.name ||
-                                    "Passenger"}
+                                    "Customer"}
                                 </h3>
 
                                 {(student.grade || student.school || student.schoolName) && (

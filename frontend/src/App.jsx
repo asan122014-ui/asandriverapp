@@ -885,7 +885,7 @@ function App() {
           path="/students"
           element={
             <ProtectedRoute>
-              <Navigate to="/trips?view=passengers" replace />
+              <Navigate to="/trips?view=customers" replace />
             </ProtectedRoute>
           }
         />

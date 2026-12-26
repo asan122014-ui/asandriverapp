@@ -2225,7 +2225,7 @@ function DriverDashboard() {
                     </p>
 
                     <p className="captain-dashboard__stat-label">
-                      PASSENGERS
+                      CUSTOMERS
                     </p>
                   </div>
 

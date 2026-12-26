@@ -53,7 +53,7 @@ function Trips({ paymentsOnly = false }) {
 
   const [searchParams, setSearchParams] = useSearchParams();
   const requestedTab = searchParams.get("view");
-  const activeTab = paymentsOnly ? "Payments" : requestedTab === "morning" ? "Morning" : requestedTab === "afternoon" ? "Afternoon" : requestedTab === "passengers" ? "Passengers" : "All";
+  const activeTab = paymentsOnly ? "Payments" : requestedTab === "morning" ? "Morning" : requestedTab === "afternoon" ? "Afternoon" : (requestedTab === "customers" || requestedTab === "passengers") ? "Customers" : "All";
   const setActiveTab = (tab) => {
     const next = new URLSearchParams(searchParams);
     if (tab === "All") next.delete("view");
@@ -283,7 +283,7 @@ function Trips({ paymentsOnly = false }) {
     "All"
       ? tripsData
       : activeTab ===
-          "Payments" || activeTab === "Passengers"
+          "Payments" || activeTab === "Customers"
       ? []
       : tripsData.filter(
           (
@@ -565,7 +565,7 @@ function Trips({ paymentsOnly = false }) {
           </h1>
 
           <p className="mt-1.5 max-w-[310px] captain-ride-text--body leading-[1.6] text-[#534C40]">
-            {paymentsOnly ? "Track your earnings, scheduled installments and route adjustments." : "Review completed duties and your assigned passengers."}
+            {paymentsOnly ? "Track your earnings, scheduled installments and route adjustments." : "Review completed duties and your assigned customers."}
           </p>
         </header>
 
@@ -575,37 +575,21 @@ function Trips({ paymentsOnly = false }) {
 
         <main className="captain-ride-page__main">
           {!paymentsOnly && (
-          <div className="captain-ride-page__tabs">
-
-            {[
-              "All",
-              "Morning",
-              "Afternoon",
-              "Passengers",
-            ].map(
-              (
-                tab
-              ) => (
-                <button
-                  key={
-                    tab
-                  }
-                  type="button"
-                  onClick={() =>
-                    setActiveTab(
-                      tab
-                    )
-                  }
-                  className="captain-ride-page__tab" aria-pressed={activeTab === tab}
-                >
-                  {tab}
-                </button>
-              )
-            )}
-          </div>
-
+            <>
+              <div className="captain-ride-page__tabs captain-ride-page__tabs--section" role="group" aria-label="Trip sections">
+                <button type="button" className="captain-ride-page__tab" aria-pressed={activeTab !== "Customers"} onClick={() => { if (activeTab === "Customers") setActiveTab("All"); }}>Trips</button>
+                <button type="button" className="captain-ride-page__tab" aria-pressed={activeTab === "Customers"} onClick={() => setActiveTab("Customers")}>Customers</button>
+              </div>
+              {activeTab !== "Customers" && (
+                <div className="captain-ride-page__tabs captain-ride-page__tabs--filters" role="group" aria-label="Trip filters">
+                  {["All", "Morning", "Afternoon"].map(tab => (
+                    <button key={tab} type="button" className="captain-ride-page__tab" aria-pressed={activeTab === tab} onClick={() => setActiveTab(tab)}>{tab}</button>
+                  ))}
+                </div>
+              )}
+            </>
           )}
-          {activeTab === "Passengers" ? <Students /> : loading ? (
+          {activeTab === "Customers" ? <Students /> : loading ? (
             <div className="py-12 text-center" role="status">
               <div className="mx-auto h-9 w-9 rounded-full border-[3px] border-[#FFD400] border-t-transparent animate-spin" />
               <p className="mt-3 captain-ride-text--body text-[#534C40]">{paymentsOnly ? "Loading payments..." : "Loading trip history..."}</p>
@@ -965,7 +949,7 @@ function Trips({ paymentsOnly = false }) {
                                   </p>
 
                                   <p className="captain-ride-text--xs text-[#5B5248]">
-                                    {trip.totalStudents === 1 ? "Passenger" : "Passengers"}
+                                    {trip.totalStudents === 1 ? "Customer" : "Customers"}
                                   </p>
                                 </div>
                               </div>
@@ -996,7 +980,7 @@ function Trips({ paymentsOnly = false }) {
                             <div className="mt-3 flex items-center justify-between border-t border-[#E9DFCE] pt-3">
 
                               <p className="captain-ride-text--small font-semibold text-[#534C40]">
-                                View passenger trip details
+                                View customer trip details
                               </p>
 
                               <div className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#FFF0BD] captain-ride-page__icon">
@@ -1163,7 +1147,7 @@ function Trips({ paymentsOnly = false }) {
                             {/* STUDENT */}
 
                             <InvoiceItem
-                              label="Passenger"
+                              label="Customer"
                               value={
                                 payout.serviceName || invoice.childId
                                   ?.name ||

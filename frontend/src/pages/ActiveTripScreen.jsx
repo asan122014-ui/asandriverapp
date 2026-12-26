@@ -4422,7 +4422,7 @@ function ActiveTripScreen({
             <div>
 
               <p className="text-[12px] font-black tracking-[0.15em] text-[#725600]">
-                PASSENGERS
+                CUSTOMERS
               </p>
 
               <h2 className="mt-1 text-[20px] font-extrabold tracking-tight text-[#171717]">
@@ -4449,7 +4449,7 @@ function ActiveTripScreen({
               />
 
               <p className="mt-2 text-[14px] font-black text-black">
-                No passengers available
+                No customers available
               </p>
 
             </div>
@@ -4527,7 +4527,7 @@ function ActiveTripScreen({
 
                   VIEW ALL{" "}
                   {students.length}{" "}
-                  PASSENGERS
+                  CUSTOMERS
                 </>
               )}
 

@@ -81,3 +81,10 @@
   .captain-ride-page__top h1 { font-size: 22px; }
 }
 @media (max-height:740px) { .captain-ride-page__header { padding-top: calc(10px + var(--asan-inset-top,0px)); } }
+
+/* Primary sections and trip-specific filters remain separate at every phone size. */
+.captain-ride-page__tabs--section { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 0; }
+.captain-ride-page__tabs--section .captain-ride-page__tab { font-size: 13px; }
+.captain-ride-page__tabs--filters { grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 10px; background: transparent; border: 0; padding: 0; gap: 6px; }
+.captain-ride-page__tabs--filters .captain-ride-page__tab { background: #fffdfa; border: 1px solid #e9dfce; min-height: 36px; }
+.captain-ride-page__tabs--filters .captain-ride-page__tab[aria-pressed=true] { background: #fff0bd; border-color: #d9bf62; color: #171400; }

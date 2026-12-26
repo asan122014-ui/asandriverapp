@@ -2224,7 +2224,7 @@ function DriverDashboard() {
                     </p>
 
                     <p className="captain-dashboard__stat-label">
-                      STUDENTS
+                      RIDERS
                     </p>
                   </div>
 
@@ -2255,7 +2255,7 @@ function DriverDashboard() {
             <nav aria-label="Captain navigation" className="captain-dashboard__nav">
               {[
                 { icon: Home, label: "Home", path: "/dashboard" },
-                { icon: Users, label: "Students", path: "/students" },
+                { icon: Users, label: "Riders", path: "/students" },
                 { icon: Clock, label: "Trips", path: "/trips" },
                 { icon: User, label: "Profile", path: "/profile" },
               ].map(({ icon: Icon, label, path }) => (

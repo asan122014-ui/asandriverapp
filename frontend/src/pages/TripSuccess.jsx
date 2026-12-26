@@ -202,7 +202,7 @@ function TripSuccess() {
             </h1>
 
             <p className="mx-auto mt-2 max-w-[290px] captain-ride-text--body leading-[1.7] text-[#534C40]">
-              The trip has been completed and all assigned students have safely reached their destination.
+              The trip has been completed and all assigned riders have safely reached their destination.
             </p>
 
             {/* =================================================
@@ -221,7 +221,7 @@ function TripSuccess() {
                   />
 
                   <span className="captain-ride-text--small font-extrabold text-[#5B5248]">
-                    STUDENTS
+                    RIDERS
                   </span>
                 </div>
 

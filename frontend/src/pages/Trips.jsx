@@ -967,7 +967,7 @@ function Trips() {
                                   </p>
 
                                   <p className="captain-ride-text--xs text-[#5B5248]">
-                                    Students
+                                    Riders
                                   </p>
                                 </div>
                               </div>
@@ -997,7 +997,7 @@ function Trips() {
                               <div className="mt-2 flex items-center gap-2 rounded-[11px] bg-[#EDF6EB] px-3 py-2.5">
                                 <CheckCircle2 size={12} className="text-[#4E854A]" />
                                 <p className="captain-ride-text--small font-bold text-[#4E854A]">
-                                  Payment recorded for {trip.paymentsReceived} of {trip.totalStudents} {trip.totalStudents === 1 ? "student" : "students"}
+                                  Payment recorded for {trip.paymentsReceived} of {trip.totalStudents} {trip.totalStudents === 1 ? "rider" : "riders"}
                                 </p>
                               </div>
                             )}
@@ -1007,7 +1007,7 @@ function Trips() {
                             <div className="mt-3 flex items-center justify-between border-t border-[#E9DFCE] pt-3">
 
                               <p className="captain-ride-text--small font-semibold text-[#534C40]">
-                                View student trip details
+                                View rider trip details
                               </p>
 
                               <div className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#FFF0BD] captain-ride-page__icon">
@@ -1264,7 +1264,7 @@ function Trips() {
           <nav className="captain-ride-page__nav" aria-label="Main navigation">
             {[
               { icon: Home, label: "Home", path: "/dashboard" },
-              { icon: Users, label: "Students", path: "/students" },
+              { icon: Users, label: "Riders", path: "/students" },
               { icon: Clock, label: "Trips", path: "/trips" },
               { icon: User, label: "Profile", path: "/profile" },
             ].map(({ icon: Icon, label, path }) => (

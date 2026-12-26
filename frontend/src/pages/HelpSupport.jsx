@@ -108,7 +108,7 @@ function HelpSupport() {
         "What should I do if a student is absent?",
 
       answer:
-        "Open the Students section and update the student's trip status before leaving the pickup location.",
+        "Open the Riders section and update the student's trip status before leaving the pickup location.",
     },
 
     {
@@ -198,10 +198,10 @@ function HelpSupport() {
         "student",
 
       title:
-        "Student Issues",
+        "Rider Issues",
 
       description:
-        "Assigned students and attendance",
+        "Assigned riders and attendance",
 
       icon:
         Users,
@@ -215,7 +215,7 @@ function HelpSupport() {
             "A student is absent",
 
           answer:
-            "Open the Students section and update the student's trip status before leaving the pickup location. This keeps the trip record accurate.",
+            "Open the Riders section and update the student's trip status before leaving the pickup location. This keeps the trip record accurate.",
         },
 
         {

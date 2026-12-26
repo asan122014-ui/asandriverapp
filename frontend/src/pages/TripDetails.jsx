@@ -432,7 +432,7 @@ function TripDetails() {
                   />
 
                   <p className="captain-ride-text--small font-extrabold text-[#5B5248]">
-                    STUDENTS
+                    RIDERS
                   </p>
                 </div>
 
@@ -479,13 +479,13 @@ function TripDetails() {
           <div className="mb-3 mt-6 px-1">
 
             <p className="captain-ride-text--small font-extrabold tracking-[0.15em] text-[#171717]">
-              STUDENT STATUS
+              RIDER STATUS
             </p>
 
             <div className="mt-1 flex flex-wrap items-end justify-between gap-2">
 
               <h2 className="captain-ride-text--section font-extrabold text-black">
-                Students
+                Riders
               </h2>
 
               <span className="captain-ride-text--small font-bold text-[#5B5248]">
@@ -504,7 +504,7 @@ function TripDetails() {
               <div className="mx-auto h-8 w-8 rounded-full border-[3px] border-[#FFD400] border-t-transparent animate-spin" />
 
               <p className="mt-3 captain-ride-text--small font-semibold text-[#534C40]">
-                Loading students...
+                Loading riders...
               </p>
             </div>
           )}
@@ -551,11 +551,11 @@ function TripDetails() {
                 </div>
 
                 <h3 className="mt-3 captain-ride-text--label font-extrabold text-black">
-                  No students found
+                  No riders found
                 </h3>
 
                 <p className="mt-1 captain-ride-text--small text-[#5B5248]">
-                  No student records are available for this trip.
+                  No rider records are available for this trip.
                 </p>
               </div>
             )}

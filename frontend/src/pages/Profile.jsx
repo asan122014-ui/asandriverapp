@@ -3428,7 +3428,7 @@ function Profile() {
                   Users,
 
                 label:
-                  "Students",
+                  "Riders",
 
                 path:
                   "/students",

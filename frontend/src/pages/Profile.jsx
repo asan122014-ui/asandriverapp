@@ -2399,11 +2399,11 @@ function Profile() {
         =============================================== */}
 
         {showMapPicker && (
-          <div className="captain-account fixed inset-0 z-[300] bg-[#FFFDF8]">
+          <div className="captain-account captain-screen-hue fixed inset-0 z-[300]">
 
             <div className="captain-account__map-shell mx-auto flex flex-col">
 
-              <header className="flex shrink-0 items-center justify-between border-b border-[#E9DFCE] bg-[#FBF5E8] px-5 py-5">
+              <header className="flex shrink-0 items-center justify-between border-b border-[#E9DFCE] bg-transparent px-5 py-5">
 
                 <div>
 

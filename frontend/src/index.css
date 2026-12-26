@@ -93,3 +93,15 @@ body { font-family: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+/* Parent Children screen-inspired warm yellow to pure white. Keep illustrations, cards,
+   input fields, notification badges and map/camera surfaces unchanged. */
+:root {
+  --captain-screen-hue: linear-gradient(180deg, #ffedbc 0, #fff7e6 190px, #ffffff 415px, #ffffff 100%);
+}
+:root body { background: var(--captain-screen-hue); }
+:root :is(.captain-intro[data-final], .captain-intro, .captain-intro__permission-status, .captain-auth.captain-auth, .captain-email-verified, .captain-dashboard, .captain-dashboard__loading, .captain-ride-page, .captain-account__page, .captain-account__state, .captain-notifications, .captain-support, .captain-verification, .captain-session-loading, .captain-screen-hue) {
+  background: var(--captain-screen-hue);
+}
+:root .captain-intro .captain-intro__slide--partner { background: transparent; }
+:root .captain-trip-camera__header { background: linear-gradient(180deg, #ffedbc, #fff7e6); }
+:root.asan-ios-frame, :root.asan-ios-frame body { background: var(--captain-screen-hue); }

@@ -3929,7 +3929,7 @@ function ActiveTripScreen({
   ======================================================= */
 
   return (
-    <div className="flex min-h-screen justify-center bg-gradient-to-b from-[#fbf5e8] via-[#fffdf8] to-[#fffdf8] font-sans text-[#171717]">
+    <div className="flex min-h-screen justify-center captain-screen-hue font-sans text-[#171717]">
 
       <div className="relative min-h-screen w-full min-w-0 max-w-[475px] overflow-hidden min-[576px]:max-w-[580px] min-[900px]:max-w-[640px]">
 

@@ -190,3 +190,8 @@ body:has(.captain-auth) .driver-map-unavailable { display: none; }
  .captain-auth__stage-art::before { inset: 28px 0 4px; }
  .captain-auth__stage-copy p { font-size: 14px; }
 }
+
+.captain-auth__upload:disabled { cursor: not-allowed; border-color: #ddd; background: #f4f4f4; opacity: .62; }
+.captain-auth__upload:disabled .captain-auth__upload-icon { background: #e9e9e9; color: #777; }
+.captain-auth__identity-hint { font-size: 12px; line-height: 1.4; color: #5d5543; margin-top: 10px; text-align: center; }
+.captain-auth__stage-art .lucide-id-card { fill: none; }

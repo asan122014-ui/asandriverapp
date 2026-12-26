@@ -27,6 +27,7 @@ import autoIcon from "../assets/auto.jpg";
 import axios from "../utils/axiosInstance";
 import MapPicker from "../components/MapPicker";
 import CaptainAuthFirstStep from "../components/CaptainAuthFirstStep";
+import { IDENTITY_TYPES, identityUploadAllowed, nextIdentitySelection } from "../utils/identityUploadSelection";
 import { registrationErrors as getRegistrationErrors, uploadError, validOtp, normalizeCredential } from "../utils/driverRegistrationValidation";
 
 /* =========================================================
@@ -290,6 +291,19 @@ function DriverLogin({ onBackToIntro }) {
     4: [!selectedId ? "Select your identity document type." : "", ...["idFront", "idBack"].map((key) => uploadError(requiredUploads[key]) ? `${uploadLabels[key]}: ${uploadError(requiredUploads[key])}` : "")],
     6: [uploadError(profilePhoto)],
     7: [!validOtp(registerOtp) ? "Enter the 6-digit verification code using numbers only." : ""],
+  };
+  const identityTypeRef = useRef("");
+  const canUploadIdentity = identityUploadAllowed(selectedId);
+  const selectIdentity = (type) => {
+    const next = nextIdentitySelection(identityTypeRef.current, type);
+    if (!next.clearUploads) return;
+    identityTypeRef.current = next.type;
+    setSelectedId(next.type);
+    setIdFront(null);
+    setIdBack(null);
+  };
+  const saveIdentityFile = (expectedType, setter, file) => {
+    if (identityUploadAllowed(expectedType) && identityTypeRef.current === expectedType) setter(file);
   };
   const continueSignup = (step) => {
     setAttemptedStep(step);
@@ -1265,19 +1279,11 @@ function DriverLogin({ onBackToIntro }) {
                       }
                     >
                       <div className="grid grid-cols-1 min-[360px]:grid-cols-3 gap-2">
-                        {[
-                          "Aadhaar",
-                          "Voter",
-                          "Passport",
-                        ].map((type) => (
+                        {IDENTITY_TYPES.map((type) => (
                           <button
                             key={type}
                             type="button"
-                            onClick={() =>
-                              setSelectedId(
-                                type
-                              )
-                            }
+                            onClick={() => selectIdentity(type)}
                             aria-pressed={selectedId === type}
                             className={`captain-auth__identity-choice border px-2 font-bold transition ${
                               selectedId === type
@@ -1292,28 +1298,29 @@ function DriverLogin({ onBackToIntro }) {
 
                       <div className="mt-4 grid grid-cols-2 gap-2">
                         <UploadField showMissing={attemptedStep === signupStep}
+                          key={selectedId + "-front"}
+                          disabled={!canUploadIdentity}
                           title="ID Front"
                           file={idFront}
                           inputRef={
                             idFrontRef
                           }
-                          setFile={
-                            setIdFront
-                          }
+                          setFile={(file) => saveIdentityFile(selectedId, setIdFront, file)}
                         />
 
                         <UploadField showMissing={attemptedStep === signupStep}
+                          key={selectedId + "-back"}
+                          disabled={!canUploadIdentity}
                           title="ID Back"
                           file={idBack}
                           inputRef={
                             idBackRef
                           }
-                          setFile={
-                            setIdBack
-                          }
+                          setFile={(file) => saveIdentityFile(selectedId, setIdBack, file)}
                         />
                       </div>
 
+                      <p className="captain-auth__identity-hint" role="status">{canUploadIdentity ? "Changing the document type clears any existing ID uploads." : "Select a document type to enable ID uploads."}</p>
                       <ContinueButton disabled={loading} onClick={() => continueSignup(4)}
                       />
                     </StepFrame>
@@ -1908,6 +1915,7 @@ function ContinueButton({
 
 function UploadField({
   showMissing = false,
+  disabled = false,
   title,
   file,
   inputRef,
@@ -1952,10 +1960,12 @@ function UploadField({
     >
       <input
         type="file"
+        disabled={disabled}
         hidden
         accept="image/jpeg,image/png,image/webp"
         ref={inputRef}
         onChange={(e) => {
+          if (disabled) { e.target.value = ""; return; }
           const next = e.target.files?.[0]; if (!next) return;
           const error = uploadError(next); setFileError(error);
           if (!error) setFile(next);
@@ -1965,8 +1975,9 @@ function UploadField({
 
       <button
         type="button"
+        disabled={disabled}
         onClick={() =>
-          inputRef.current?.click()
+          !disabled && inputRef.current?.click()
         }
         className="captain-auth__upload transition active:scale-[0.99]"
       >
@@ -2006,12 +2017,12 @@ function UploadField({
             </p>
 
             <p className="captain-auth__upload-help">
-              Tap to upload
+              {disabled ? "Select document type first" : "Tap to upload"}
             </p>
           </>
         )}
       </button>
-      {(fileError || (showMissing && uploadError(file))) && <p role="alert" className="mt-2 text-sm text-red-700">{fileError || uploadError(file)}</p>}
+      {!disabled && (fileError || (showMissing && uploadError(file))) && <p role="alert" className="mt-2 text-sm text-red-700">{fileError || uploadError(file)}</p>}
     </div>
   );
 }

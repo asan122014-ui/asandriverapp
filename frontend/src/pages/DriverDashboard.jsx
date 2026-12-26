@@ -32,9 +32,11 @@ import {
   Play,
   CheckCircle2,
   Navigation,
+  ClipboardList,
 } from "lucide-react";
 
 import ActiveTripScreen from "./ActiveTripScreen";
+import "./CaptainDashboard.css";
 
 /* =========================================================
    SOCKET SERVER
@@ -141,6 +143,7 @@ function DriverDashboard() {
 
   const sliderRef =
     useRef(null);
+  const sliderHandleRef = useRef(null);
 
   const videoRef =
     useRef(null);
@@ -278,12 +281,7 @@ function DriverDashboard() {
   const x =
     useMotionValue(0);
 
-  const progressWidth =
-    useTransform(
-      x,
-      [0, 250],
-      ["0%", "100%"]
-    );
+  const progressWidth = useTransform(x, (value) => Math.max(0, value));
 
   /* =======================================================
      VERIFY DRIVER SESSION
@@ -1696,11 +1694,11 @@ function DriverDashboard() {
     loading
   ) {
     return (
-      <div className="min-h-screen bg-[#FFF9EE] flex items-center justify-center">
+      <div className="captain-dashboard__loading">
         <div className="flex flex-col items-center">
-          <div className="w-9 h-9 border-[3px] border-[#FFB000] border-t-transparent rounded-full animate-spin" />
+          <div className="captain-dashboard__loading-spinner" role="status" aria-label="Loading duty" />
 
-          <p className="mt-4 text-[10px] font-semibold text-[#8D8174]">
+          <p className="mt-4 text-[12px] font-semibold text-[#8D8174]">
             Loading duty...
           </p>
         </div>
@@ -1716,13 +1714,13 @@ function DriverDashboard() {
     !driver?.driverId
   ) {
     return (
-      <div className="min-h-screen bg-[#FFF9EE] flex items-center justify-center px-5">
-        <div className="w-full max-w-sm rounded-[22px] border border-[#EEE3D1] bg-[#FFFDF8] p-6 text-center">
-          <h2 className="text-[17px] font-black text-black">
+      <div className="captain-dashboard__loading px-5">
+        <div className="w-full max-w-sm rounded-[22px] border border-[#EEE3D1] bg-[#FFFDFA] p-6 text-center">
+          <h2 className="text-[17px] font-extrabold text-black">
             Session Expired
           </h2>
 
-          <p className="mt-2 text-[10px] text-[#8C8276]">
+          <p className="mt-2 text-[12px] text-[#8C8276]">
             Login again to continue your duty.
           </p>
 
@@ -1733,7 +1731,7 @@ function DriverDashboard() {
                 "/DriverLogin"
               )
             }
-            className="mt-5 h-12 w-full rounded-[15px] bg-[#FFB000] text-[12px] font-black text-black"
+            className="mt-5 h-12 w-full rounded-[15px] bg-[#FFD400] text-[12px] font-extrabold text-black"
           >
             LOGIN AGAIN
           </button>
@@ -1769,39 +1767,39 @@ function DriverDashboard() {
 
       {activeBookingOffer && (
         <div className="fixed inset-0 z-[120] flex items-end justify-center bg-black/55 p-0 backdrop-blur-[3px] sm:items-center sm:p-5" role="presentation">
-          <section className="w-full max-w-[440px] max-h-[calc(var(--asan-layout-height)*0.85)] overflow-y-auto rounded-t-[28px] border border-[#EED69B] bg-[#FFFDF8] shadow-[0_24px_80px_rgba(0,0,0,0.28)] sm:rounded-[28px]" role="dialog" aria-modal="true" aria-labelledby="booking-offer-title">
-            <div className="h-1.5 bg-[#FFB000]" />
+          <section className="w-full max-w-[440px] max-h-[calc(var(--asan-layout-height)*0.85)] overflow-y-auto rounded-t-[28px] border border-[#E9DFCE] bg-[#FFFDFA] shadow-[0_24px_80px_rgba(0,0,0,0.28)] sm:rounded-[28px]" role="dialog" aria-modal="true" aria-labelledby="booking-offer-title">
+            <div className="h-1.5 bg-[#FFD400]" />
             <div className="p-5 sm:p-6">
-              <div className="flex items-start justify-between gap-4">
+              <div className="captain-dashboard__offer-heading">
                 <div>
-                  <p className="text-[9px] font-black tracking-[0.18em] text-[#B87700]">NEW ROUTE SERVICE REQUEST</p>
-                  <h2 id="booking-offer-title" className="mt-1 text-[21px] font-black text-black">You have a new ride request</h2>
-                  <p className="mt-1 text-[11px] text-[#8C8276]">Review every child, the pickup times and monthly distance charge before accepting.</p>
+                  <p className="text-[12px] font-extrabold tracking-[0.18em] text-[#B87700]">NEW ROUTE SERVICE REQUEST</p>
+                  <h2 id="booking-offer-title" className="mt-1 text-[21px] font-extrabold text-black">You have a new ride request</h2>
+                  <p className="mt-1 text-[13px] text-[#8C8276]">Review every child, the pickup times and monthly distance charge before accepting.</p>
                 </div>
                 <div className="shrink-0 rounded-[16px] bg-[#FFF1C8] px-3 py-2 text-right">
-                  <p className="text-[7px] font-black tracking-[0.12em] text-[#8C6A18]">MONTHLY DISTANCE CHARGE</p>
-                  <p className="mt-0.5 text-[19px] font-black text-[#936400]">₹{Number(activeBookingOffer.monthlyRouteAmount || 0).toLocaleString("en-IN")}</p>
-                  <p className="mt-0.5 text-[7px] font-semibold text-[#8C6A18]">Distance charges only</p>
+                  <p className="text-[12px] font-extrabold tracking-[0.12em] text-[#8C6A18]">MONTHLY DISTANCE CHARGE</p>
+                  <p className="mt-0.5 text-[19px] font-extrabold text-[#936400]">₹{Number(activeBookingOffer.monthlyRouteAmount || 0).toLocaleString("en-IN")}</p>
+                  <p className="mt-0.5 text-[12px] font-semibold text-[#8C6A18]">Distance charges only</p>
                 </div>
               </div>
               <div className="mt-5 rounded-[18px] border border-[#EFE4D0] bg-white p-4">
-                <p className="text-[8px] font-black tracking-[0.14em] text-[#95897C]">STUDENT</p>
-                <p className="mt-1 text-[15px] font-black text-black">{activeBookingOffer.children?.map((child) => child.name).join(", ") || activeBookingOffer.child?.name || "Student"}</p>
-                <p className="mt-0.5 text-[10px] text-[#766D61]">{activeBookingOffer.child?.school || "School not specified"}{activeBookingOffer.child?.grade ? ` · ${activeBookingOffer.child.grade}` : ""}</p>
+                <p className="text-[12px] font-extrabold tracking-[0.14em] text-[#95897C]">STUDENT</p>
+                <p className="mt-1 text-[15px] font-extrabold text-black">{activeBookingOffer.children?.map((child) => child.name).join(", ") || activeBookingOffer.child?.name || "Student"}</p>
+                <p className="mt-0.5 text-[12px] text-[#766D61]">{activeBookingOffer.child?.school || "School not specified"}{activeBookingOffer.child?.grade ? ` · ${activeBookingOffer.child.grade}` : ""}</p>
                 <div className="my-3 border-t border-dashed border-[#E8DCC8]" />
-                <div className="space-y-2.5 text-[10px] text-[#51483B]">
+                <div className="space-y-2.5 text-[12px] text-[#51483B]">
                   <p><b>Home pickup:</b> {activeBookingOffer.route?.pickup || "—"}{activeBookingOffer.route?.pickupTime ? ` · ${activeBookingOffer.route.pickupTime}` : ""}</p>
                   <p><b>School:</b> {activeBookingOffer.route?.dropoff || "—"}{activeBookingOffer.route?.schoolPickupTime ? ` · ${activeBookingOffer.route.schoolPickupTime}` : ""}</p>
                   <p><b>Route details:</b> {activeBookingOffer.route?.distanceKm || "—"} km · {activeBookingOffer.route?.durationMinutes || "—"} min · {activeBookingOffer.vehicleType || "Vehicle not specified"}</p>
                   {activeBookingOffer.startDate && <p><b>Requested start:</b> {new Date(activeBookingOffer.startDate).toLocaleDateString("en-IN")}</p>}
                 </div>
               </div>
-              {bookingOfferError && <p className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-[10px] font-semibold text-red-700">{bookingOfferError}</p>}
+              {bookingOfferError && <p className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-[12px] font-semibold text-red-700">{bookingOfferError}</p>}
               <div className="mt-4 grid grid-cols-2 gap-2.5">
-                <button type="button" disabled={Boolean(bookingOfferBusy)} onClick={() => respondToBookingOffer(activeBookingOffer.requestId, "decline")} className="h-12 rounded-[15px] border border-[#E5DAC8] bg-white text-[11px] font-black text-[#6D6255] disabled:opacity-50">{bookingOfferBusy === activeBookingOffer.requestId ? "Please wait…" : "Decline"}</button>
-                <button type="button" disabled={Boolean(bookingOfferBusy)} onClick={() => respondToBookingOffer(activeBookingOffer.requestId, "accept")} className="h-12 rounded-[15px] bg-[#FFB000] text-[11px] font-black text-black disabled:opacity-50">{bookingOfferBusy === activeBookingOffer.requestId ? "Please wait…" : "Accept request"}</button>
+                <button type="button" disabled={Boolean(bookingOfferBusy)} onClick={() => respondToBookingOffer(activeBookingOffer.requestId, "decline")} className="h-12 rounded-[15px] border border-[#E5DAC8] bg-white text-[13px] font-extrabold text-[#6D6255] disabled:opacity-50">{bookingOfferBusy === activeBookingOffer.requestId ? "Please wait…" : "Decline"}</button>
+                <button type="button" disabled={Boolean(bookingOfferBusy)} onClick={() => respondToBookingOffer(activeBookingOffer.requestId, "accept")} className="h-12 rounded-[15px] bg-[#FFD400] text-[13px] font-extrabold text-black disabled:opacity-50">{bookingOfferBusy === activeBookingOffer.requestId ? "Please wait…" : "Accept request"}</button>
               </div>
-              <button type="button" disabled={Boolean(bookingOfferBusy)} onClick={() => setActiveBookingOfferId(null)} className="mt-3 h-10 w-full text-[10px] font-bold text-[#8C8276] disabled:opacity-50">Review later</button>
+              <button type="button" disabled={Boolean(bookingOfferBusy)} onClick={() => setActiveBookingOfferId(null)} className="mt-3 h-10 w-full text-[12px] font-bold text-[#8C8276] disabled:opacity-50">Review later</button>
             </div>
           </section>
         </div>
@@ -1813,14 +1811,14 @@ function DriverDashboard() {
 
       {showCameraSelect && (
         <div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/35">
-          <div className="w-full max-w-[475px] rounded-t-[28px] bg-[#FFFDF8] px-5 pb-7 pt-4">
+          <div className="w-full max-w-[475px] rounded-t-[28px] bg-[#FFFDFA] px-5 pb-7 pt-4">
             <div className="mx-auto h-1 w-10 rounded-full bg-[#DCD5C9]" />
 
-            <h2 className="mt-6 text-[18px] font-black text-black">
+            <h2 className="mt-6 text-[18px] font-extrabold text-black">
               Select Camera
             </h2>
 
-            <p className="mt-1 text-[10px] text-[#8C8276]">
+            <p className="mt-1 text-[12px] text-[#8C8276]">
               Choose the camera for this duty.
             </p>
 
@@ -1862,7 +1860,7 @@ function DriverDashboard() {
                   false
                 )
               }
-              className="mt-4 h-12 w-full rounded-[15px] bg-[#F2EEE7] text-[11px] font-bold text-[#746D65]"
+              className="mt-4 h-12 w-full rounded-[15px] bg-[#F2EEE7] text-[13px] font-bold text-[#746D65]"
             >
               Cancel
             </button>
@@ -1871,88 +1869,25 @@ function DriverDashboard() {
       )}
 
       {!tripStarted ? (
-        <div className="min-h-screen bg-[#FFF9EE] flex justify-center">
-          <div className="relative min-h-screen w-full max-w-[475px] overflow-hidden bg-[#FFF9EE] pb-[98px]">
+        <div className="captain-dashboard">
+          <div className="captain-dashboard__shell">
+            <div className="captain-dashboard__scroll">
 
-            {/* =================================================
-                SUBTLE BACKGROUND
-            ================================================= */}
-
-            <div className="pointer-events-none absolute -right-[130px] -top-[150px] h-[330px] w-[330px] rounded-full bg-[#FFEDB9]/75" />
-
-            <div className="pointer-events-none absolute -left-[180px] top-[450px] h-[300px] w-[300px] rounded-full bg-[#FFF2D1]/50" />
-
-            {/* =================================================
-                HEADER
-            ================================================= */}
-
-            <header className="relative z-10 px-5 pb-4 pt-7">
-              <div className="flex items-start justify-between">
-                <div>
-                  <p className="text-[8px] font-black tracking-[0.17em] text-[#B87700]">
-                    WELCOME BACK
-                  </p>
-
-                  <h1 className="mt-3 text-[23px] leading-[1.08] tracking-[-0.025em] font-black text-black">
-                    {currentHour <
-                    12
-                      ? "Good morning,"
-                      : currentHour <
-                          18
-                        ? "Good afternoon,"
-                        : "Good evening,"}
-
-                    <br />
-
-                    {driverData?.name ||
-                      driver?.name ||
-                      "Driver"}
-                  </h1>
-
-                  <div className="mt-2 flex items-center gap-1.5 text-[9px] font-medium text-[#8C8276]">
-                    <span>
-                      {driverData?.vehicleNumber ||
-                        driver?.vehicleNumber ||
-                        "--"}
-                    </span>
-
-                    <span className="h-1 w-1 rounded-full bg-[#C9BEAF]" />
-
-                    <span>
-                      {driverData?.vehicleType ||
-                        driver?.vehicleType ||
-                        "--"}
-                    </span>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    navigate(
-                      "/notifications?countOnly=true"
-                    )
-                  }
-                  className="relative flex h-11 w-11 items-center justify-center rounded-[15px] border border-[#EEE1CB] bg-[#FFFDF8]"
-                >
-                  <Bell
-                    size={19}
-                    strokeWidth={
-                      1.9
-                    }
-                    className="text-black"
-                  />
-
-                  {unreadCount >
-                    0 && (
-                    <span className="absolute -right-1 -top-1 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-red-500 px-1 text-[7px] font-bold text-white">
-                      {unreadCount >
-                      99
-                        ? "99+"
-                        : unreadCount}
-                    </span>
-                  )}
+            <header className="captain-dashboard__header">
+              <div className="captain-dashboard__top">
+                <img className="captain-dashboard__logo" src="/onboarding/ASAN_Captain_Logo_Final.png" alt="ASAN Rides Captain" width={2169} height={725} />
+                <button type="button" aria-label="Notifications" onClick={() => navigate("/notifications?countOnly=true")} className="captain-dashboard__notifications">
+                  <Bell size={20} strokeWidth={1.9} aria-hidden="true" />
+                  {unreadCount > 0 && <span className="captain-dashboard__badge">{unreadCount > 99 ? "99+" : unreadCount}</span>}
                 </button>
+              </div>
+              <div className="captain-dashboard__greeting">
+                <h1>{currentHour < 12 ? "Good morning," : currentHour < 18 ? "Good afternoon," : "Good evening,"}{" "}{driverData?.name || driver?.name || "Driver"}</h1>
+                <p>Manage your daily rides and duty schedule.</p>
+              </div>
+              <div className="captain-dashboard__vehicle-chip">
+                <MapPin size={16} aria-hidden="true" />
+                <span>{driverData?.vehicleNumber || driver?.vehicleNumber || "--"} · {driverData?.vehicleType || driver?.vehicleType || "--"}</span>
               </div>
             </header>
 
@@ -1960,78 +1895,68 @@ function DriverDashboard() {
                 MAIN CONTENT
             ================================================= */}
 
-            <main className="relative z-10 space-y-4 px-4">
+            <main className="captain-dashboard__main" aria-label="Captain dashboard">
               {dashboardError && <div role="alert" className="rounded-xl bg-red-50 p-4 text-sm text-red-700"><p>{dashboardError}</p><button type="button" onClick={fetchDashboard} className="mt-2 min-h-11 font-bold underline">Retry dashboard</button></div>}
 
               {/* =================================================
                   DUTY HEADER
               ================================================= */}
 
-              <div className="px-1 pt-2">
-                <div className="flex items-center gap-2">
-                  <Navigation
-                    size={13}
-                    className="text-[#B87700]"
-                  />
+              <h2 className="captain-dashboard__title">Today's duty</h2>
 
-                  <p className="text-[8px] font-black tracking-[0.16em] text-[#B87700]">
-                    TODAY'S DUTY
-                  </p>
-                </div>
-              </div>
-
-              {instituteManaged ? <InstituteAssignments /> : <>
+              {instituteManaged ? <div className="captain-dashboard__institute"><InstituteAssignments /></div> : <>
               <button
                 type="button"
                 onClick={() => refreshBookingOffers({ manual: true })}
                 disabled={bookingOffersLoading}
-                className="flex w-full items-center justify-between rounded-[18px] border border-[#EED69B] bg-white px-4 py-3 text-left shadow-[0_8px_24px_rgba(140,100,0,0.07)] disabled:opacity-70"
+                className="captain-dashboard__card captain-dashboard__request disabled:opacity-70"
                 aria-label={`Ride requests${bookingOffers.length ? `, ${bookingOffers.length} new` : ""}`}
               >
-                <span>
-                  <span className="block text-[11px] font-black text-black">Ride requests</span>
-                  <span className="mt-0.5 block text-[9px] text-[#8C8276]">{bookingOffers.length ? "You have a new ride request. Check once." : bookingOffersLoading ? "Checking for new requests…" : `Signed in as ${driver?.driverId || "driver"} · tap to check`}</span>
+                <span className="captain-dashboard__request-icon"><ClipboardList size={20} aria-hidden="true" /></span>
+                <span className="captain-dashboard__request-copy">
+                  <strong>Ride requests</strong>
+                  <small>{bookingOffers.length ? "You have a new ride request. Check once." : bookingOffersLoading ? "Checking for new requests…" : `Signed in as ${driver?.driverId || "driver"} · tap to check`}</small>
                 </span>
-                <span className="rounded-full bg-[#FFB000] px-3 py-1.5 text-[9px] font-black text-black">{bookingOffersLoading ? "…" : bookingOffers.length || "Check"}</span>
+                <span className="captain-dashboard__request-pill">{bookingOffersLoading ? "…" : bookingOffers.length || "Check"}</span>
               </button>
 
-              {bookingOfferNotice && <div className="rounded-[15px] border border-[#B8DEC7] bg-[#EEF8F1] px-4 py-3 text-[10px] font-bold text-[#2F7149]">{bookingOfferNotice}</div>}
+              {bookingOfferNotice && <div className="rounded-[15px] border border-[#B8DEC7] bg-[#EEF8F1] px-4 py-3 text-[12px] font-bold text-[#2F7149]">{bookingOfferNotice}</div>}
               {bookingOfferError && !activeBookingOffer && (
-                <div className="flex items-center justify-between gap-3 rounded-[15px] border border-[#F1C8C4] bg-[#FFF3F1] px-4 py-3 text-[10px] font-semibold text-[#A43C32]" role="status" aria-live="polite">
+                <div className="flex items-center justify-between gap-3 rounded-[15px] border border-[#F1C8C4] bg-[#FFF3F1] px-4 py-3 text-[12px] font-semibold text-[#A43C32]" role="status" aria-live="polite">
                   <span>{bookingOfferError}</span>
-                  <button type="button" onClick={() => refreshBookingOffers({ manual: true })} className="shrink-0 font-black underline underline-offset-2">Retry</button>
+                  <button type="button" onClick={() => refreshBookingOffers({ manual: true })} className="shrink-0 font-extrabold underline underline-offset-2">Retry</button>
                 </div>
               )}
 
               {bookingOffers.length > 0 && (
                 <section className="space-y-3" aria-label="New ride requests">
                   <div className="flex items-center justify-between px-1">
-                    <p className="text-[8px] font-black tracking-[0.16em] text-[#B87700]">NEW RIDE REQUESTS</p>
-                    <span className="rounded-full bg-[#FFB000] px-2.5 py-1 text-[8px] font-black text-black">{bookingOffers.length} NEW</span>
+                    <p className="text-[12px] font-extrabold tracking-[0.16em] text-[#B87700]">NEW RIDE REQUESTS</p>
+                    <span className="rounded-full bg-[#FFD400] px-2.5 py-1 text-[12px] font-extrabold text-black">{bookingOffers.length} NEW</span>
                   </div>
                   {bookingOffers.map((offer) => (
-                    <article key={offer.requestId} className="overflow-hidden rounded-[22px] border border-[#EED69B] bg-[#FFFDF8]">
-                      <div className="h-[4px] bg-[#FFB000]" />
+                    <article key={offer.requestId} className="captain-dashboard__card captain-dashboard__card--accent">
+                      <div className="captain-dashboard__accent-line" />
                       <div className="p-4">
-                        <div className="flex items-start justify-between gap-3">
+                        <div className="captain-dashboard__offer-heading">
                           <div className="min-w-0">
-                            <p className="text-[8px] font-bold tracking-[0.12em] text-[#95897C]">ROUTE SERVICE REQUEST</p>
-                            <h3 className="mt-1 text-[16px] font-black text-black">{offer.children?.map((child) => child.name).join(", ") || offer.child?.name || "Student"}</h3>
-                            <p className="mt-0.5 truncate text-[9px] text-[#8C8276]">{offer.child?.school || "School route"}</p>
-                            <p className="mt-1 text-[8px] font-bold text-[#9A6A00]">Sent to ASAN ID {offer.targetDriverId || driver?.driverId || "this driver"}</p>
+                            <p className="text-[12px] font-bold tracking-[0.12em] text-[#95897C]">ROUTE SERVICE REQUEST</p>
+                            <h3 className="mt-1 text-[16px] font-extrabold text-black">{offer.children?.map((child) => child.name).join(", ") || offer.child?.name || "Student"}</h3>
+                            <p className="mt-0.5 truncate text-[12px] text-[#8C8276]">{offer.child?.school || "School route"}</p>
+                            <p className="mt-1 text-[12px] font-bold text-[#9A6A00]">Sent to ASAN ID {offer.targetDriverId || driver?.driverId || "this driver"}</p>
                           </div>
-                          <p className="shrink-0 text-right text-[17px] font-black text-[#936400]">₹{Number(offer.monthlyRouteAmount || 0).toLocaleString("en-IN")}<span className="block text-[7px] font-bold text-[#95897C]">MONTHLY DISTANCE CHARGE</span><span className="block text-[7px] font-semibold text-[#8C6A18]">Distance charges only</span></p>
+                          <p className="shrink-0 text-right text-[17px] font-extrabold text-[#936400]">₹{Number(offer.monthlyRouteAmount || 0).toLocaleString("en-IN")}<span className="block text-[12px] font-bold text-[#95897C]">MONTHLY DISTANCE CHARGE</span><span className="block text-[12px] font-semibold text-[#8C6A18]">Distance charges only</span></p>
                         </div>
-                        <div className="mt-3 space-y-2 rounded-[14px] bg-[#FFF8E8] p-3 text-[9px] text-[#51483B]">
+                        <div className="mt-3 space-y-2 rounded-[14px] bg-[#FFF8E8] p-3 text-[12px] text-[#51483B]">
                           <p><b>Home pickup:</b> {offer.route?.pickup || "—"}{offer.route?.pickupTime ? ` · ${offer.route.pickupTime}` : ""}</p>
                           <p><b>School:</b> {offer.route?.dropoff || "—"}{offer.route?.schoolPickupTime ? ` · ${offer.route.schoolPickupTime}` : ""}</p>
                           <p className="text-[#8C8276]">{offer.route?.distanceKm || "—"} km · {offer.route?.durationMinutes || "—"} min · {offer.vehicleType || "Vehicle not specified"}</p>
                           {offer.startDate && <p><b>Requested start:</b> {new Date(offer.startDate).toLocaleDateString("en-IN")}</p>}
                         </div>
-                        {bookingOfferError && <p className="mt-2 text-[9px] font-semibold text-red-600">{bookingOfferError}</p>}
+                        {bookingOfferError && <p className="mt-2 text-[12px] font-semibold text-red-600">{bookingOfferError}</p>}
                         <div className="mt-3 grid grid-cols-2 gap-2">
-                          <button type="button" disabled={Boolean(bookingOfferBusy)} onClick={() => respondToBookingOffer(offer.requestId, "decline")} className="h-10 rounded-[13px] border border-[#E5DAC8] bg-white text-[9px] font-black text-[#6D6255] disabled:opacity-50">{bookingOfferBusy === offer.requestId ? "Please wait…" : "Decline"}</button>
-                          <button type="button" disabled={Boolean(bookingOfferBusy)} onClick={() => respondToBookingOffer(offer.requestId, "accept")} className="h-10 rounded-[13px] bg-[#FFB000] text-[9px] font-black text-black disabled:opacity-50">{bookingOfferBusy === offer.requestId ? "Please wait…" : "Accept request"}</button>
+                          <button type="button" disabled={Boolean(bookingOfferBusy)} onClick={() => respondToBookingOffer(offer.requestId, "decline")} className="h-10 rounded-[13px] border border-[#E5DAC8] bg-white text-[12px] font-extrabold text-[#6D6255] disabled:opacity-50">{bookingOfferBusy === offer.requestId ? "Please wait…" : "Decline"}</button>
+                          <button type="button" disabled={Boolean(bookingOfferBusy)} onClick={() => respondToBookingOffer(offer.requestId, "accept")} className="h-10 rounded-[13px] bg-[#FFD400] text-[12px] font-extrabold text-black disabled:opacity-50">{bookingOfferBusy === offer.requestId ? "Please wait…" : "Accept request"}</button>
                         </div>
                       </div>
                     </article>
@@ -2045,43 +1970,24 @@ function DriverDashboard() {
                   PRIMARY DUTY CARD
               ================================================= */}
 
-              <section className="overflow-hidden rounded-[22px] border border-[#EED69B] bg-[#FFFDF8]">
-                <div className="h-[5px] bg-[#FFB000]" />
+              <section className="captain-dashboard__card captain-dashboard__card--accent">
+                <div className="captain-dashboard__accent-line" />
 
-                <div className="p-5">
-                  <div className="flex items-start justify-between gap-3">
+                <div className="p-4">
+                  <div className="captain-dashboard__selection-header">
+                    <span className="captain-dashboard__duty-icon"><Navigation size={21} aria-hidden="true" /></span>
                     <div>
-                      <p className="text-[8px] font-bold text-[#95897C]">
-                        CURRENT SELECTION
-                      </p>
-
-                      <h2 className="mt-1.5 text-[20px] font-black capitalize text-black">
-                        {selectedTrip}{" "}
-                        Duty
-                      </h2>
-
-                      <p className="mt-1 text-[9px] text-[#8C8276]">
-                        {selectedTrip ===
-                        "morning"
-                          ? "Home Pickups → School"
-                          : "School → Home Drops"}
-                      </p>
+                      <h2 className="capitalize">{selectedTrip} Duty</h2>
+                      <p>{selectedTrip === "morning" ? "Home Pickups → School" : "School → Home Drops"}</p>
                     </div>
-
-                    <span
-                      className={`rounded-full px-3 py-1.5 text-[7px] font-black ${dutyStatus.style}`}
-                    >
-                      {
-                        dutyStatus.label
-                      }
-                    </span>
+                    <span className={`captain-dashboard__status ${dutyStatus.style}`}>{dutyStatus.label}</span>
                   </div>
 
                   {/* =================================================
                       TRIP SELECT
                   ================================================= */}
 
-                  <div className="mt-5 grid grid-cols-2 gap-2">
+                  <div className="captain-dashboard__duty-options">
 
                     {/* MORNING */}
 
@@ -2103,12 +2009,8 @@ function DriverDashboard() {
                           "morning"
                         );
                       }}
-                      className={`rounded-[16px] border px-3 py-3 text-left transition ${
-                        selectedTrip ===
-                        "morning"
-                          ? "border-[#E8B949] bg-[#FFF3D3]"
-                          : "border-[#EEE4D5] bg-white"
-                      } ${
+                      aria-pressed={selectedTrip === "morning"}
+                      className={`captain-dashboard__duty-option transition ${
                         currentHour >=
                         12
                           ? "opacity-45 cursor-not-allowed"
@@ -2134,13 +2036,9 @@ function DriverDashboard() {
                         )}
                       </div>
 
-                      <p className="mt-2 text-[10px] font-black text-black">
-                        Morning
-                      </p>
+                      <strong>Morning</strong>
 
-                      <p className="mt-0.5 text-[7px] text-[#9B9185]">
-                        Home → School
-                      </p>
+                      <small>Home → School</small>
                     </button>
 
                     {/* AFTERNOON */}
@@ -2174,12 +2072,8 @@ function DriverDashboard() {
                           "afternoon"
                         );
                       }}
-                      className={`rounded-[16px] border px-3 py-3 text-left transition ${
-                        selectedTrip ===
-                        "afternoon"
-                          ? "border-[#E8B949] bg-[#FFF3D3]"
-                          : "border-[#EEE4D5] bg-white"
-                      } ${
+                      aria-pressed={selectedTrip === "afternoon"}
+                      className={`captain-dashboard__duty-option transition ${
                         currentHour <
                           12 ||
                         currentHour >=
@@ -2207,13 +2101,9 @@ function DriverDashboard() {
                         )}
                       </div>
 
-                      <p className="mt-2 text-[10px] font-black text-black">
-                        Afternoon
-                      </p>
+                      <strong>Afternoon</strong>
 
-                      <p className="mt-0.5 text-[7px] text-[#9B9185]">
-                        School → Home
-                      </p>
+                      <small>School → Home</small>
                     </button>
                   </div>
                 </div>
@@ -2226,11 +2116,11 @@ function DriverDashboard() {
               <section>
                 <div className="mb-2 flex items-end justify-between px-1">
                   <div>
-                    <p className="text-[13px] font-black text-black">
+                    <p className="captain-dashboard__title">
                       Ready to start?
                     </p>
 
-                    <p className="mt-0.5 text-[8px] text-[#91877B]">
+                    <p className="captain-dashboard__start-description">
                       GPS and camera start automatically.
                     </p>
                   </div>
@@ -2245,7 +2135,7 @@ function DriverDashboard() {
                       className="text-[#4E854A]"
                     />
 
-                    <p className="text-[10px] font-black text-[#4E854A]">
+                    <p className="text-[12px] font-extrabold text-[#4E854A]">
                       Morning Duty Completed
                     </p>
                   </div>
@@ -2258,7 +2148,7 @@ function DriverDashboard() {
                       className="text-[#4E854A]"
                     />
 
-                    <p className="text-[10px] font-black text-[#4E854A]">
+                    <p className="text-[12px] font-extrabold text-[#4E854A]">
                       Afternoon Duty Completed
                     </p>
                   </div>
@@ -2267,10 +2157,10 @@ function DriverDashboard() {
                     ref={
                       sliderRef
                     }
-                    className="relative flex h-[60px] items-center overflow-hidden rounded-full border border-[#E9CB84] bg-[#FFF1C8] px-[5px]"
+                    className="captain-dashboard__slider"
                   >
                     <motion.div
-                      className="absolute inset-y-0 left-0 rounded-[17px] bg-[#FFD86A]"
+                      className="captain-dashboard__slider-progress"
                       style={{
                         width:
                           progressWidth,
@@ -2279,11 +2169,9 @@ function DriverDashboard() {
 
                     <motion.div
                       drag="x"
-                      dragConstraints={{
-                        left: 0,
-                        right:
-                          240,
-                      }}
+                      ref={sliderHandleRef}
+                      dragConstraints={sliderRef}
+                      dragMomentum={false}
                       dragElastic={
                         0
                       }
@@ -2299,14 +2187,18 @@ function DriverDashboard() {
                           0
                         );
 
-                        if (
-                          value >
-                          150
-                        ) {
+                        // Preserve the existing 150/240 swipe threshold as a
+                        // percentage of the available track on every screen.
+                        const track = sliderRef.current;
+                        const handle = sliderHandleRef.current;
+                        const travel = track && handle
+                          ? Math.max(0, track.clientWidth - handle.offsetWidth - 8)
+                          : 0;
+                        if (travel > 0 && value > travel * (150 / 240)) {
                           startTrip();
                         }
                       }}
-                      className="relative z-10 flex h-[50px] w-[50px] cursor-grab items-center justify-center rounded-full bg-[#FFB000]"
+                      className="captain-dashboard__slider-handle"
                     >
                       <Play
                         size={
@@ -2317,8 +2209,8 @@ function DriverDashboard() {
                       />
                     </motion.div>
 
-                    <div className="pointer-events-none absolute inset-0 flex items-center justify-center pl-9">
-                      <p className="text-[10px] font-black text-[#7B5600]">
+                    <div className="captain-dashboard__slider-label">
+                      <p>
                         Slide to
                         Start{" "}
                         {selectedTrip ===
@@ -2338,180 +2230,65 @@ function DriverDashboard() {
 
               <section>
                 <div className="mb-2 px-1">
-                  <p className="text-[8px] font-black tracking-[0.15em] text-[#B87700]">
-                    DUTY SUMMARY
+                  <p className="captain-dashboard__title">
+                    Duty summary
                   </p>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-[18px] border border-[#EEE4D5] bg-[#FFFDF8] p-4">
+                  <div className="captain-dashboard__card captain-dashboard__stat">
                     <Users
                       size={17}
                       className="text-[#B87700]"
                     />
 
-                    <p className="mt-3 text-[22px] leading-none font-black text-black">
+                    <p className="captain-dashboard__stat-value">
                       {driverData?.studentsAssigned ??
                         0}
                     </p>
 
-                    <p className="mt-1.5 text-[7px] font-bold tracking-[0.09em] text-[#978C7F]">
+                    <p className="captain-dashboard__stat-label">
                       STUDENTS
                     </p>
                   </div>
 
-                  <div className="rounded-[18px] border border-[#EEE4D5] bg-[#FFFDF8] p-4">
+                  <div className="captain-dashboard__card captain-dashboard__stat">
                     <Flag
                       size={17}
                       className="text-[#B87700]"
                     />
 
-                    <p className="mt-3 text-[22px] leading-none font-black text-black">
+                    <p className="captain-dashboard__stat-value">
                       {driverData?.todayTrips ??
                         0}
                     </p>
 
-                    <p className="mt-1.5 text-[7px] font-bold tracking-[0.09em] text-[#978C7F]">
+                    <p className="captain-dashboard__stat-label">
                       TRIPS TODAY
                     </p>
                   </div>
                 </div>
               </section>
-
-              {/* =================================================
-                  VEHICLE
-              ================================================= */}
-
-              <section className="flex items-center justify-between rounded-[18px] border border-[#EEE4D5] bg-[#FFFDF8] px-4 py-3.5">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-[12px] bg-[#FFF0C5]">
-                    <MapPin
-                      size={16}
-                      className="text-[#A97000]"
-                    />
-                  </div>
-
-                  <div>
-                    <p className="text-[8px] font-bold text-[#998E81]">
-                      YOUR VEHICLE
-                    </p>
-
-                    <p className="mt-0.5 text-[11px] font-black text-black">
-                      {driverData?.vehicleNumber ||
-                        driver?.vehicleNumber ||
-                        "--"}
-                    </p>
-                  </div>
-                </div>
-
-                <p className="text-[9px] font-semibold text-[#91877A]">
-                  {driverData?.vehicleType ||
-                    driver?.vehicleType ||
-                    "--"}
-                </p>
-              </section>
             </main>
+            </div>
 
             {/* =================================================
                 NAVIGATION
             ================================================= */}
 
-            <div className="fixed bottom-3 left-1/2 z-50 w-[calc(100%-32px)] max-w-[443px] -translate-x-1/2">
-              <nav className="flex h-[70px] items-center justify-around rounded-[22px] border border-[#EEE1CC] bg-[#FFFDF8] px-2 shadow-[0_7px_24px_rgba(100,70,20,0.07)]">
-                {[
-                  {
-                    icon:
-                      Home,
-                    label:
-                      "Home",
-                    path:
-                      "/dashboard",
-                  },
-                  {
-                    icon:
-                      Users,
-                    label:
-                      "Students",
-                    path:
-                      "/students",
-                  },
-                  {
-                    icon:
-                      Clock,
-                    label:
-                      "Trips",
-                    path:
-                      "/trips",
-                  },
-                  {
-                    icon:
-                      User,
-                    label:
-                      "Profile",
-                    path:
-                      "/profile",
-                  },
-                ].map(
-                  (
-                    item
-                  ) => {
-                    const Icon =
-                      item.icon;
-
-                    const active =
-                      item.path ===
-                      "/dashboard";
-
-                    return (
-                      <button
-                        type="button"
-                        key={
-                          item.path
-                        }
-                        onClick={() =>
-                          navigate(
-                            item.path
-                          )
-                        }
-                        className="relative flex h-full min-w-[62px] flex-col items-center justify-center"
-                      >
-                        <Icon
-                          size={
-                            18
-                          }
-                          strokeWidth={
-                            active
-                              ? 2.4
-                              : 1.8
-                          }
-                          className={
-                            active
-                              ? "text-[#B87700]"
-                              : "text-[#A8A29A]"
-                          }
-                        />
-
-                        <span
-                          className={`mt-1 text-[7px] ${
-                            active
-                              ? "font-black text-[#B87700]"
-                              : "font-medium text-[#A8A29A]"
-                          }`}
-                        >
-                          {
-                            item.label
-                          }
-                        </span>
-
-                        {active && (
-                          <span className="absolute bottom-[5px] h-1 w-1 rounded-full bg-[#FFB000]" />
-                        )}
-                      </button>
-                    );
-                  }
-                )}
-              </nav>
-            </div>
+            <nav aria-label="Captain navigation" className="captain-dashboard__nav">
+              {[
+                { icon: Home, label: "Home", path: "/dashboard" },
+                { icon: Users, label: "Students", path: "/students" },
+                { icon: Clock, label: "Trips", path: "/trips" },
+                { icon: User, label: "Profile", path: "/profile" },
+              ].map(({ icon: Icon, label, path }) => (
+                <button type="button" key={path} onClick={() => navigate(path)} aria-current={path === "/dashboard" ? "page" : undefined} className="captain-dashboard__nav-item">
+                  <span className="captain-dashboard__nav-icon"><Icon size={21} strokeWidth={path === "/dashboard" ? 2.1 : 1.8} aria-hidden="true" /></span>
+                  <span>{label}</span>
+                </button>
+              ))}
+            </nav>
           </div>
         </div>
       ) : (

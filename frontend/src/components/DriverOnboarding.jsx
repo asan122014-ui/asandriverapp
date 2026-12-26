@@ -1,299 +1,146 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
-  ArrowLeft,
-  ArrowRight,
-  Bell,
-  BusFront,
-  Check,
-  CheckCircle2,
-  Clock3,
-  MapPin,
-  Navigation,
-  Play,
-  ShieldCheck,
-  Users,
+  ArrowRight, CalendarDays, CheckCircle2, Clock3, Coins, FileCheck2,
+  IndianRupee, MapPin, Navigation, ShieldCheck, UserRound, UsersRound,
 } from "lucide-react";
 import routeMap from "../assets/driver-onboarding/route-map.png";
 import liveJourneyMap from "../assets/driver-onboarding/live-journey-map.png";
+import "./DriverOnboarding.css";
 
 const slides = [
-  {
-    id: "verified",
-    eyebrow: "YOUR DRIVER PROFILE",
-    title: "Start with a profile families can trust.",
-    description:
-      "Complete your driver, vehicle and document details. Once the institute verifies your profile, your ASAN Driver workspace is ready.",
-    value: "A verified start",
-    valueDescription: "Your profile and vehicle details stay together.",
-  },
-  {
-    id: "duty",
-    eyebrow: "YOUR DAILY DUTY",
-    title: "Know your route before the first stop.",
-    description:
-      "Check your morning or afternoon duty, assigned route and student list, then start the trip when you are ready.",
-    value: "One clear duty plan",
-    valueDescription: "Your route and students are ready in one place.",
-  },
-  {
-    id: "trip",
-    eyebrow: "LIVE TRIP TOOLS",
-    title: "Follow the journey, one stop at a time.",
-    description:
-      "Use the live map and navigation pointer, follow the next stop, and update each student as they are picked up or dropped off.",
-    value: "Every stop accounted for",
-    valueDescription: "Trip progress updates as you record each student’s status.",
-  },
-  {
-    id: "requests",
-    eyebrow: "RIDE REQUESTS",
-    title: "Review a request before you decide.",
-    description:
-      "Open Ride requests to review the route, schedule and distance-based driver amount, then accept or reject the request.",
-    value: "Clear details up front",
-    valueDescription: "Accepted requests continue into your driver workflow.",
-  },
+  { id: "verified", title: "Start with a profile families can trust.", description: "Add your driver, vehicle and document details for verification." },
+  { id: "duty", title: "Know your route before the first stop.", description: "Check your duty, route and student list before starting." },
+  { id: "trip", title: "Follow the journey, one stop at a time.", description: "Navigate your route and update every pickup and drop-off." },
+  { id: "requests", title: "Review a request before you decide.", description: "Check the route, schedule and driver amount before accepting." },
+  { id: "partner", title: "Partner with ASAN RIDES", description: "Get monthly bookings and regular customers for your vehicle." },
 ];
 
-function Brand() {
-  return (
-    <div className="flex items-center gap-2.5">
-      <span className="flex h-10 w-10 items-center justify-center rounded-[14px] bg-[#FFB400] text-black shadow-[0_7px_18px_rgba(222,157,0,0.2)]">
-        <BusFront size={21} strokeWidth={2.3} />
-      </span>
-      <span>
-        <span className="block text-[17px] font-black tracking-[-0.04em] text-black">
-          ASAN <span className="text-[#B87700]">Captain</span>
-        </span>
-        <span className="mt-0.5 block text-[8px] font-bold uppercase tracking-[0.17em] text-[#9B8262]">
-          Driver workspace
-        </span>
-      </span>
-    </div>
-  );
-}
-
-function VerifiedVisual() {
-  return (
-    <div className="rounded-[25px] border border-[#F1DDA8] bg-white p-5 shadow-[0_16px_35px_rgba(75,57,20,0.07)]">
-      <div className="flex items-center justify-between">
-        <div>
-          <p className="text-[9px] font-black uppercase tracking-[0.16em] text-[#A57916]">Driver profile</p>
-          <p className="mt-1.5 text-[19px] font-black text-[#171717]">Ready for review</p>
-        </div>
-        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FFF2C8] text-[#B77D00]">
-          <ShieldCheck size={23} />
-        </span>
+function Illustration({ id }) {
+  if (id === "duty" || id === "trip") {
+    return (
+      <div className="captain-intro__map-art">
+        <img src={id === "duty" ? routeMap : liveJourneyMap}
+          alt={id === "duty" ? "Illustrated school and home route" : "Illustrated live route"} draggable={false} />
+        {id === "trip" && <span className="captain-intro__navigation-pin"><Navigation size={26} fill="currentColor" /></span>}
       </div>
-      <div className="mt-5 space-y-2.5">
-        {[
-          [<CheckCircle2 size={17} />, "Driver details", "Profile information"],
-          [<BusFront size={17} />, "Vehicle", "Registration and capacity"],
-          [<ShieldCheck size={17} />, "Documents", "Institute verification"],
-        ].map(([icon, title, detail]) => (
-          <div key={title} className="flex items-center gap-3 rounded-[17px] border border-[#F0E8D8] bg-[#FFFCF6] px-3.5 py-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFF0B8] text-[#B77D00]">{icon}</span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-[12px] font-extrabold text-[#171717]">{title}</span>
-              <span className="mt-0.5 block text-[10px] text-[#8E8173]">{detail}</span>
-            </span>
-            <Check size={16} className="text-[#22A56A]" />
+    );
+  }
+  if (id === "partner") {
+    return (
+      <img className="captain-intro__partner-hero" src="/onboarding/ASAN_Driver_Auto_Van.png"
+        alt="A yellow auto rickshaw and white passenger van" width={1536} height={1024} draggable={false} />
+    );
+  }
+  return (
+    <div className={`captain-intro__vehicle-art captain-intro__vehicle-art--${id}`} aria-hidden="true">
+      <img src="/onboarding/rickshaw.png" alt="" draggable={false} />
+      {id === "verified" ? (
+        <div className="captain-intro__profile-art">
+          <div className="captain-intro__art-avatar"><UserRound size={27} /></div>
+          <div className="captain-intro__art-lines"><i /><i /><i /></div>
+          <span className="captain-intro__art-document"><FileCheck2 size={22} /></span>
+          <span className="captain-intro__art-check"><ShieldCheck size={30} /></span>
+        </div>
+      ) : (
+        <div className="captain-intro__request-art">
+          <div className="captain-intro__request-icons">
+            <span><MapPin size={22} /></span><i /><span><Clock3 size={22} /></span>
+            <span><IndianRupee size={22} /></span>
           </div>
-        ))}
-      </div>
+          <span className="captain-intro__art-check"><CheckCircle2 size={30} /></span>
+        </div>
+      )}
     </div>
   );
 }
 
-function DutyVisual() {
+function Benefits() {
   return (
-    <div className="relative overflow-hidden rounded-[25px] border border-[#F1DDA8] bg-white p-3 shadow-[0_16px_35px_rgba(75,57,20,0.07)]">
-      <div className="relative h-[210px] overflow-hidden rounded-[19px] bg-[#FFF6E3]">
-        <img src={routeMap} alt="Illustrated school route map" className="h-full w-full object-cover" loading="lazy" draggable={false} />
-        <div className="absolute left-3 top-3 rounded-full border border-white/80 bg-white/95 px-3 py-1.5 text-[8px] font-black uppercase tracking-[0.12em] text-[#9B6700] shadow-sm">
-          Route preview
+    <div className="captain-intro__benefits" aria-label="Partner benefits">
+      {[ [CalendarDays, "Monthly Bookings"], [UsersRound, "Regular Customers"], [Coins, "Better Earnings"] ].map(([Icon, label]) => (
+        <div className="captain-intro__benefit" key={label}>
+          <Icon aria-hidden="true" size={29} strokeWidth={2.5} />
+          <span>{label}</span>
         </div>
-        <div className="absolute bottom-3 left-3 right-3 flex items-center gap-3 rounded-[17px] border border-white/80 bg-white/95 p-3 shadow-md backdrop-blur">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[13px] bg-[#FFB400] text-black">
-            <Navigation size={19} />
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-[8px] font-black uppercase tracking-[0.12em] text-[#A57916]">Afternoon duty</span>
-            <span className="mt-1 block truncate text-[13px] font-black text-[#171717]">School <span className="text-[#C88A00]">→</span> Home</span>
-          </span>
-          <span className="rounded-full bg-[#EAF7EF] px-2.5 py-1 text-[8px] font-extrabold text-[#247B4E]">Ready</span>
-        </div>
-      </div>
+      ))}
     </div>
   );
 }
 
-function TripVisual() {
-  return (
-    <div className="overflow-hidden rounded-[25px] border border-[#F1DDA8] bg-white p-3 shadow-[0_16px_35px_rgba(75,57,20,0.07)]">
-      <div className="relative h-[188px] overflow-hidden rounded-[19px] bg-[#FFF6E3]">
-        <img src={liveJourneyMap} alt="Illustrated live route map" className="h-full w-full object-cover" loading="lazy" draggable={false} />
-        <div className="absolute left-3 top-3 flex items-center gap-2 rounded-full border border-white/80 bg-white/95 px-3 py-1.5 shadow-sm">
-          <span className="h-2 w-2 rounded-full bg-[#20B877] shadow-[0_0_0_4px_rgba(32,184,119,0.12)]" />
-          <span className="text-[8px] font-black uppercase tracking-[0.12em] text-[#247B4E]">Live trip</span>
-        </div>
-        <span className="absolute right-[27%] top-[33%] flex h-10 w-10 items-center justify-center rounded-full border-[3px] border-white bg-[#FFB400] text-black shadow-lg">
-          <Navigation size={18} fill="currentColor" />
-        </span>
-        <div className="absolute bottom-3 left-3 right-3 rounded-[17px] border border-white/80 bg-white/95 p-3 shadow-md backdrop-blur">
-          <div className="flex items-center justify-between">
-            <span className="text-[8px] font-black uppercase tracking-[0.12em] text-[#A57916]">Next stop</span>
-            <span className="rounded-full bg-[#FFF0B8] px-2.5 py-1 text-[8px] font-extrabold text-[#9B6700]">Stop 2</span>
-          </div>
-          <div className="mt-2 flex items-center gap-2">
-            {[1, 2, 3, 4].map((stop, index) => (
-              <span key={stop} className={`flex h-7 w-7 items-center justify-center rounded-full text-[9px] font-black ${index < 2 ? "bg-[#FFB400] text-black" : "border border-[#E8DDC9] bg-[#FFFCF6] text-[#9B907F]"}`}>{stop}</span>
-            ))}
-            <span className="ml-auto flex items-center gap-1 text-[8px] font-bold text-[#7C7367]"><MapPin size={12} /> Ordered stops</span>
-          </div>
-        </div>
-      </div>
-      <div className="mt-3 grid grid-cols-3 divide-x divide-[#EFE5D5] rounded-[16px] border border-[#F0E8D8] bg-[#FFFCF6] py-2.5 text-center">
-        <span className="text-[9px] font-bold text-[#6F6254]">Navigate</span>
-        <span className="text-[9px] font-bold text-[#6F6254]">Pick up</span>
-        <span className="text-[9px] font-bold text-[#6F6254]">Drop off</span>
-      </div>
-    </div>
-  );
-}
+export default function DriverOnboarding({ onComplete, requestingPermissions = false }) {
+  const railRef = useRef(null);
+  const dotsRef = useRef(null);
+  const [current, setCurrent] = useState(0);
+  const last = slides.length - 1;
+  const clamp = (index) => Math.max(0, Math.min(index, last));
 
-function RequestVisual() {
-  return (
-    <div className="relative overflow-hidden rounded-[25px] border border-[#F1DDA8] bg-white p-5 shadow-[0_16px_35px_rgba(75,57,20,0.07)]">
-      <div className="absolute -right-12 -top-14 h-40 w-40 rounded-full bg-[#FFF1C3]" />
-      <div className="relative flex items-center justify-between">
-        <div>
-          <p className="text-[9px] font-black uppercase tracking-[0.16em] text-[#A57916]">Ride request</p>
-          <p className="mt-1.5 text-[19px] font-black text-[#171717]">Review the details</p>
-        </div>
-        <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#FFF0B8] text-[#9B6700]"><Bell size={21} /></span>
-      </div>
-      <div className="relative mt-4 rounded-[18px] border border-[#F0E8D8] bg-[#FFFCF6] p-4">
-        <div className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-[#C88A00]"><MapPin size={18} /></span>
-          <span><span className="block text-[11px] font-extrabold text-[#171717]">Pickup and destination</span><span className="mt-0.5 block text-[9px] text-[#8E8173]">Route and schedule details</span></span>
-        </div>
-        <div className="my-3 border-t border-[#EFE5D5]" />
-        <div className="flex items-center justify-between gap-3">
-          <span><span className="block text-[9px] text-[#8E8173]">Driver amount</span><span className="mt-1 block text-[12px] font-black text-[#171717]">Distance charges</span></span>
-          <span className="rounded-full bg-[#FFF0B8] px-3 py-1.5 text-[8px] font-extrabold text-[#9B6700]">Shown upfront</span>
-        </div>
-      </div>
-      <div className="relative mt-3 grid grid-cols-2 gap-2.5">
-        <span className="flex h-11 items-center justify-center gap-2 rounded-[14px] bg-[#FFB400] text-[10px] font-black text-black"><CheckCircle2 size={15} /> Accept</span>
-        <span className="flex h-11 items-center justify-center gap-2 rounded-[14px] border border-[#E8DDC9] bg-white text-[10px] font-black text-[#51483D]">Review later</span>
-      </div>
-    </div>
-  );
-}
+  function goTo(index) {
+    const rail = railRef.current;
+    if (!rail) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    rail.scrollTo({ left: clamp(index) * rail.clientWidth, behavior: reduceMotion ? "auto" : "smooth" });
+  }
 
-function Visual({ id }) {
-  if (id === "verified") return <VerifiedVisual />;
-  if (id === "duty") return <DutyVisual />;
-  if (id === "trip") return <TripVisual />;
-  return <RequestVisual />;
-}
+  function syncSlide({ currentTarget: rail }) {
+    if (!rail.clientWidth) return;
+    const progress = clamp(rail.scrollLeft / rail.clientWidth);
+    const fraction = progress - Math.floor(progress);
+    dotsRef.current?.style.setProperty("--intro-dot-progress", progress.toFixed(5));
+    dotsRef.current?.style.setProperty("--intro-dot-stretch", (1 + Math.sin(Math.PI * fraction) * 0.35).toFixed(4));
+    setCurrent(Math.round(progress));
+  }
 
-export default function DriverOnboarding({ onComplete }) {
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const scrollRef = useRef(null);
-
-  useLayoutEffect(() => {
-    scrollRef.current?.scrollTo({ top: 0, left: 0, behavior: "auto" });
-  }, [currentSlide]);
-  const slide = slides[currentSlide];
-  const isFirst = currentSlide === 0;
-  const isLast = currentSlide === slides.length - 1;
-
-  const next = () => {
-    if (isLast) {
-      onComplete();
-      return;
-    }
-    setCurrentSlide((current) => current + 1);
-  };
-
-  const back = () => {
-    if (!isFirst) setCurrentSlide((current) => current - 1);
-  };
+  function handleKeys(event) {
+    const actions = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: last };
+    if (!Object.hasOwn(actions, event.key)) return;
+    event.preventDefault();
+    goTo(actions[event.key]);
+  }
 
   return createPortal(
-    <div className="fixed inset-0 z-[99990] grid grid-rows-[minmax(0,1fr)_auto] overflow-hidden bg-[#FFF9EF] pt-[var(--asan-inset-top,0px)] pb-[var(--asan-inset-bottom,0px)] text-black">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="pointer-events-none absolute -right-24 -top-28 h-[300px] w-[300px] rounded-full bg-[#FFF0BD]" />
-        <div className="pointer-events-none absolute -bottom-28 -left-24 h-[260px] w-[260px] rounded-full bg-[#FFF2D1]" />
-      </div>
-      <div ref={scrollRef} className="relative min-h-0 min-w-0 overflow-x-hidden overflow-y-auto overscroll-y-contain touch-pan-y">
-        <main className="relative mx-auto w-full max-w-md px-5 pb-5 pt-5">
-          <header className="flex items-center justify-between">
-            <Brand />
-            <button type="button" onClick={onComplete} style={{ minHeight: 48, minWidth: 48 }} className="shrink-0 rounded-2xl border border-[#E9DFC9] bg-white px-4 py-2.5 text-[11px] font-black text-[#403A32] shadow-sm transition active:scale-95">Skip</button>
-          </header>
-
-          <section key={slide.id} className="mt-7 animate-scaleIn">
-            <p className="text-[9px] font-black uppercase tracking-[0.18em] text-[#B87700]">{slide.eyebrow}</p>
-            <h1 className="mt-2 max-w-[350px] text-[29px] font-black leading-[1.04] tracking-[-0.04em]">{slide.title}</h1>
-            <p className="mt-3 max-w-[360px] text-[12px] font-medium leading-[1.7] text-[#817668]">{slide.description}</p>
-          </section>
-
-          <section key={`${slide.id}-visual`} className="mt-5 animate-scaleIn" aria-label={`${slide.eyebrow} illustration`}>
-            <Visual id={slide.id} />
-          </section>
-
-          <section className="mt-5">
-            <p className="text-[8px] font-black uppercase tracking-[0.18em] text-[#B87700]">Made for your school run</p>
-            <div className="mt-2.5 flex items-center gap-3 rounded-[19px] border border-[#F0DFC0] bg-white px-3.5 py-3.5 shadow-[0_8px_22px_rgba(66,48,19,0.05)]">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#FFF0B8] text-[#B77D00]">
-                {slide.id === "verified" && <ShieldCheck size={19} />}
-                {slide.id === "duty" && <Clock3 size={19} />}
-                {slide.id === "trip" && <Users size={19} />}
-                {slide.id === "requests" && <Bell size={19} />}
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-[12px] font-black text-[#171717]">{slide.value}</span>
-                <span className="mt-0.5 block text-[9px] leading-4 text-[#8E8173]">{slide.valueDescription}</span>
-              </span>
+    <main className="captain-intro" data-final={current === last} aria-label="ASAN Captain introduction">
+      <div className="captain-intro__rail" ref={railRef} onScroll={syncSlide} onKeyDown={handleKeys}
+        tabIndex={0} aria-label="Onboarding slides. Swipe or use the left and right arrow keys.">
+        {slides.map((slide, index) => (
+          <section key={slide.id} className={`captain-intro__slide ${slide.id === "partner" ? "captain-intro__slide--partner" : ""}`}
+            aria-label={`Slide ${index + 1} of ${slides.length}`} aria-hidden={current !== index}>
+            <img className="captain-intro__logo" src="/onboarding/ASAN_Captain_Logo_Final.png"
+              alt="ASAN Rides Captain" width={2169} height={725} draggable={false} />
+            <div className="captain-intro__art">
+              <Illustration id={slide.id} />
             </div>
+            <div className="captain-intro__copy">
+              <h1>{slide.id === "partner" ? <>Partner with<br />ASAN RIDES</> : slide.title}</h1>
+              <p className="captain-intro__description">{slide.description}</p>
+            </div>
+            {slide.id === "partner" && <Benefits />}
           </section>
-
-        </main>
+        ))}
       </div>
-
-      <footer className="relative min-w-0 border-t border-[#E9DFC9] bg-[#FFF9EF]">
-        <div className="mx-auto w-full max-w-md px-5 pb-3 pt-2.5">
-          <div className="flex items-center justify-center gap-2" aria-label={`Page ${currentSlide + 1} of ${slides.length}`}>
-            {slides.map((item, index) => (
-              <span key={item.id} className={`h-2 rounded-full transition-all duration-300 ${index === currentSlide ? "w-7 bg-[#FFB400]" : "w-2 bg-[#E8DECB]"}`} />
-            ))}
-          </div>
-
-          <nav className="mt-2.5 flex items-center gap-3" aria-label="Introduction navigation">
-            {!isFirst && (
-              <button type="button" onClick={back} aria-label="Previous page" className="flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-[18px] border border-[#E6D7BC] bg-white text-black shadow-sm transition active:scale-95">
-                <ArrowLeft size={20} aria-hidden="true" />
-              </button>
-            )}
-            <button type="button" onClick={next} className={`flex h-[54px] flex-1 items-center rounded-[20px] border border-[#F3C04E] bg-[#FFF0BF] px-4 text-[12px] font-black text-black shadow-[0_8px_20px_rgba(201,142,19,0.1)] transition active:scale-[0.99] ${isLast ? "justify-between" : "justify-center gap-3"}`}>
-              {isLast ? (
-                <>
-                  <span className="flex items-center gap-2.5"><span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFB400]"><Play size={16} fill="currentColor" /></span>Get Started</span>
-                  <ArrowRight size={19} />
-                </>
-              ) : (
-                <>Next <ArrowRight size={18} aria-hidden="true" /></>
-              )}
-            </button>
-          </nav>
-        </div>
+      <nav ref={dotsRef} className="captain-intro__dots" aria-label="Introduction slide selection">
+        <span className="captain-intro__dot-thumb" aria-hidden="true" />
+        {slides.map((slide, index) => (
+          <button key={slide.id} className="captain-intro__dot" type="button"
+            aria-label={`Slide ${index + 1}: ${slide.title}`}
+            aria-current={current === index ? "step" : undefined}
+            onClick={() => goTo(index)}><span /></button>
+        ))}
+      </nav>
+      <footer className="captain-intro__action">
+        {current === last && (
+          <button type="button" className="captain-intro__start" onClick={onComplete} disabled={requestingPermissions}>
+            <span>{requestingPermissions ? "Setting up permissions..." : "Get Started"}</span><ArrowRight size={23} aria-hidden="true" />
+          </button>
+        )}
       </footer>
-    </div>,
-    // The introduction owns its scroll region, separate from the app's iOS scroll host.
+      {requestingPermissions && (
+        <div role="status" className="captain-intro__permission-status">
+          <strong>Allow app permissions</strong>
+          <p>Location for active ride tracking, camera for ride and verification photos, and notifications for important ride updates. You can decline and manage permissions in Settings.</p>
+        </div>
+      )}
+    </main>,
     document.getElementById("root")
   );
 }

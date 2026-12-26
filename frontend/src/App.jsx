@@ -4,6 +4,7 @@ import NotificationAccess, { requestExplainedPushPermission, requestExplainedWeb
 import {
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from "react";
 
@@ -63,6 +64,9 @@ import VerificationPending from "./pages/VerificationPending";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import DriverOnboarding from "./components/DriverOnboarding";
+import { Camera } from "@capacitor/camera";
+import { Geolocation } from "@capacitor/geolocation";
+import { requestCaptainOnboardingPermissions } from "./utils/captainOnboardingPermissions";
 
 /* =========================================================
    GOOGLE MAP LIBRARIES
@@ -90,13 +94,33 @@ function App() {
     }
   });
 
-  const completeDriverOnboarding = () => {
+  const [onboardingPermissions, setOnboardingPermissions] = useState(false);
+  const onboardingBusy = useRef(false);
+  const onboardingNotificationChecked = useRef(false);
+  const completeDriverOnboarding = async () => {
+    if (onboardingBusy.current) return;
+    onboardingBusy.current = true;
     try {
-      localStorage.setItem("asan_driver_onboarding_completed", "true");
-    } catch (error) {
-      console.warn("Unable to save driver onboarding state:", error);
+      if (Capacitor.getPlatform() === "android") {
+        setOnboardingPermissions(true);
+        const result = await requestCaptainOnboardingPermissions({
+          platform: Capacitor.getPlatform(), geolocation: Geolocation, camera: Camera, push: PushNotifications,
+        });
+        onboardingNotificationChecked.current = result.notificationChecked;
+        if (result.notificationChecked) {
+          try { localStorage.setItem("asan_driver_onboarding_notifications_checked", "true"); } catch { /* Storage unavailable. */ }
+        }
+      }
+    } finally {
+      try {
+        localStorage.setItem("asan_driver_onboarding_completed", "true");
+      } catch (error) {
+        console.warn("Unable to save driver onboarding state:", error);
+      }
+      setOnboardingPermissions(false);
+      setShowDriverOnboarding(false);
+      onboardingBusy.current = false;
     }
-    setShowDriverOnboarding(false);
   };
 
   /* =======================================================
@@ -402,6 +426,8 @@ function App() {
     */
 
     if (
+      showDriverOnboarding ||
+      onboardingPermissions ||
       !driver?._id ||
       !accessToken ||
       driverStatus ===
@@ -499,7 +525,12 @@ function App() {
       async () => {
         try {
           const permissionResult =
-            await (async () => { const current = await PushNotifications.checkPermissions(); return current.receive === "prompt" ? requestExplainedPushPermission(PushNotifications) : current; })();
+            await (async () => {
+              const current = await PushNotifications.checkPermissions();
+              let checked = onboardingNotificationChecked.current;
+              try { checked ||= localStorage.getItem("asan_driver_onboarding_notifications_checked") === "true"; } catch { /* Storage unavailable. */ }
+              return current.receive === "prompt" && !checked ? requestExplainedPushPermission(PushNotifications) : current;
+            })();
 
           if (
             permissionResult.receive !==
@@ -729,6 +760,8 @@ function App() {
     driver?._id,
     driverStatus,
     accessToken,
+    showDriverOnboarding,
+    onboardingPermissions,
   ]);
 
   /* =======================================================
@@ -736,7 +769,7 @@ function App() {
   ======================================================= */
 
   if (showDriverOnboarding) {
-    return <DriverOnboarding onComplete={completeDriverOnboarding} />;
+    return <DriverOnboarding onComplete={completeDriverOnboarding} requestingPermissions={onboardingPermissions} />;
   }
 
   /* =======================================================

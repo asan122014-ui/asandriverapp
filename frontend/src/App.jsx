@@ -1,5 +1,8 @@
 import { scrollAppTo } from "./layout/appViewport";
-import ConnectionNotice from "./components/ConnectionNotice";
+import CaptainSystemMonitor from "./components/CaptainSystemMonitor";
+import CaptainPermissionReview from "./components/CaptainPermissionReview";
+import CaptainSessionRecovery from "./components/CaptainSessionRecovery";
+import { permissionReviewNeeded } from "./utils/captainSystemStatus";
 import CaptainForegroundNotices from "./components/CaptainForegroundNotices";
 import NotificationAccess, { requestExplainedPushPermission, requestExplainedWebPermission } from "./components/NotificationAccess";
 import {
@@ -14,6 +17,7 @@ import {
   Route,
   Routes,
   useLocation,
+  useNavigate,
 } from "react-router-dom";
 
 import {
@@ -85,6 +89,7 @@ const LIBRARIES = [
 function App() {
   const location =
     useLocation();
+  const navigate = useNavigate();
 
   const [showDriverOnboarding, setShowDriverOnboarding] = useState(() => {
     try {
@@ -114,6 +119,7 @@ function App() {
           platform: Capacitor.getPlatform(), geolocation: Geolocation, camera: Camera, push: PushNotifications,
         });
         onboardingNotificationChecked.current = result.notificationChecked;
+        if (permissionReviewNeeded(result)) navigate("/permissions", { replace: true, state: { onboarding: true } });
         if (result.notificationChecked) {
           try { localStorage.setItem("asan_driver_onboarding_notifications_checked", "true"); } catch { /* Storage unavailable. */ }
         }
@@ -793,7 +799,7 @@ function App() {
 
   return (
     <>
-      <ConnectionNotice /><NotificationAccess role="driver" readNotification={(id) => axios.put(`/notifications/${id}/read`)} />
+      <CaptainSystemMonitor /><NotificationAccess role="driver" readNotification={(id) => axios.put(`/notifications/${id}/read`)} />
       {accessToken && driver?._id && ["approved","pending"].includes(driverStatus) && <CaptainForegroundNotices key={driver._id} accountId={driver._id} approved={driverStatus === "approved"} /> }
       <Toaster
         position="top-center"
@@ -805,11 +811,13 @@ function App() {
           role="status"
           className="driver-map-unavailable fixed inset-x-3 top-3 z-[100] mx-auto max-w-xl rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950 shadow-lg"
         >
-          Maps are unavailable, but you can keep using the driver app. Check the Google Maps API key and its website restrictions to restore map features.
+          Maps are unavailable. You can keep using the app. Check your connection and try again.
         </div>
       )}
 
       <Routes>
+        <Route path="/system/session" element={<CaptainSessionRecovery />} />
+        <Route path="/permissions" element={<CaptainPermissionReview />} />
 
         {/* =================================================
             ROOT

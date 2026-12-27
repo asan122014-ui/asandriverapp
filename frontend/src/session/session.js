@@ -1,3 +1,4 @@
+import {recoveryReason,SYSTEM_RECOVERY_KEY} from '../utils/captainSystemStatus';
 import axios from 'axios';
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import { createSessionController } from './sessionController';
@@ -16,7 +17,7 @@ export const session = createSessionController({
  readAccess:()=>localStorage.getItem('accessToken'),
  writeAccess:token=>{if(token)localStorage.setItem('accessToken',token);else localStorage.removeItem('accessToken');window.dispatchEvent(new Event('asan:session-updated'));},
  writeAccount:account=>localStorage.setItem('driver',JSON.stringify(account)),
- onInvalid:()=>{localStorage.removeItem('driver');window.dispatchEvent(new CustomEvent('asan:unauthorized'));if(location.pathname!=='/DriverLogin')location.assign('/DriverLogin');},
+ onInvalid:(error)=>{localStorage.removeItem('driver');const reason=recoveryReason(error);try{sessionStorage.setItem(SYSTEM_RECOVERY_KEY,reason);}catch{}window.dispatchEvent(new CustomEvent('asan:unauthorized'));if(location.pathname!=='/system/session'&&location.pathname!=='/DriverLogin')location.assign('/system/session');},
 });
 export async function initializeSession() {
  try { await session.ensure(); } catch { /* An offline launch keeps the saved session. */ }

@@ -23,6 +23,8 @@ import com.google.android.gms.location.Priority;
 public class LocationService extends Service {
 
     private static final String CHANNEL_ID = "LocationServiceChannel";
+    private static volatile boolean trackingActive;
+    public static boolean isTrackingActive() { return trackingActive; }
     private FusedLocationProviderClient fusedLocationClient;
     private LocationCallback locationCallback;
 
@@ -59,6 +61,7 @@ public class LocationService extends Service {
             return START_NOT_STICKY;
         }
 
+        trackingActive = true;
         startLocationUpdates();
 
         // Return START_NOT_STICKY so the service doesn't restart automatically if the app is killed
@@ -95,6 +98,7 @@ public class LocationService extends Service {
 
     @Override
     public void onDestroy() {
+        trackingActive = false;
         super.onDestroy();
         if (fusedLocationClient != null && locationCallback != null) {
             fusedLocationClient.removeLocationUpdates(locationCallback);

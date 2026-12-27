@@ -47,6 +47,7 @@ public class MainActivity extends BridgeActivity {
                 && SystemClock.uptimeMillis() - splashStarted < 8000);
         splashScreen.setOnExitAnimationListener(provider -> provider.remove());
         registerPlugin(TripTrackingPlugin.class);
+        registerPlugin(CaptainSystemPlugin.class);
         registerPlugin(SessionVaultPlugin.class);
         super.onCreate(savedInstanceState);
         WindowCompat.enableEdgeToEdge(getWindow());

@@ -3002,6 +3002,7 @@ function Profile() {
   ];
 
   const settings = [
+    { icon: Shield, label: "App permissions", description: "Location, camera and notifications", path: "/permissions" },
     {
       icon:
         Bell,

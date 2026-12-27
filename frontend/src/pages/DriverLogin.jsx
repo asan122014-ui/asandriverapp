@@ -28,6 +28,7 @@ import axios from "../utils/axiosInstance";
 import MapPicker from "../components/MapPicker";
 import CaptainAuthFirstStep from "../components/CaptainAuthFirstStep";
 import { hasAcceptedCaptainAgreement, recordCaptainAgreement } from "../utils/captainLegalDocuments";
+import { registrationUploadError, registrationVerificationOptions, registrationFailureMessage, registrationChallenge } from "../utils/captainRegistrationOtp";
 import CaptainEmailVerified from "../components/CaptainEmailVerified";
 import CaptainLoginOtp from "../components/CaptainLoginOtp";
 import SignupCameraCapture from "../components/SignupCameraCapture";
@@ -244,6 +245,7 @@ function DriverLogin() {
      REGISTRATION OTP
   ======================================================= */
 
+  const [registerProof, setRegisterProof] = useState(null);
   const [
     registerOtp,
     setRegisterOtp,
@@ -320,7 +322,7 @@ function DriverLogin() {
     2: [!address.trim() || !Number.isFinite(latitude) || !Number.isFinite(longitude) ? "Select your home location on the map." : ""],
     3: [registrationErrors.licenseNumber, registrationErrors.vehicleNumber, registrationErrors.vehicleType, ...["licenseFront", "licenseBack", "rcFront", "rcBack", "insurance"].map((key) => uploadError(requiredUploads[key]) ? `${uploadLabels[key]}: ${uploadError(requiredUploads[key])}` : "")],
     4: [!selectedId ? "Select your identity document type." : "", ...["idFront", "idBack"].map((key) => uploadError(requiredUploads[key]) ? `${uploadLabels[key]}: ${uploadError(requiredUploads[key])}` : "")],
-    6: [registrationErrors.email, uploadError(profilePhoto)],
+    6: [registrationErrors.email, uploadError(profilePhoto), registrationUploadError(requiredUploads)],
     7: [!validOtp(registerOtp) ? "Enter the 6-digit verification code using numbers only." : ""],
   };
   const identityTypeRef = useRef("");
@@ -723,6 +725,7 @@ function DriverLogin() {
         return;
       }
       const requestKey = location.key;
+      const requestedEmail = email.trim().toLowerCase();
 
       if (
         !profilePhoto
@@ -763,9 +766,10 @@ function DriverLogin() {
           return;
         }
 
-        setRegisterOtp(
-          ""
-        );
+        const proof = registrationChallenge(res.data, requestedEmail);
+        if (!proof) { setRegistrationServerError("The verification request was not confirmed. Please request a new code."); return; }
+        setRegisterProof(proof);
+        setRegisterOtp("");
 
         setRegisterResendTimer(
           60
@@ -810,6 +814,7 @@ function DriverLogin() {
       setAttemptedStep(7);
       setRegistrationServerError("");
       if ((stepErrors[7] || []).some(Boolean)) return;
+      if (!registerProof || registerProof.email !== email.trim().toLowerCase()) { setRegistrationServerError("Request a new OTP for your current email address."); return; }
       if ([1, 2, 3, 4, 6].some(step => (stepErrors[step] || []).some(Boolean))) {
         setRegistrationServerError("Review your earlier registration details using Back before continuing.");
         return;
@@ -852,6 +857,7 @@ function DriverLogin() {
           "otp",
           registerOtp
         );
+        formData.append("challengeId", registerProof.challengeId);
 
         formData.append(
           "name",
@@ -960,7 +966,8 @@ function DriverLogin() {
         const res =
           await axios.post(
             "/driver-auth/verify-register-otp",
-            formData
+            formData,
+            registrationVerificationOptions
           );
 
         const token =
@@ -995,20 +1002,9 @@ function DriverLogin() {
       } catch (
         error
       ) {
-        setRegistrationServerError(error?.response?.data?.message || "Unable to submit. Please try again.");
-        console.error(
-          "REGISTER DRIVER ERROR:",
-          error?.response
-            ?.data ||
-            error
-        );
-
-        toast.error(
-          error?.response
-            ?.data
-            ?.message ||
-            "Registration failed"
-        );
+        const message = registrationFailureMessage(error);
+        setRegistrationServerError(message);
+        toast.error(message);
       } finally {
         setLoading(
           false

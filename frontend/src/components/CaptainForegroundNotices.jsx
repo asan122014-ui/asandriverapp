@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import axios from "../utils/axiosInstance";
 import { createCaptainNoticeTracker } from "../utils/captainForegroundNotices";
 import { notificationDestination } from "../utils/notificationDestination";
+import {mayOpenAttendance} from "../utils/attendanceDutyNavigation";
 import "./CaptainForegroundNotices.css";
 
 const fetchOwnedNotices=()=>axios.get("/notifications");
@@ -52,7 +53,7 @@ export default function CaptainForegroundNotices({ accountId, approved, loadNoti
   if (!current || !approved) return null;
   return <aside className="captain-foreground-notice" data-urgent={current.type === "emergency"} role={current.type === "emergency" ? "alert" : "status"} aria-live={current.type === "emergency" ? "assertive" : "polite"}>
     <span className="captain-foreground-notice__icon"><Bell size={20} aria-hidden="true" /></span>
-    <button type="button" className="captain-foreground-notice__content" onClick={()=>{setQueue(previous=>previous.slice(1));navigate(notificationDestination(current,"driver"));}}>
+    <button type="button" className="captain-foreground-notice__content" onClick={async()=>{setQueue(previous=>previous.slice(1));const target=notificationDestination(current,"driver");if(target==="/daily-attendance"&&!await mayOpenAttendance(window.location.pathname))return;navigate(target);}}>
       <span>ASAN Rides Captain</span><strong>{current.title || "New update"}</strong><span>{current.message || "Open Notifications to view this update."}</span>
     </button>
     <button className="captain-foreground-notice__close" type="button" aria-label="Dismiss notification" onClick={()=>setQueue(previous=>previous.slice(1))}><X size={19}/></button>

@@ -4,6 +4,7 @@ export function notificationDestination(notification, role = "parent") {
   const data = { ...(source.meta || {}), ...(source.data || {}) };
   const type = String(data.notificationKey || source.notificationKey || data.type || source.type || "").toLowerCase();
   if (role === "driver") {
+    if (["captain_availability_confirm","captain_customer_coming","captain_customer_not_coming"].includes(type)) return "/daily-attendance";
     if (/^captain_(route_|duty_schedule|upcoming_duty|today_ride_cancelled)/.test(type)) return "/trips";
     if (/^captain_customer_|^captain_(attendance_updated|holiday_recorded)$/.test(type)) return "/trips?view=customers";
     if (/^captain_(new_ride_request|request_)/.test(type)) return "/dashboard";

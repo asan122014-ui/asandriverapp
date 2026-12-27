@@ -137,7 +137,7 @@ export default function DriverOnboarding({ onComplete, requestingPermissions = f
       {requestingPermissions && (
         <div role="status" className="captain-intro__permission-status">
           <strong>Allow app permissions</strong>
-          <p>Location for active ride tracking, camera for ride and verification photos, and notifications for important ride updates. You can decline and manage permissions in Settings.</p>
+          <p>Precise location for active ride tracking, camera for ride verification, and notifications for important ride and safety updates. Internet access is required for duty. You can decline and manage permissions in Settings; complete setup before starting a new duty.</p>
         </div>
       )}
     </main>,

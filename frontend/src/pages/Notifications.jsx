@@ -1006,6 +1006,7 @@ function Notifications() {
                         </div>
                         <h3>{notification.title || "Driver Notification"}</h3>
                         <p>{notification.message}</p>
+                        {["CAPTAIN_AVAILABILITY_CONFIRM","CAPTAIN_CUSTOMER_COMING","CAPTAIN_CUSTOMER_NOT_COMING"].includes(notification.notificationKey) && <button className="captain-notifications__retry" type="button" onClick={()=>navigate("/daily-attendance")}>View ride attendance</button>}
                       </div>
                     </li>
                   );

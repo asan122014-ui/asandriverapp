@@ -1,6 +1,7 @@
 import { scrollAppTo } from "./layout/appViewport";
 import CaptainSystemMonitor from "./components/CaptainSystemMonitor";
 import CaptainPermissionReview from "./components/CaptainPermissionReview";
+import DailyAttendance from "./components/DailyAttendance";
 import CaptainSessionRecovery from "./components/CaptainSessionRecovery";
 import { permissionReviewNeeded } from "./utils/captainSystemStatus";
 import CaptainForegroundNotices from "./components/CaptainForegroundNotices";
@@ -69,9 +70,8 @@ import VerificationPending from "./pages/VerificationPending";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import DriverOnboarding from "./components/DriverOnboarding";
-import { Camera } from "@capacitor/camera";
-import { Geolocation } from "@capacitor/geolocation";
-import { requestCaptainOnboardingPermissions } from "./utils/captainOnboardingPermissions";
+import { captainPermissionServices } from "./utils/captainPermissionRuntime";
+import { CAPTAIN_PERMISSION_REVIEW_KEY, CAPTAIN_PERMISSION_NOTICE_EVENT, requestCaptainOnboardingPermissions } from "./utils/captainOnboardingPermissions";
 
 /* =========================================================
    GOOGLE MAP LIBRARIES
@@ -110,16 +110,17 @@ function App() {
       let alreadyCompleted = false;
       try {
         alreadyCompleted = localStorage.getItem("asan_driver_onboarding_completed") === "true";
-        // Get Started is a one-time choice, even if the app is closed during a system permission prompt.
+        // Keep the review recoverable if Android closes the app during a permission dialog.
+        if (Capacitor.getPlatform() === "android" && !alreadyCompleted) localStorage.setItem(CAPTAIN_PERMISSION_REVIEW_KEY, "true");
+        // Get Started stays one-time; returning users enter review, never the slides again.
         localStorage.setItem("asan_driver_onboarding_completed", "true");
       } catch { /* Storage unavailable; retry saving when permission prompts finish. */ }
       if (Capacitor.getPlatform() === "android" && !alreadyCompleted) {
         setOnboardingPermissions(true);
-        const result = await requestCaptainOnboardingPermissions({
-          platform: Capacitor.getPlatform(), geolocation: Geolocation, camera: Camera, push: PushNotifications,
-        });
+        const result = await requestCaptainOnboardingPermissions(captainPermissionServices());
         onboardingNotificationChecked.current = result.notificationChecked;
         if (permissionReviewNeeded(result)) navigate("/permissions", { replace: true, state: { onboarding: true } });
+        else { try { localStorage.removeItem(CAPTAIN_PERMISSION_REVIEW_KEY); } catch { /* Storage unavailable. */ } }
         if (result.notificationChecked) {
           try { localStorage.setItem("asan_driver_onboarding_notifications_checked", "true"); } catch { /* Storage unavailable. */ }
         }
@@ -388,6 +389,40 @@ function App() {
       driverStatus,
       hasRejectedState,
     ]);
+
+  // If onboarding was interrupted, reopen its permission review without rerunning
+  // the slides or permission dialogs. Never interrupt a logged-in/active duty.
+  useEffect(() => {
+    if (Capacitor.getPlatform()!=="android" || showDriverOnboarding || onboardingPermissions || accessToken
+      || !["/","/DriverLogin"].includes(location.pathname)) return;
+    try {
+      if (localStorage.getItem(CAPTAIN_PERMISSION_REVIEW_KEY)==="true") {
+        navigate("/permissions",{replace:true,state:{onboarding:true}});
+      }
+    } catch { /* Storage unavailable. */ }
+  },[accessToken,location.pathname,showDriverOnboarding,onboardingPermissions,navigate]);
+
+  // Android may grant notification access from Settings after the initial
+  // registration attempt. Re-register only on a real grant transition.
+  const [nativePermissionRevision,setNativePermissionRevision] = useState(0);
+  useEffect(()=>{
+    if(Capacitor.getPlatform()!=="android")return;
+    let last, alive=true, sequence=0;
+    const check=async()=>{
+      const id=++sequence;
+      try {
+        const value=(await PushNotifications.checkPermissions()).receive;
+        if(!alive||id!==sequence)return;
+        if(last!==undefined && last!=="granted" && value==="granted") setNativePermissionRevision(previous=>previous+1);
+        last=value;
+      } catch { /* Permission status will be checked on the next resume. */ }
+    };
+    const resume=()=>{if(document.visibilityState!=="hidden")void check();};
+    void check();window.addEventListener("focus",resume);document.addEventListener("visibilitychange",resume);
+    window.addEventListener(CAPTAIN_PERMISSION_NOTICE_EVENT,resume);
+    return()=>{alive=false;window.removeEventListener("focus",resume);document.removeEventListener("visibilitychange",resume);
+      window.removeEventListener(CAPTAIN_PERMISSION_NOTICE_EVENT,resume);};
+  },[]);
 
   /* =======================================================
      GOOGLE MAPS
@@ -783,6 +818,7 @@ function App() {
     accessToken,
     showDriverOnboarding,
     onboardingPermissions,
+    nativePermissionRevision,
   ]);
 
   /* =======================================================
@@ -818,6 +854,7 @@ function App() {
       <Routes>
         <Route path="/system/session" element={<CaptainSessionRecovery />} />
         <Route path="/permissions" element={<CaptainPermissionReview />} />
+        <Route path="/daily-attendance" element={<ProtectedRoute><DailyAttendance /></ProtectedRoute>} />
 
         {/* =================================================
             ROOT

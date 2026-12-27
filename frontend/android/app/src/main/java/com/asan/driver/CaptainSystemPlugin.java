@@ -1,6 +1,12 @@
 package com.asan.driver;
 
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.content.Context;
 import android.content.Intent;
+import android.location.LocationManager;
+import android.net.ConnectivityManager;
+import android.net.NetworkCapabilities;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
@@ -9,6 +15,8 @@ import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
 import androidx.core.content.pm.PackageInfoCompat;
+import androidx.core.app.NotificationManagerCompat;
+import androidx.core.location.LocationManagerCompat;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -76,6 +84,49 @@ public final class CaptainSystemPlugin extends Plugin {
             Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id="+getContext().getPackageName()));
             i.setPackage(PLAY);getActivity().startActivity(i);call.resolve();
         } catch (RuntimeException ignored) { call.reject("Google Play is unavailable."); }
+    }
+    @PluginMethod
+    public void permissionEnvironment(PluginCall call) {
+        JSObject result = new JSObject();
+        LocationManager location = (LocationManager) getContext().getSystemService(Context.LOCATION_SERVICE);
+        if (location != null) result.put("locationEnabled", LocationManagerCompat.isLocationEnabled(location));
+        boolean notifications = NotificationManagerCompat.from(getContext()).areNotificationsEnabled();
+        if (notifications && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationManager manager = (NotificationManager) getContext().getSystemService(Context.NOTIFICATION_SERVICE);
+            if (manager != null) {
+                NotificationChannel updates = manager.getNotificationChannel("captain_updates");
+                NotificationChannel safety = manager.getNotificationChannel("captain_safety");
+                notifications = (updates == null || updates.getImportance() != NotificationManager.IMPORTANCE_NONE)
+                    && (safety == null || safety.getImportance() != NotificationManager.IMPORTANCE_NONE);
+            }
+        }
+        result.put("notificationsEnabled", notifications);
+        // ACCESS_NETWORK_STATE is already a normal install permission in the
+        // merged app manifest. No dialog or new access is needed.
+        try {
+            ConnectivityManager connectivity = (ConnectivityManager) getContext().getSystemService(Context.CONNECTIVITY_SERVICE);
+            if (connectivity != null) {
+                NetworkCapabilities network = connectivity.getNetworkCapabilities(connectivity.getActiveNetwork());
+                result.put("networkConnected", network != null && network.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET));
+            }
+        } catch (RuntimeException ignored) { /* WebView connection indicator remains available. */ }
+        call.resolve(result);
+    }
+    @PluginMethod
+    public void openLocationSettings(PluginCall call) {
+        try {
+            getActivity().startActivity(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS));
+            call.resolve();
+        } catch (RuntimeException ignored) { call.reject("Location settings are unavailable."); }
+    }
+    @PluginMethod
+    public void openNotificationSettings(PluginCall call) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) { openSettings(call); return; }
+        try {
+            Intent i = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS);
+            i.putExtra(Settings.EXTRA_APP_PACKAGE, getContext().getPackageName());
+            getActivity().startActivity(i); call.resolve();
+        } catch (RuntimeException ignored) { call.reject("Notification settings are unavailable."); }
     }
     @PluginMethod
     public void openSettings(PluginCall call) {

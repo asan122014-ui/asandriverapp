@@ -25,6 +25,7 @@
 .captain-system-permissions__row svg{flex:none;color:#776020;}
 .captain-system-permissions__row div{flex:1;min-width:0;font-size:13px;line-height:1.4;}
 .captain-system-permissions__row strong{display:block;font-size:14px;color:#171717;}
+.captain-system-permissions__row small{display:block;color:#8a5500;font-size:12px;font-weight:700;margin-top:4px;}
 .captain-system-permissions__row button{min-height:44px;font-size:12px;background:#fff2bd;border:1px solid #f1d56b;border-radius:10px;max-width:104px;padding:7px;}
 .captain-system-permissions__row button:disabled{background:#edf7ed;border-color:#d8e8d9;color:#276c3f;opacity:1;}
 .captain-system-banner{position:relative;z-index:90;text-align:center;padding:9px 14px;border-bottom:1px solid #e9dfce;background:#fff4c2;color:#171717;font:700 12px/1.5 "ASAN Onboarding Manrope","Segoe UI",sans-serif;}

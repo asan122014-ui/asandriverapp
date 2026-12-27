@@ -1,4 +1,7 @@
+import {DailyAttendanceEntry} from '../components/DailyAttendance';
 import { bindSessionSocket } from '../session/session';
+import { currentCaptainDutyReadiness } from "../utils/captainPermissionRuntime";
+import { missingCaptainDutyPermissions } from "../utils/captainOnboardingPermissions";
 import InstituteAssignments from '../components/InstituteAssignments';
 import {
   useState,
@@ -67,6 +70,8 @@ function DriverDashboard() {
 
   const [tripStarted, setTripStarted] =
     useState(false);
+  useEffect(()=>{if(!tripStarted)return;document.documentElement.dataset.captainDutyActive="true";return()=>{delete document.documentElement.dataset.captainDutyActive;};},[tripStarted]);
+  const startTripBusy = useRef(false);
 
   const [unreadCount, setUnreadCount] =
     useState(0);
@@ -1419,6 +1424,8 @@ function DriverDashboard() {
 
   const startTrip =
     async () => {
+      if(startTripBusy.current || tripStarted) return;
+      startTripBusy.current=true;
       try {
         if (
           !driver?.driverId
@@ -1472,6 +1479,15 @@ function DriverDashboard() {
           return;
         }
 
+        // Recheck actual permissions each time, including after revocation or
+        // Settings changes. No location/camera capture and no server mutation
+        // happen before the readiness check. Existing trips never use this gate.
+        const readiness = await currentCaptainDutyReadiness();
+        if(missingCaptainDutyPermissions(readiness).length){
+          navigate("/permissions",{state:{duty:true}});
+          return;
+        }
+
         await axios.post(
           "/trip/start",
           {
@@ -1517,7 +1533,7 @@ function DriverDashboard() {
         showNotice("Unable to start trip", error?.response?.data
             ?.message ||
             "Trip start failed.");
-      }
+      } finally { startTripBusy.current=false; }
     };
 
   /* =======================================================
@@ -1886,6 +1902,7 @@ function DriverDashboard() {
               ================================================= */}
 
               <h2 className="captain-dashboard__title">Today's duty</h2>
+              <DailyAttendanceEntry />
 
               {instituteManaged ? <div className="captain-dashboard__institute"><InstituteAssignments /></div> : <>
               <button

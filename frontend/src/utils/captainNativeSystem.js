@@ -20,3 +20,6 @@ export async function checkNativeSystem(){
 }
 export async function openCaptainPlay(){if(!nativeSystemAvailable())throw new Error("Play unavailable");return plugin.openPlayStore();}
 export async function openCaptainSettings(){if(!nativeSystemAvailable())throw new Error("Settings unavailable");return plugin.openSettings();}
+export async function checkCaptainPermissionEnvironment(){if(!nativeSystemAvailable())return null;return plugin.permissionEnvironment();}
+export async function openCaptainLocationSettings(){if(!nativeSystemAvailable())throw new Error("Settings unavailable");return plugin.openLocationSettings();}
+export async function openCaptainNotificationSettings(){if(!nativeSystemAvailable())throw new Error("Settings unavailable");return plugin.openNotificationSettings();}

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Bell } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { notificationDestination } from "../utils/notificationDestination";
+import {mayOpenAttendance} from "../utils/attendanceDutyNavigation";
 
 let pending = null;
 const listeners = new Set();
@@ -37,7 +38,9 @@ export default function NotificationAccess({ role = "parent", readNotification }
           const response=await readNotification?.(notificationId);
           if(role==="driver"){
             const verified=response?.data?.data;
-            navigate(verified?notificationDestination(verified,role):"/notifications");
+            const target=verified?notificationDestination(verified,role):"/notifications";
+            if(target==="/daily-attendance"&&!await mayOpenAttendance(window.location.pathname))return;
+            navigate(target);
             return;
           }
         } catch { if(role==="driver"){navigate("/notifications");return;} }

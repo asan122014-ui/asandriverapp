@@ -10,3 +10,4 @@ test("event-specific Captain notifications open relevant protected screens",()=>
  assert.equal(notificationDestination({notificationKey:"CAPTAIN_PAYOUT_SCHEDULED"},"driver"),"/payments");
  assert.equal(notificationDestination({notificationKey:"CAPTAIN_URGENT_SAFETY_ALERT"},"driver"),"/notifications");
 });
+test('Captain attendance or availability notices open the protected attendance page',()=>{for(const notificationKey of ['CAPTAIN_AVAILABILITY_CONFIRM','CAPTAIN_CUSTOMER_COMING','CAPTAIN_CUSTOMER_NOT_COMING'])assert.equal(notificationDestination({notificationKey},"driver"),"/daily-attendance");});

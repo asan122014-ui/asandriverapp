@@ -1,3 +1,4 @@
+import {missingCaptainDutyPermissions} from "./captainOnboardingPermissions.js";
 const MAX_FAILED_CHECKS = 2;
 export const SYSTEM_RECOVERY_KEY = "asan_captain_session_recovery";
 export const HEALTH_URL = "https://asan-driverapp.onrender.com/api/health";
@@ -30,6 +31,7 @@ export function requiresPlayUpdate({installedByPlay, available, currentVersion, 
     && Number.isSafeInteger(availableVersion) && currentVersion > 0 && availableVersion > currentVersion;
 }
 export function permissionReviewNeeded(result) {
+  if (result?.readiness) return missingCaptainDutyPermissions(result.readiness).length > 0;
   const location = result?.location;
   return Boolean((location && location.location !== "granted" && location.coarseLocation !== "granted")
     || (result?.camera && result.camera.camera !== "granted")

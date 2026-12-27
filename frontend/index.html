@@ -12,10 +12,26 @@
       gtag('js', new Date());
       gtag('config', 'G-SRCC4DMW6P');
     </script>
+    <link rel="preload" as="image" href="/onboarding/ASAN_Captain_Logo_Final.png" />
+    <style>
+      .captain-startup-splash { position:fixed; inset:0; display:grid; place-items:center; background:linear-gradient(180deg,#fff3cd 0%,#fffaf0 42%,#fff 80%); min-height:100%; z-index:99999; }
+      .captain-startup-splash__content { display:flex; flex-direction:column; align-items:center; gap:24px; width:100%; }
+      .captain-startup-splash__logo { width:clamp(190px,66vw,292px); height:auto; display:block; }
+      .captain-startup-splash__indicator { width:24px; height:24px; border:3px solid #ffeeb0; border-top-color:#ffd400; border-radius:50%; animation:captain-startup-spin .85s linear infinite; }
+      @keyframes captain-startup-spin { to { transform:rotate(360deg); } }
+      @media (prefers-reduced-motion:reduce) { .captain-startup-splash__indicator { animation:none; } }
+    </style>
     <title>Asanrides-Driver app</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="captain-startup-splash" role="status" aria-label="Loading Asanrides Captain">
+        <div class="captain-startup-splash__content">
+          <img class="captain-startup-splash__logo" src="/onboarding/ASAN_Captain_Logo_Final.png" alt="" width="2169" height="725" />
+          <span class="captain-startup-splash__indicator" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

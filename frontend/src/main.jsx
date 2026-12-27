@@ -10,11 +10,7 @@ import "./components/CaptainAuxiliary.css";
 import "leaflet/dist/leaflet.css";
 import "leaflet-routing-machine/dist/leaflet-routing-machine.css";
 
-const initialLoader = document.createElement('div');
-initialLoader.className = 'captain-session-loading';
-initialLoader.setAttribute('role', 'status');
-initialLoader.textContent = 'Restoring your session…';
-document.getElementById('root').replaceChildren(initialLoader);
+// Keep the pre-rendered branded splash visible until session restoration completes.
 initializeSession().finally(() => ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <BrowserRouter>

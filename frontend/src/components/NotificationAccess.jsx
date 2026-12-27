@@ -33,9 +33,16 @@ export default function NotificationAccess({ role = "parent", readNotification }
       const notice = event.detail?.notification || event.detail || {};
       const notificationId = notice.data?.notificationId || notice._id;
       if (/^[a-f\d]{24}$/i.test(String(notificationId || ""))) {
-        try { await readNotification?.(notificationId); } catch { /* Opening details still works while offline. */ }
+        try {
+          const response=await readNotification?.(notificationId);
+          if(role==="driver"){
+            const verified=response?.data?.data;
+            navigate(verified?notificationDestination(verified,role):"/notifications");
+            return;
+          }
+        } catch { if(role==="driver"){navigate("/notifications");return;} }
       }
-      navigate(notificationDestination(event.detail, role));
+      navigate(role==="driver"?"/notifications":notificationDestination(event.detail, role));
     };
     window.addEventListener("asan:notification-click", open);
     return () => { listeners.delete(setRequest); window.removeEventListener("asan:notification-click", open); };

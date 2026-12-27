@@ -1,5 +1,6 @@
 import { scrollAppTo } from "./layout/appViewport";
 import ConnectionNotice from "./components/ConnectionNotice";
+import CaptainForegroundNotices from "./components/CaptainForegroundNotices";
 import NotificationAccess, { requestExplainedPushPermission, requestExplainedWebPermission } from "./components/NotificationAccess";
 import {
   useEffect,
@@ -20,7 +21,7 @@ import {
 } from "react-hot-toast";
 
 import {
-  getToken,
+  getToken, onMessage,
 } from "firebase/messaging";
 
 import {
@@ -450,6 +451,7 @@ function App() {
 
     let receivedListener = null;
     let actionListener = null;
+    let webUnsubscribe = null;
     let registrationErrorListener =
       null;
 
@@ -592,8 +594,13 @@ function App() {
               }
             );
 
-          receivedListener = await PushNotifications.addListener("pushNotificationReceived", (notification) => window.dispatchEvent(new CustomEvent("asan:notification", { detail: notification })));
-          actionListener = await PushNotifications.addListener("pushNotificationActionPerformed", (action) => window.dispatchEvent(new CustomEvent("asan:notification-click", { detail: action })));
+          receivedListener = await PushNotifications.addListener("pushNotificationReceived", (notification) => { if (!cancelled) window.dispatchEvent(new CustomEvent("asan:notification", { detail: notification })); });
+          actionListener = await PushNotifications.addListener("pushNotificationActionPerformed", (action) => { if (!cancelled) window.dispatchEvent(new CustomEvent("asan:notification-click", { detail: action })); });
+          try {
+            await PushNotifications.createChannel({ id:"captain_updates",name:"Captain updates",importance:4,visibility:0,sound:"notification_sound.mp3" });
+            await PushNotifications.createChannel({ id:"captain_safety",name:"Captain safety alerts",importance:5,visibility:0,sound:"notification_sound.mp3",vibration:true });
+          } catch { /* Older Android versions use their default notification channel. */ }
+          if (cancelled) { await registrationListener?.remove(); await registrationErrorListener?.remove(); await receivedListener?.remove(); await actionListener?.remove(); return; }
           await PushNotifications.register();
         } catch (
           error
@@ -709,9 +716,10 @@ function App() {
             "Web FCM token received"
           );
 
-          await saveDriverToken(
-            fcmToken
-          );
+          webUnsubscribe = onMessage(messaging, payload => {
+            if (!cancelled) window.dispatchEvent(new CustomEvent("asan:notification", { detail: payload }));
+          });
+          await saveDriverToken(fcmToken);
         } catch (
           error
         ) {
@@ -748,6 +756,7 @@ function App() {
       cancelled =
         true;
 
+      webUnsubscribe?.();
       receivedListener?.remove();
       actionListener?.remove();
       if (
@@ -785,6 +794,7 @@ function App() {
   return (
     <>
       <ConnectionNotice /><NotificationAccess role="driver" readNotification={(id) => axios.put(`/notifications/${id}/read`)} />
+      {accessToken && driver?._id && ["approved","pending"].includes(driverStatus) && <CaptainForegroundNotices key={driver._id} accountId={driver._id} approved={driverStatus === "approved"} /> }
       <Toaster
         position="top-center"
         toastOptions={{ style: { background: "#fffdfa", color: "#171717", border: "1px solid #e9dfce", borderRadius: 12, fontFamily: "ASAN Onboarding Manrope, Segoe UI, sans-serif", fontWeight: 700, fontSize: 13 }, success: { iconTheme: { primary: "#35824b", secondary: "#fffdfa" } }, error: { iconTheme: { primary: "#c64038", secondary: "#fffdfa" } } }}

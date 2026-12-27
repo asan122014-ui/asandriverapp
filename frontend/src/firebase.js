@@ -46,7 +46,7 @@ try {
     await isSupported();
 
   if (
-    supported
+    supported && firebaseConfig.projectId === "asan-driver-e8a38" && firebaseConfig.messagingSenderId === "982270543420"
   ) {
     messaging =
       getMessaging(

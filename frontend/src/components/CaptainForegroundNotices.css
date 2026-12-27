@@ -1,0 +1,8 @@
+.captain-foreground-notice{position:fixed;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:2147482000;width:min(calc(100% - 20px),440px);display:flex;align-items:flex-start;gap:10px;padding:12px;background:#fffdf7;border:1px solid #e9dba3;border-top:3px solid #ffd400;border-radius:15px;box-shadow:0 8px 24px #211b1228;color:#171717;font-family:"ASAN Onboarding Manrope","Segoe UI",sans-serif}
+.captain-foreground-notice__icon{flex:none;display:grid;place-items:center;width:34px;height:34px;background:#fff0a4;border-radius:50%;color:#171717}
+.captain-foreground-notice__content{border:0;background:none;text-align:left;display:grid;flex:1;min-width:0;gap:3px;padding:0;color:#171717;overflow-wrap:anywhere}
+.captain-foreground-notice__content span:first-child{font-size:11px;color:#71633a;font-weight:700}
+.captain-foreground-notice__content strong{font-size:14px;line-height:1.3}
+.captain-foreground-notice__content span:last-child{font-size:12px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.captain-foreground-notice__close{flex:none;display:grid;place-items:center;width:36px;min-height:36px;border:0;border-radius:50%;background:#fff2c2;color:#171717}
+.captain-foreground-notice[data-urgent=true]{border-top-color:#d53832}.captain-foreground-notice[data-urgent=true] .captain-foreground-notice__icon{background:#ffe9e6;color:#a71919}

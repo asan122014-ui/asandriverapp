@@ -46,6 +46,7 @@ public class MainActivity extends BridgeActivity {
         splashScreen.setKeepOnScreenCondition(() -> !splashContentReady
                 && SystemClock.uptimeMillis() - splashStarted < 8000);
         splashScreen.setOnExitAnimationListener(provider -> provider.remove());
+        registerPlugin(CaptainAvailabilityPlugin.class);
         registerPlugin(TripTrackingPlugin.class);
         registerPlugin(CaptainSystemPlugin.class);
         registerPlugin(SessionVaultPlugin.class);

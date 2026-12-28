@@ -82,7 +82,7 @@ function PrivacyPolicy({ onClose } = {}) {
         MapPin,
 
       description:
-        "Live location may be used during active duties. Camera access may be used only for approved trip or verification workflows.",
+        "When you choose On duty, ASAN receives your latest location about every five minutes, including while the app is minimized when the device allows, to match nearby ride requests. Only the latest availability location is retained for matching; it is cleared when off-duty or stale. Your precise availability location is not shared publicly. Active trip tracking is separate and may continue during active duties. Camera access is used for approved trip or verification workflows.",
 
       tags: [
         "Live GPS",

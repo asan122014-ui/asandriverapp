@@ -1,0 +1,18 @@
+.captain-availability{background:#fffdfa;border:1px solid #e9dfce;border-radius:20px;padding:14px;box-shadow:0 4px 12px rgba(67,52,19,.04);color:#111}
+.captain-availability__disclosure{font-size:12px;line-height:1.5;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#fff4c7;color:#242018}
+.captain-availability__row{display:flex;align-items:center;gap:12px;min-width:0}
+.captain-availability__icon{display:grid;place-items:center;flex:0 0 44px;height:44px;border-radius:50%;background:#f2eee5;color:#5b5548}
+.captain-availability__icon.is-on{background:#fff0a7;color:#161100}
+.captain-availability__copy{flex:1;min-width:0}
+.captain-availability__copy h2{font-size:17px;font-weight:800;margin:0;line-height:1.3}
+.captain-availability__copy p,.captain-availability__hint{font-size:12px;margin:3px 0 0;color:#635e54;line-height:1.45}
+.captain-availability__hint{padding:8px 0 0 56px}
+.captain-availability__switch{width:58px;height:34px;border:1px solid #d6d1c7;background:#e5e1d9;border-radius:999px;padding:3px;display:flex;align-items:center;flex-shrink:0;touch-action:manipulation;transition:background .18s}
+.captain-availability__switch span{display:block;width:26px;height:26px;border-radius:50%;background:white;box-shadow:0 1px 4px #0002;transition:transform .18s}
+.captain-availability__switch.is-on{background:#ffd400;border-color:#e7bb00}
+.captain-availability__switch.is-on span{transform:translateX(22px)}
+.captain-availability__switch:focus-visible{outline:2px solid #9d7900;outline-offset:3px}
+.captain-availability__switch:disabled{opacity:.6}
+.captain-availability__error{font-size:12px;line-height:1.4;color:#a43c32;margin:8px 0 0}
+.captain-availability__error button{font-weight:700;text-decoration:underline}
+@media(max-width:360px){.captain-availability{padding:11px}.captain-availability__row{gap:9px}.captain-availability__hint{padding-left:0}.captain-availability__copy p{font-size:11px}}

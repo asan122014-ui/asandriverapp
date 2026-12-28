@@ -28,6 +28,8 @@
 
         </activity>
 
+        <service android:name="com.asan.driver.CaptainAvailabilityService" android:enabled="true" android:exported="false" android:foregroundServiceType="location" />
+
         <service
             android:name="com.asan.driver.LocationService"
             android:enabled="true"

@@ -1,3 +1,4 @@
+import CaptainAvailabilityToggle from '../components/CaptainAvailabilityToggle';
 import {DailyAttendanceEntry} from '../components/DailyAttendance';
 import { bindSessionSocket } from '../session/session';
 import { currentCaptainDutyReadiness } from "../utils/captainPermissionRuntime";
@@ -184,8 +185,9 @@ function DriverDashboard() {
       const response = await axios.get("/driver-request/offers");
       const offers = Array.isArray(response.data?.data) ? response.data.data : [];
       const now = Date.now();
+      const serverIds = new Set(offers.map((offer) => offer.requestId));
       for (const [requestId, offer] of socketBookingOffersRef.current) {
-        if (offer.expiresAt && new Date(offer.expiresAt).getTime() <= now) socketBookingOffersRef.current.delete(requestId);
+        if ((requestId.endsWith("-nearby") && !serverIds.has(requestId)) || (offer.expiresAt && new Date(offer.expiresAt).getTime() <= now)) socketBookingOffersRef.current.delete(requestId);
       }
       const mergedOffers = new Map([...socketBookingOffersRef.current.values()].map((offer) => [offer.requestId, offer]));
       offers.forEach((offer) => mergedOffers.set(offer.requestId, offer));
@@ -193,7 +195,7 @@ function DriverDashboard() {
       const incomingOffer = offers.find((offer) => !knownBookingOfferIdsRef.current.has(offer.requestId));
       offers.forEach((offer) => knownBookingOfferIdsRef.current.add(offer.requestId));
       if (manual && visibleOffers.length) setActiveBookingOfferId(visibleOffers[0].requestId);
-      else if (incomingOffer) setActiveBookingOfferId((currentId) => currentId || incomingOffer.requestId);
+      else setActiveBookingOfferId((currentId) => visibleOffers.some((offer) => offer.requestId === currentId) ? currentId : incomingOffer?.requestId || null);
       setBookingOffers(visibleOffers);
       setBookingOfferError("");
       if (manual) {
@@ -214,6 +216,7 @@ function DriverDashboard() {
       return;
     }
     const requestId = String(eventOffer.requestId);
+    if (requestId.endsWith("-nearby")) { void refreshBookingOffers(); return; }
     const incomingOffer = {
       requestId,
       bookingId: eventOffer.bookingId,
@@ -260,10 +263,18 @@ function DriverDashboard() {
       setBookingOffers((current) => current.filter((offer) => offer.requestId !== requestId));
       setActiveBookingOfferId((activeId) => activeId === requestId ? bookingOffers.find((offer) => offer.requestId !== requestId)?.requestId || null : activeId);
       if (action === "accept") setBookingOfferNotice("Request accepted. Waiting for the parent to complete payment or activate an eligible coupon.");
-      else { setBookingOfferNotice("Request declined. The parent has been notified."); await refreshBookingOffers(); }
+      else { setBookingOfferNotice(requestId.endsWith("-nearby") ? "Request declined. Other nearby Captains can still respond." : "Request declined. The parent has been notified."); await refreshBookingOffers(); }
     } catch (error) {
-      setBookingOfferError(error?.response?.data?.message || "Unable to respond to this ride request.");
-      await refreshBookingOffers();
+      if (requestId.endsWith("-nearby") && error?.response?.status === 409) {
+        socketBookingOffersRef.current.delete(requestId);
+        setBookingOffers((current) => current.filter((offer) => offer.requestId !== requestId));
+        setActiveBookingOfferId((activeId) => activeId === requestId ? null : activeId);
+        await refreshBookingOffers();
+        setBookingOfferNotice("This ride is no longer available. Another Captain may have accepted it.");
+      } else {
+        await refreshBookingOffers();
+        setBookingOfferError(error?.response?.data?.message || "Unable to respond to this ride request.");
+      }
     } finally {
       setBookingOfferBusy("");
     }
@@ -276,9 +287,12 @@ function DriverDashboard() {
       if (document.visibilityState === "visible") refreshBookingOffers();
     };
     document.addEventListener("visibilitychange", handleVisibilityChange);
+    const handleNewNotice = () => { if (document.visibilityState === "visible") void refreshBookingOffers(); };
+    window.addEventListener("asan:notification", handleNewNotice);
     return () => {
       window.clearInterval(timer);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("asan:notification", handleNewNotice);
     };
   }, [refreshBookingOffers]);
 
@@ -1901,6 +1915,7 @@ function DriverDashboard() {
                   DUTY HEADER
               ================================================= */}
 
+              {!instituteManaged && <CaptainAvailabilityToggle onChanged={() => refreshBookingOffers()} />}
               <h2 className="captain-dashboard__title">Today's duty</h2>
               <DailyAttendanceEntry />
 

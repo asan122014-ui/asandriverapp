@@ -2,6 +2,7 @@ import { bindSessionSocket } from '../session/session';
 import {
   useState,
   useEffect,
+  useRef,
 } from "react";
 
 import {
@@ -23,6 +24,8 @@ import {
 } from "lucide-react";
 import "./CaptainRidePages.css";
 import Students from "./Students";
+import CaptainEarningsWallet from '../components/CaptainEarningsWallet';
+import { readCaptainPayouts } from '../utils/captainEarningsWallet';
 
 import {
   useNavigate,
@@ -77,6 +80,8 @@ function Trips({ paymentsOnly = false }) {
 
   const [payouts, setPayouts] = useState([]);
   const [locationAdjustments, setLocationAdjustments] = useState([]);
+  const [adjustmentsHeld, setAdjustmentsHeld] = useState(false);
+  const paymentLoad = useRef(0);
   const [invoiceError, setInvoiceError] = useState("");
   const [payoutError, setPayoutError] = useState("");
   const [locationAdjustmentError, setLocationAdjustmentError] = useState("");
@@ -131,6 +136,8 @@ function Trips({ paymentsOnly = false }) {
   const fetchTrips = async () => {
     const driver = getDriver();
     if (!driver?.driverId) { navigate("/"); return; }
+    const loadId = paymentsOnly ? ++paymentLoad.current : null;
+    const current = () => !paymentsOnly || (paymentLoad.current === loadId && getDriver()?.driverId === driver.driverId);
     setLoading(true);
     setError("");
     try {
@@ -145,21 +152,27 @@ function Trips({ paymentsOnly = false }) {
             setInvoiceError("");
             try {
               const { data } = await axios.get(`${API}/api/invoices/driver/${driver.driverId}`);
-              setInvoices(Array.isArray(data?.data) ? data.data : []);
-            } catch { setInvoiceError("Unable to load invoices. Please retry."); }
+              if (current()) setInvoices(Array.isArray(data?.data) ? data.data : []);
+            } catch { if (current()) { setInvoices([]); setInvoiceError("Unable to load invoices. Please retry."); } }
           })(),
           (async () => {
             setPayoutError("");
             setLocationAdjustmentError("");
             try {
-              const { data } = await axios.get(`${API}/api/invoices/driver/payouts`);
+              const data = await readCaptainPayouts(async (params) => {
+                if (!current()) throw Error("Payment session changed");
+                const response = await axios.get(`${API}/api/invoices/driver/payouts`, { params });
+                if (!current() || !Array.isArray(response.data?.data) || response.data.data.some(row => row?.driverId !== driver.driverId)) throw Error("Payment owner changed");
+                return response.data;
+              });
+              if (!current()) return;
               setPayouts(Array.isArray(data?.data) ? data.data : []);
-              setLocationAdjustments(Array.isArray(data?.locationAdjustments) ? data.locationAdjustments : []);
-            } catch { setPayoutError("Unable to load driver payments. Please retry."); }
+              setLocationAdjustments(data.locationAdjustments); setAdjustmentsHeld(data.locationAdjustmentsHeld);
+            } catch { if (current()) { setPayouts([]); setLocationAdjustments([]); setAdjustmentsHeld(false); setPayoutError("Unable to load driver payments. Please retry."); } }
           })(),
         ]);
       }
-    } finally { setLoading(false); }
+    } finally { if (current()) setLoading(false); }
   };
 
   /* =======================================================
@@ -185,6 +198,7 @@ function Trips({ paymentsOnly = false }) {
     socket.on("driver_route_updated", fetchTrips);
 
     return () => {
+      if (paymentsOnly) paymentLoad.current++;
       socket.off("driver_route_updated", fetchTrips);
       unbindSessionSocket();
       socket.disconnect();
@@ -268,10 +282,6 @@ function Trips({ paymentsOnly = false }) {
   });
   const displayPayouts = [...payouts, ...displayOnlyRoutePayouts];
   const displayedRoutePayoutRequestIds = new Set(displayPayouts.filter((payout) => payout.payoutType === "location_adjustment").map((payout) => String(payout.locationChangeRequestId || payout.routeChange?.requestId || "")));
-  const paidPayouts = displayPayouts.filter((payout) => payout.status === "Paid");
-  const pendingPayouts = displayPayouts.filter((payout) => payout.status !== "Paid");
-  const paidPayoutTotal = paidPayouts.reduce((sum, payout) => sum + Number(payout.amount || 0), 0);
-  const pendingPayoutTotal = pendingPayouts.reduce((sum, payout) => sum + Number(payout.amount || 0), 0);
   const routeUpdatesWithoutInstallments = locationAdjustments.filter((adjustment) => !displayedRoutePayoutRequestIds.has(String(adjustment._id)));
 
   /* =======================================================
@@ -574,6 +584,7 @@ function Trips({ paymentsOnly = false }) {
         ================================================= */}
 
         <main className="captain-ride-page__main">
+          {paymentsOnly && <CaptainEarningsWallet payouts={payouts} loading={loading} error={payoutError} refresh={fetchTrips} adjustmentsHeld={adjustmentsHeld} />}
           {!paymentsOnly && (
             <>
               <div className="captain-ride-page__tabs captain-ride-page__tabs--section" role="group" aria-label="Trip sections">
@@ -650,51 +661,6 @@ function Trips({ paymentsOnly = false }) {
                 <p className="captain-ride-text--xs font-bold text-[#5B5248]">
                   {invoiceError ? "INVOICES UNAVAILABLE" : totalInvoices === 0 ? "NO SERVICE RECORDS YET" : "SERVICE RECORDS"}
                 </p>
-              </div>
-
-              {/* DRIVER PAYOUTS COMPLETED */}
-
-              <div className="rounded-[14px] bg-[#F4F0E8] px-2.5 py-3">
-
-                <div className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#EDF6EB]">
-
-                  <CheckCircle2
-                    size={14}
-                    className="text-[#4E854A]"
-                  />
-                </div>
-
-                <p className="mt-2 captain-ride-text--large font-extrabold text-black">
-                  {payoutError ? "—" : `₹${paidPayoutTotal.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
-                </p>
-
-                <p className="captain-ride-text--xs font-bold text-[#5B5248]">
-                  {payoutError ? "PAYMENT DATA UNAVAILABLE" : `PAID TO DRIVER · ${paidPayouts.length} ${paidPayouts.length === 1 ? "INSTALLMENT" : "INSTALLMENTS"}`}
-                </p>
-              </div>
-
-              {/* OUTSTANDING */}
-
-              <div className="rounded-[14px] bg-[#F4F0E8] px-2.5 py-3">
-
-                <div className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#FBE7E4]">
-
-                  <AlertCircle
-                    size={14}
-                    className="text-[#C85E55]"
-                  />
-                </div>
-
-                <p className="mt-2 captain-ride-text--large font-extrabold text-black">
-                  {payoutError ? "—" : `₹${pendingPayoutTotal.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
-                </p>
-
-                <p className="captain-ride-text--xs font-bold text-[#5B5248]">
-                  {payoutError ? "PAYMENT DATA UNAVAILABLE" : `DRIVER PAYOUT PENDING · ${pendingPayouts.length} ${pendingPayouts.length === 1 ? "INSTALLMENT" : "INSTALLMENTS"}`}
-                </p>
-                {!payoutError && pendingPayouts.length > 0 && (
-                  <p className="mt-1 captain-ride-text--xs font-semibold leading-normal text-[#5B5248]">Driver distance charges; platform fee excluded</p>
-                )}
               </div>
 
               </>}
@@ -1092,7 +1058,7 @@ function Trips({ paymentsOnly = false }) {
                       payout
                     ) => {
                       const invoice = payout.invoiceId || {};
-                      const status = getInvoiceStatus(payout.status);
+                      const status = payout.sourceStatus === "needs_review" ? {label:"UNDER REVIEW",className:"bg-[#FFF0C5] text-[#936200]"} : payout.status === "Paid" ? {label:"RECORDED PAID",className:"bg-[#EDF6EB] text-[#4E854A]"} : getInvoiceStatus(payout.status);
 
                       return (
                         <section
@@ -1196,7 +1162,7 @@ function Trips({ paymentsOnly = false }) {
                             </p>
                           )}
 
-                          {payout.status === "Paid" && payout.paidAt && (
+                          {payout.status === "Paid" && payout.sourceStatus !== "needs_review" && payout.paidAt && (
                               <div className="mt-2 flex items-center gap-2 rounded-[11px] bg-[#EDF6EB] px-3 py-2">
 
                                 <CheckCircle2
@@ -1205,7 +1171,7 @@ function Trips({ paymentsOnly = false }) {
                                 />
 
                                 <p className="captain-ride-text--small font-bold text-[#4E854A]">
-                                  Paid on{" "}
+                                  Recorded paid on{" "}
                                   {formatDate(
                                     payout.paidAt
                                   )}

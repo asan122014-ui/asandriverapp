@@ -7,6 +7,7 @@ export function notificationDestination(notification, role = "parent") {
     if (["captain_availability_confirm","captain_customer_coming","captain_customer_not_coming"].includes(type)) return "/daily-attendance";
     if (/^captain_(route_|duty_schedule|upcoming_duty|today_ride_cancelled)/.test(type)) return "/trips";
     if (/^captain_customer_|^captain_(attendance_updated|holiday_recorded)$/.test(type)) return "/trips?view=customers";
+    if (type === "captain_renewal_offer") return "/dashboard";
     if (/^captain_(new_ride_request|request_)/.test(type)) return "/dashboard";
     if (/^captain_(account_|application_|document_)/.test(type)) return "/profile";
     if (/^captain_(service_renewed|booking_confirmed)$/.test(type)) return "/payments";

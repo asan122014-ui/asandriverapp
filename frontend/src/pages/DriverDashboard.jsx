@@ -1,4 +1,5 @@
 import CaptainAvailabilityToggle from '../components/CaptainAvailabilityToggle';
+import CaptainRenewalOffers from '../components/CaptainRenewalOffers';
 import {DailyAttendanceEntry} from '../components/DailyAttendance';
 import { bindSessionSocket } from '../session/session';
 import { currentCaptainDutyReadiness } from "../utils/captainPermissionRuntime";
@@ -1918,6 +1919,7 @@ function DriverDashboard() {
               {!instituteManaged && <CaptainAvailabilityToggle onChanged={() => refreshBookingOffers()} />}
               <h2 className="captain-dashboard__title">Today's duty</h2>
               <DailyAttendanceEntry />
+              {!instituteManaged && <CaptainRenewalOffers />}
 
               {instituteManaged ? <div className="captain-dashboard__institute"><InstituteAssignments /></div> : <>
               <button

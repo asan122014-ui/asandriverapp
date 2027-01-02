@@ -59,3 +59,15 @@ export function parseManualWithdrawalAmount(value) {
   const amount=BigInt(r)*100n+BigInt(p.padEnd(2,'0'));
   return amount>0n&&amount<=BigInt(Number.MAX_SAFE_INTEGER)?Number(amount):null;
 }
+// Pending bank settlement is part of scheduled earnings, never additional money.
+export function walletAvailability(summary,manual){
+ if(!summary||!manual)return null;
+ const received=manual.ledgerAvailable||manual.enabled?manual.receivedPaise:0;
+ const processing=manual.ledgerAvailable||manual.enabled?manual.processingPaise:0;
+ const awaiting=manual.cashfreeAwaitingSettlementPaise??0;
+ if(![received,processing,awaiting,summary.pendingPaise].every(n=>Number.isSafeInteger(n)&&n>=0)||
+    !Number.isSafeInteger(received+processing+awaiting)||received+processing+awaiting>summary.pendingPaise)return null;
+ const available=manual.enabled&&!manual.reconciliationRequired&&Number.isSafeInteger(manual.availablePaise)&&manual.availablePaise>=0?
+  Math.min(manual.availablePaise,summary.pendingPaise-received-processing-awaiting):0;
+ return {received,processing,awaiting,available};
+}

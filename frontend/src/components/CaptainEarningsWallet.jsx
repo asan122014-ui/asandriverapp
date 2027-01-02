@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState,useCallback} from 'react';
 import {Wallet, RefreshCw, Clock, CheckCircle2, Info} from 'lucide-react';
 import axios from '../utils/axiosInstance';
-import {summarizeCaptainEarnings,formatEarningsPaise,parseManualWithdrawalAmount} from '../utils/captainEarningsWallet';
+import {summarizeCaptainEarnings,formatEarningsPaise,parseManualWithdrawalAmount,walletAvailability} from '../utils/captainEarningsWallet';
 import './CaptainEarningsWallet.css';
 const endpoint='/invoices/driver/manual-wallet';
 const owner=()=>{try{return JSON.parse(localStorage.getItem('driver')||'null')?.driverId;}catch{return null;}};
@@ -17,10 +17,8 @@ export default function CaptainEarningsWallet({payouts,loading,error,refresh,adj
   },[]);
   useEffect(()=>{reload();const timer=setInterval(()=>{if(document.visibilityState==='visible'&&!guard.current)reload();},20000);return()=>{clearInterval(timer);load.current++;};},[reload]);
   const summary=loading||error?null:summarizeCaptainEarnings(payouts);
-  const received=manual?.ledgerAvailable||manual?.enabled?manual.receivedPaise:0;
-  const processing=manual?.ledgerAvailable||manual?.enabled?manual.processingPaise:0;
-  const complete=summary&&manual!==null&&Number.isSafeInteger(received)&&received>=0&&Number.isSafeInteger(processing)&&processing>=0&&received+processing<=summary.pendingPaise;
-  const available=manual?.enabled&&complete&&!manual.reconciliationRequired&&Number.isSafeInteger(manual.availablePaise)&&manual.availablePaise>=0?Math.min(manual.availablePaise,summary.pendingPaise-received-processing):0;
+  const balances=walletAvailability(summary,manual),complete=!!balances;
+  const {received=0,processing=0,awaiting=0,available=0}=balances??{};
   const paise=parseManualWithdrawalAmount(amount);
   async function submit(e){
     e.preventDefault();
@@ -58,6 +56,7 @@ export default function CaptainEarningsWallet({payouts,loading,error,refresh,adj
             {(manual?.ledgerAvailable||manual?.enabled)&&<><div><Wallet size={17}/><span>Available to request</span><strong>{formatEarningsPaise(available)}</strong></div><div><Clock size={17}/><span>Withdrawal requested</span><strong>{formatEarningsPaise(processing)}</strong></div></>}
           </div>
           <p className="captain-earnings-wallet__detail">Amounts reflect scheduled installments, not a verified bank balance. Platform fees are excluded.</p>
+          {awaiting>0&&<div className="captain-earnings-wallet__notice" role="status"><Clock size={17}/><span><strong>{formatEarningsPaise(awaiting)} awaiting bank settlement.</strong> This is included in pending payments and becomes available only after the Cashfree collection clears.</span></div>}
           {summary.count===0&&summary.reviewCount===0&&<p className="captain-earnings-wallet__detail">No recorded earnings yet.</p>}
           {summary.reviewCount>0&&<p className="captain-earnings-wallet__notice">{summary.reviewCount} installment(s) under review, excluded from totals.</p>}
           {adjustmentsHeld&&<p className="captain-earnings-wallet__detail">Route adjustment amounts are not included until reconciled.</p>}
